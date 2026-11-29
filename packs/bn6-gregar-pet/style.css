@@ -1,0 +1,476 @@
+@font-face { font-family: "PET Pixel"; src: url("assets/Jersey10-Regular.ttf"); }
+:root { width:100%; height:100%; color:#143957; font-family:sans-serif; font-size:12px; background:#092b5e; --accent:#f6ba42; }
+.screen { padding:8px; gap:5px; background:#092b5e; }
+.header { flex-shrink:0; align-items:center; justify-content:space-between; padding:0 4px 5px; }
+.header-identity { align-items:center; gap:7px; }
+.header-emblem { width:27px; height:27px; }
+.eyebrow { font-size:8px; font-weight:700; letter-spacing:1.2px; color:#54758a; }
+.header .eyebrow { color:#89c5ef; font-size:7px; }
+.brand { font-family:"PET Pixel"; font-size:23px; color:#f0f8ff; letter-spacing:1px; line-height:1; }
+.edition { padding:4px 12px; border-left:4px solid #fff3b4; background:var(--accent); color:#092b5e; font-family:"PET Pixel"; font-size:19px; letter-spacing:1px; }
+.location-row { flex-shrink:0; align-items:center; justify-content:space-between; padding:4px 9px; background:#124d91; border-top:1px solid #388ed2; }
+.location { font-family:"PET Pixel"; font-size:17px; color:#f0f8ff; }
+.connection { font-size:7px; color:#a8e9fc; letter-spacing:.5px; }
+.content { flex:1; min-height:0; background:#d4e8ef; background-image:url("assets/substrate.png"); background-size:cover; border:2px solid #377db9; }
+.page { height:100%; min-height:0; gap:7px; padding:10px; }
+.scroll-page { overflow:auto; }
+.scroll-page > * { flex-shrink:0; }
+.page-heading { gap:2px; padding:0 0 5px; border-bottom:2px solid #164c82; }
+.section { font-family:"PET Pixel"; font-size:28px; color:#103d72; line-height:1; letter-spacing:.6px; }
+.page-heading .muted { font-size:9px; color:#426982; }
+.panel { padding:9px 10px; gap:6px; background:#eff9fb; border:1px solid #8fb6cc; border-top:3px solid #286aa4; border-radius:0; }
+.panel > .eyebrow { color:#28649b; }
+.stats { gap:6px; align-items:stretch; }
+.stats > * { flex:1; }
+.stats .panel { padding:7px 9px; gap:2px; border-top:0; border-left:3px solid #2b75b7; background:#eff9fb; }
+.stat-value { font-family:"PET Pixel"; font-size:31px; color:#123d6d; line-height:1; }
+.stat-unit { font-size:7px; color:#60859c; letter-spacing:1px; }
+.summary { font-family:"PET Pixel"; font-size:22px; color:#124c80; }
+.objective { font-size:13px; line-height:1.55; color:#193d56; white-space:pre-wrap; }
+.note { font-size:11px; line-height:1.45; color:#355d76; }
+.muted { font-size:9px; color:#54758a; line-height:1.4; }
+.micro { font-size:8px; color:#56758a; line-height:1.45; }
+.mono { font-family:monospace; font-size:9px; color:#365d77; line-height:1.6; }
+.navbar { flex-shrink:0; gap:5px; padding-top:1px; }
+.nav { flex:1; align-items:center; gap:5px; background:#d8ebf4; padding:8px 9px; border-bottom:3px solid #3e80b2; }
+.nav.selected { background:var(--accent); border-bottom-color:#fff0ae; }
+.nav-icon { width:16px; height:16px; }
+.nav-label { font-family:"PET Pixel"; font-size:20px; color:#103d72; flex:1; }
+.nav-number { font-family:"PET Pixel"; font-size:13px; color:#52738f; }
+.button, .small-button { padding:6px 8px; background:#e9f7fb; border:1px solid #7babc8; border-bottom:3px solid #5490b8; border-radius:0; }
+.button > .label { font-family:"PET Pixel"; font-size:17px; color:#11487e; }
+.small-button > .label { font-family:"PET Pixel"; font-size:16px; color:#11487e; }
+button:pressed, .app-tile:pressed, .shortcut:pressed, .nav:pressed { background:var(--accent); }
+.toolbar { gap:5px; align-items:center; flex-shrink:0; flex-wrap:wrap; }
+.toolbar > button { flex:1; }
+.pager { justify-content:space-between; align-items:center; gap:5px; flex-shrink:0; background:#bad6e4; padding:4px; }
+.pager .muted { font-family:"PET Pixel"; font-size:14px; color:#2a5574; }
+.app-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+.app-tile { padding:7px 9px; gap:3px; background:#eff9fb; border:1px solid #8fb6cc; border-bottom:3px solid #7ca7c3; }
+.app-icon-row { align-items:center; justify-content:space-between; }
+.app-icon { width:22px; height:22px; }
+.app-index { font-family:"PET Pixel"; font-size:17px; color:#8daebe; }
+.app-name { font-family:"PET Pixel"; font-size:20px; color:#123d6d; line-height:1; }
+.app-caption { font-size:8px; color:#52748a; }
+.app-tile:first-child { background:#fff1ad; border-bottom-color:#bf9035; }
+.data-list { gap:0; }
+.page > .data-list, .page > .chip-list { flex:1; min-height:0; overflow:auto; }
+.scroll-page > .data-list, .scroll-page > .chip-list { flex:none; overflow:visible; }
+.data-row { gap:3px; padding:8px 9px; background:#f0f8fa; border-bottom:1px solid #b2cedb; flex-shrink:0; }
+.data-row:nth-child(even) { background:#e1eff4; }
+.key-row { justify-content:space-between; align-items:center; gap:10px; }
+.row-label { flex:1; font-size:11px; font-weight:700; color:#193f5c; }
+.row-value { font-family:"PET Pixel"; font-size:19px; color:#155d99; text-align:right; }
+.chip-row { flex-shrink:0; align-items:center; gap:8px; min-height:33px; padding:5px 8px; background:#eff8fa; border-bottom:1px solid #b2cedb; }
+.chip-row:nth-child(even) { background:#dcecf2; }
+.slot { width:17px; color:#6b8ba0; font-family:"PET Pixel"; font-size:15px; }
+.chip-icon { width:24px; height:24px; flex-shrink:0; }
+.grow { flex:1; gap:3px; }
+.chip-name { font-family:"PET Pixel"; font-size:21px; color:#143f70; }
+.chip-code { width:23px; text-align:center; color:#123d6d; background:#f5d34c; font-family:"PET Pixel"; font-size:23px; }
+.tiny-status { width:43px; font-size:7px; color:#1b639a; text-align:right; }
+.chip-power { width:32px; text-align:right; font-family:"PET Pixel"; font-size:21px; color:#1c5a8a; }
+.chip-art { width:140px; height:120px; flex-shrink:0; border:3px solid #052b5b; background:#c3e2f1; }
+.chip-showcase { background:#16559a; border:0; padding:10px; gap:12px; align-items:center; }
+.chip-showcase .eyebrow { color:#a4d7f6; }
+.chip-showcase .note, .chip-showcase .micro { color:#d3eefb; }
+.detail-title { font-family:"PET Pixel"; font-size:35px; color:#fff1ad; line-height:1.1; }
+.code-string { font-family:"PET Pixel"; font-size:27px; color:#155d99; letter-spacing:4px; }
+.ncp-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:3px; width:245px; align-self:center; padding:5px; background:#092b5e; border:3px solid #3174ae; }
+.ncp-cell { height:28px; text-align:center; padding:5px 0; font-family:"PET Pixel"; font-size:17px; border-radius:0; }
+.ncp-cell.outside { opacity:.55; }
+.battle-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:4px; padding:6px; background:#092b5e; }
+.battle-cell { height:34px; text-align:center; padding:4px; font-family:"PET Pixel"; font-size:26px; color:#fff6bd; border:1px solid #91bad2; }
+.hp-small { font-family:"PET Pixel"; font-size:45px; color:#155d99; }
+.hp-bar { height:9px; background:#092b5e; border:1px solid #407daf; overflow:hidden; }
+.hp-bar > fill { background:#63d9aa; }
+.hp-bar > label { display:none; }
+.waiting { flex:1; justify-content:center; gap:12px; padding:24px; background:#d4e8ef; }
+.error { color:#ff8f8f; font-size:9px; }
+/* Operator home: one integrated PET readout, rather than another stack of cards. */
+.status-kicker { justify-content:space-between; align-items:center; }
+.telemetry { font-family:"PET Pixel"; font-size:14px; color:#456b89; letter-spacing:.5px; }
+.navi-hero { align-items:center; gap:14px; background:#1558a0; padding:14px; border:2px solid #548fbd; border-bottom:5px solid #092b5e; }
+.navi-badge { align-items:center; gap:6px; padding:9px; background:#0b3975; border:1px solid #3c7cb4; }
+.navi-emblem { width:78px; height:78px; }
+.portrait-caption { font-family:"PET Pixel"; font-size:17px; letter-spacing:2px; color:#9aceed; }
+.hero-data { flex:1; gap:4px; }
+.navi-title { font-family:"PET Pixel"; font-size:34px; color:#fff1ad; line-height:1; }
+.hero-label { font-size:7px; font-weight:700; color:#a9d4ef; letter-spacing:1.2px; }
+.hp-row { align-items:baseline; gap:9px; }
+.hp { font-family:"PET Pixel"; font-size:62px; color:#f0f9ff; line-height:.9; }
+.hp-max { font-family:"PET Pixel"; font-size:30px; color:#a9d4ef; }
+.hero-note { font-size:7px; color:#a9d4ef; letter-spacing:1px; }
+.navi-hero .hp-bar { border:0; height:8px; }
+.navi-hero .hp-bar > fill { background:var(--accent); }
+.buster-strip { align-items:center; gap:9px; padding:7px 10px; background:#b7d4e6; border-left:3px solid #1b62a3; }
+.buster-value { font-family:"PET Pixel"; font-size:19px; color:#194c7b; }
+.shortcuts { gap:6px; }
+.shortcut-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:5px; }
+.shortcut { align-items:center; justify-content:center; gap:5px; padding:9px 3px; background:#f0f9fb; border-bottom:3px solid #78a2bf; }
+.shortcut-icon { width:17px; height:17px; }
+.shortcut-label { font-family:"PET Pixel"; font-size:15px; color:#184d7e; }
+.status-footer { gap:2px; padding:5px 0; }
+.briefing { border:2px solid #578caf; border-left:7px solid #edbb3e; background:#fff8d8; padding:13px; gap:9px; }
+.briefing .objective { font-size:15px; line-height:1.5; }
+.briefing .eyebrow { font-family:"PET Pixel"; font-size:20px; color:#95691d; letter-spacing:.5px; }
+.page-shops .data-row { border-left:3px solid #397cab; padding:10px; }
+.page-shops .row-value { background:#fff0ad; padding:2px 7px; color:#735515; }
+.page-shops .data-row .note { font-size:10px; }
+.page-requests .data-row { margin-bottom:5px; border-left:4px solid #2c75b0; }
+.combat-health { background:#1558a0; border:0; }
+.combat-health .eyebrow { color:#acdaef; }
+.combat-health .hp-small { color:#fff1ad; }
+/* Keep the complete operator home visible without scrolling. */
+.page-status { gap:6px; padding:8px; }
+.page-status .navi-hero { padding:8px 12px; gap:12px; border-bottom-width:3px; }
+.page-status .navi-badge { padding:5px; gap:2px; }
+.page-status .navi-emblem { width:59px; height:59px; }
+.page-status .portrait-caption { font-size:13px; }
+.page-status .navi-title { font-size:29px; }
+.page-status .hp { font-size:48px; }
+.page-status .hp-max { font-size:25px; }
+.page-status .hero-data { gap:3px; }
+.page-status .stats .panel { padding:5px 8px; }
+.page-status .stat-value { font-size:27px; }
+.page-status .buster-strip { padding:4px 8px; }
+.page-status .buster-value { font-size:17px; }
+.page-status .buster-strip .button { padding:4px 8px; }
+.page-status .shortcuts { gap:4px; }
+.page-status .shortcut { padding:7px 3px; }
+.page-status .status-footer { padding:0; gap:1px; }
+.page-status .status-footer .telemetry { font-size:12px; }
+.page-status .status-footer .micro { font-size:7px; }
+/* All eighteen applications fit together as a command palette. */
+.page-home { gap:6px; padding:8px; }
+.page-home .page-heading { gap:1px; padding-bottom:4px; }
+.page-home .section { font-size:25px; }
+.page-home .page-heading .muted { font-size:8px; }
+.page-home .app-grid { gap:5px; }
+.page-home .app-tile { height:40px; padding:4px 6px; gap:6px; align-items:center; }
+.page-home .app-icon { width:18px; height:18px; flex-shrink:0; }
+.page-home .app-copy { gap:2px; flex:1; }
+.page-home .app-name { font-size:17px; }
+.page-home .app-caption { font-size:7px; line-height:1.15; }
+.page-home .app-index { font-size:11px; }
+/* Combat keeps enemies beside the field, with the gauge immediately below. */
+.page-battle .combat-health { padding:7px 10px; gap:4px; }
+.page-battle .combat-health .hp-small { font-size:32px; }
+.page-battle .tactical { gap:7px; align-items:stretch; }
+.page-battle .tactical > .battle-grid { flex:1.25; align-self:center; }
+.page-battle .battle-cell { height:27px; font-size:20px; padding:3px; }
+.page-battle .tactical > .panel { flex:1; padding:6px; gap:4px; }
+.page-battle .tactical .data-row { padding:5px; gap:3px; }
+.page-battle .tactical .row-label { font-size:9px; }
+.page-battle .tactical .row-value { font-size:16px; }
+.page-battle .tactical .key-row { gap:3px; }
+.page-battle .tactical .micro { font-size:7px; }
+.page-battle .tactical .hp-bar { height:6px; }
+.cust-workspace { gap:9px; align-items:flex-start; }
+.cust-workspace .ncp-grid { width:218px; flex-shrink:0; gap:2px; align-self:flex-start; }
+.cust-workspace .ncp-cell { height:25px; padding:4px 0; }
+.cust-workspace > .data-list { flex:1; }
+.cust-workspace .data-row { padding:8px; gap:5px; border-left:3px solid #3376aa; }
+/* Actual ROM menu icons use dark wells, matching the PET's light pixel palette. */
+.header-emblem { width:26px; height:31px; image-rendering:pixelated; }
+.page-home .app-icon { width:24px; height:24px; padding:4px; background:#123f70; border:1px solid #3173a3; }
+.nav-icon { width:19px; height:19px; padding:2px; background:#164e83; }
+/* Now is a context surface. Other pages remain stable while the game changes. */
+.page-status { gap:7px; padding:8px; }
+.now-kicker { align-items:center; justify-content:space-between; }
+.now-kicker .eyebrow { font-size:7px; }
+.context-label { font-family:"PET Pixel"; font-size:17px; color:#14558d; }
+.now-hero { align-items:center; gap:12px; padding:8px 11px; background:#15549a; border-bottom:3px solid #0a3064; }
+.now-hero.danger { background:#8a3943; border-bottom-color:#512e42; }
+.now-portrait-well { background:#0a3369; border:2px solid #4d85b4; padding:2px; }
+.now-portrait { width:50px; height:60px; image-rendering:pixelated; }
+.now-health { flex:1; gap:4px; }
+.now-name-row { justify-content:space-between; align-items:center; gap:6px; }
+.now-navi { font-family:"PET Pixel"; font-size:25px; color:#fff2b1; line-height:1; }
+.now-hp-label { font-size:7px; color:#b9e1f7; }
+.now-health-row { gap:7px; align-items:baseline; }
+.now-hp { font-family:"PET Pixel"; font-size:42px; line-height:.9; color:#f1f9ff; }
+.now-hp-max { font-family:"PET Pixel"; font-size:25px; color:#afd3ef; }
+.now-percent { flex:1; font-family:"PET Pixel"; font-size:18px; color:#d1ebfc; text-align:right; }
+.now-health .hp-bar { height:7px; border:0; }
+.now-health .hp-bar > fill { background:var(--accent); }
+.now-brief { padding:10px 12px; gap:9px; border:1px solid #91b2be; border-left:5px solid #e9b744; background:#fff9de; }
+.brief-heading { align-items:center; gap:8px; }
+.brief-portrait { width:25px; height:30px; background:#114782; border:1px solid #6e98ac; }
+.now-title { font-family:"PET Pixel"; font-size:25px; line-height:1; color:#194975; }
+.now-subtitle { font-size:8px; line-height:1.3; color:#59798c; }
+.now-objective { font-size:13px; color:#24445c; line-height:1.45; white-space:pre-wrap; }
+.now-brief.danger { background:#ffeadb; border-left-color:#c75a47; }
+.now-brief.danger .now-title { color:#9e4336; }
+.now-brief.report-ready { border-left-color:#419c71; background:#e7f7e8; }
+.context-commands { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; flex-shrink:0; }
+.page-status > .context-commands { flex:none; overflow:visible; }
+.context-command { align-items:center; gap:7px; background:#eff9fb; padding:8px; border:1px solid #8cb1c9; border-bottom:3px solid #648eae; }
+.context-command:first-child { background:#f9df82; border-bottom-color:#b49235; }
+.context-icon { width:23px; height:23px; padding:3px; background:#154c7e; flex-shrink:0; }
+.context-command-name { font-family:"PET Pixel"; font-size:21px; color:#123f70; line-height:1; }
+.context-command-caption { font-size:7px; color:#4e6d82; }
+.now-footer { justify-content:space-between; align-items:center; gap:5px; }
+.now-folder-summary { font-size:7px; color:#5a7a8f; }
+.now-wallet { font-family:"PET Pixel"; font-size:16px; color:#255b84; }
+.now-combat { gap:6px; }
+.form-strip { align-items:center; justify-content:space-between; padding:4px 7px; background:#b9d6e5; }
+.form-name { font-family:"PET Pixel"; font-size:19px; color:#144e82; }
+.beast-counter { font-size:8px; color:#305f7a; }
+.page-status .tactical { align-items:stretch; gap:7px; }
+.page-status .tactical > .battle-grid { flex:1.2; align-self:center; padding:4px; gap:3px; }
+.page-status .battle-cell { height:23px; padding:1px; font-size:19px; }
+.page-status .tactical > .panel { flex:1; padding:5px; border-top-width:2px; gap:3px; }
+.page-status .tactical .data-row { padding:4px; gap:3px; }
+.page-status .tactical .row-label { font-size:9px; }
+.page-status .tactical .row-value { font-size:16px; }
+.page-status .tactical .key-row { gap:3px; }
+.page-status .tactical .hp-bar { height:5px; }
+.page-status .tactical .micro { font-size:6px; }
+.now-gauge { gap:3px; }
+.now-gauge .hp-bar { height:7px; }
+.now-shop { gap:5px; }
+.now-shop-heading { align-items:center; justify-content:space-between; gap:5px; }
+.wallet-line { font-family:"PET Pixel"; font-size:17px; color:#2a628e; }
+.offer-row { align-items:center; gap:7px; padding:6px 8px; background:#eff8fa; border-bottom:1px solid #abc7d4; }
+.offer-row:nth-child(even) { background:#dcecf2; }
+.offer-icon { width:22px; height:22px; background:#123f70; flex-shrink:0; }
+.offer-name { font-family:"PET Pixel"; font-size:20px; color:#174978; line-height:1; }
+.offer-note { font-size:7px; color:#4d7088; }
+.offer-price { font-family:"PET Pixel"; font-size:20px; color:#79551e; background:#fff0ac; padding:2px 5px; }
+.now-recap { gap:7px; padding:10px; background:#eef8fa; border-top:3px solid #286aa4; }
+.recap-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+.recap-stat { gap:4px; padding:7px; background:#dcecf2; }
+.recap-value { font-family:"PET Pixel"; font-size:30px; color:#185c91; }
+.cross-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:5px; }
+.cross-card { align-items:center; padding:8px 3px; gap:5px; background:#c9e4ee; border-bottom:3px solid #538daf; }
+.cross-card.locked { opacity:.55; }
+.cross-icon { width:28px; height:28px; }
+.cross-name { font-family:"PET Pixel"; font-size:15px; color:#174c79; text-align:center; }
+.cross-state { font-size:6px; color:#345d78; }
+.operator-identity { gap:5px; align-items:center; }
+.operator-mini { width:13px; height:16px; }
+.context-command.primary { background:#f9df82; border-bottom-color:#b49235; }
+.now-hero.compact { padding:5px 10px; gap:9px; }
+.now-hero.compact .now-portrait { width:32px; height:38px; }
+.now-hero.compact .now-navi { font-size:20px; }
+.now-hero.compact .now-hp { font-size:31px; }
+.now-hero.compact .now-hp-max { font-size:20px; }
+.now-hero.compact .now-percent { font-size:16px; }
+.now-hero.compact .now-health { gap:3px; }
+.now-hero.compact .hp-bar { height:5px; }
+.page-status .tactical .micro { display:none; }
+.now-recap { padding:8px; gap:5px; }
+.now-recap { padding:7px; gap:4px; }
+.now-recap .recap-stat { padding:6px; }
+/* One shared, measured centering system for every menu symbol. */
+.icon-well { display:flex; align-items:center; justify-content:center; flex-shrink:0; background:#123f70; border:1px solid #4079a1; padding:0; }
+.centered-icon { width:16px; height:16px; padding:0; background:transparent; border:0; flex-shrink:0; object-fit:contain; image-rendering:pixelated; pointer-events:none; }
+.page-home .app-icon-well { width:24px; height:24px; }
+.page-home .app-icon { width:16px; height:16px; padding:0; background:transparent; border:0; }
+.nav-icon-well { width:21px; height:21px; }
+.nav-icon { width:15px; height:15px; padding:0; background:transparent; }
+.context-icon-well { width:25px; height:25px; }
+.context-icon { width:17px; height:17px; padding:0; background:transparent; }
+.offer-icon-well { width:24px; height:24px; }
+.offer-icon { width:18px; height:18px; padding:0; background:transparent; }
+/* Edition identity: the actual Beast Out artwork, with armor-like accent rails. */
+.version-identity { align-items:center; gap:5px; padding:0 5px; border:1px solid #3c7d9c; background:#124d62; }
+.edition-beast { width:38px; height:30px; object-fit:contain; }
+.version-identity .edition { padding:4px 7px; font-size:18px; }
+.edition-gregar .version-identity { background:#50352d; border-color:#a76b3c; }
+.edition-gregar .now-hero { background:linear-gradient(100deg,#123e78,#29384a); border-left:3px solid #e6a142; }
+.edition-falzar .now-hero { background:linear-gradient(100deg,#123e78,#125361); border-left:3px solid #61dec8; }
+.now-hero.danger { background:#8a3943; border-left-color:#f0a078; }
+.hero-form-art { width:59px; height:64px; object-fit:contain; flex-shrink:0; }
+.now-hero.compact .hero-form-art { width:48px; height:43px; }
+.beast-showcase { align-items:center; gap:14px; padding:8px 15px; background:linear-gradient(100deg,#123b71,#164f63); border-left:5px solid var(--accent); }
+.edition-gregar .beast-showcase { background:linear-gradient(100deg,#123b71,#44382f); }
+.beast-showcase-art { width:82px; height:69px; }
+.beast-showcase-name { font-family:"PET Pixel"; font-size:32px; color:#fff0af; }
+.beast-unlock { font-family:"PET Pixel"; font-size:17px; color:var(--accent); }
+.beast-showcase-subtitle { font-size:8px; color:#accfdf; }
+.cross-card { padding:5px 3px; gap:5px; background:linear-gradient(180deg,#c4dfeb,#e9f5f7); border:1px solid #83abc1; border-bottom:3px solid #3c7ca8; }
+.cross-icon { width:64px; height:68px; object-fit:contain; }
+.cross-name { font-size:16px; }
+.cross-card.locked { opacity:.5; }
+/* Genuine 40x24 normal-panel textures; a position diagram, not a terrain decoder. */
+.field-frame { flex:1.2; align-self:center; gap:3px; padding:5px; background:#061d39; border:1px solid #3979a4; }
+.battle-grid { width:100%; padding:0; gap:1px; background:#061d39; }
+.battle-cell { position:relative; padding:0; border:0; background:transparent; overflow:visible; }
+.panel-texture { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:fill; image-rendering:pixelated; }
+.field-avatar { position:absolute; left:0; bottom:3px; width:100%; height:32px; object-fit:contain; z-index:2; }
+.field-target { position:absolute; left:0; top:2px; width:100%; text-align:center; font-family:"PET Pixel"; font-size:19px; color:#fff2a2; text-shadow:1px 1px 0 #092340; z-index:3; }
+.field-caption { font-size:6px; text-align:center; color:#a0c2d9; padding-top:2px; }
+.page-status .tactical > .field-frame { flex:1.2; }
+.page-battle .tactical > .field-frame { flex:1.25; }
+.page-status .battle-grid { padding:0; gap:1px; }
+.page-status .battle-cell { height:22px; padding:0; }
+.page-battle .battle-grid { padding:0; gap:1px; }
+.page-battle .battle-cell { height:26px; padding:0; }
+.page-status .now-combat { gap:5px; }
+.page-status .form-strip { padding:3px 7px; }
+.beast-showcase { padding:6px 12px; }
+.beast-showcase-art { width:70px; height:56px; }
+.beast-showcase-name { font-size:28px; line-height:1; }
+.beast-unlock { font-size:15px; line-height:1; }
+.beast-showcase-subtitle { line-height:1.3; }
+.cross-icon { height:64px; }
+.cross-name { font-size:14px; line-height:1.05; }
+.small-button.is-selected { background:var(--accent); border-bottom-color:#ba9039; }
+
+.screen {--shell:#10287b;--ground:#dce7fb;--circuit:#c9d8f3;--circuitHi:#9db8e7;--card:#f5f7fc;--cardAlt:#e4ecfa;--raised:#c6d7f2;--edge:#8ba7cf;--edgeHi:#2969ee;--ink:#173562;--muted:#405b83;--soft:#536b90;--heading:#123c8a;--accent:#ffd642;--accentInk:#172849;--button:#edf3ff;--buttonEdge:#3d6cb1;--primary:#ffd642;--primaryInk:#172849;--brief:#fff8df;--briefEdge:#e5b72e;--heroA:#2059d5;--heroB:#10287b;--heroInk:#fff9e8;--heroMuted:#e4edff;--location:#2059d5;--locationEdge:#3171ff;--well:#16377a;--formCard:#ccdafa;--field:#102459;--warn:#ffe7d7;--warnInk:#673b32;--warnHeading:#a83e31;--success:#e0f8e8;--successInk:#214f3a;--badge:#fff0b4;--badgeInk:#6b4a10;}
+
+/* Full edition theme: Gregar cobalt / Falzar scarlet. Layout and game art stay intact. */
+.screen { background:var(--shell); color:var(--ink); }
+.screen .content, .screen .waiting { background-color:var(--ground); border-color:var(--edgeHi); }
+.screen .header .eyebrow { color:var(--heroMuted); }
+.screen .brand { color:var(--heroInk); }
+.screen .version-identity { background:var(--heroB); border-color:var(--edgeHi); }
+.screen .edition { background:var(--accent); border-left-color:var(--heroInk); color:var(--accentInk); }
+.screen .location-row { background:var(--location); border-color:var(--locationEdge); }
+.screen .location { color:var(--heroInk); }
+.screen .connection { color:var(--heroMuted); }
+.screen .page-heading { border-color:var(--edgeHi); }
+.screen .section, .screen .detail-title { color:var(--heading); }
+.screen .eyebrow, .screen .panel > .eyebrow { color:var(--heading); }
+.screen .muted, .screen .page-heading .muted, .screen .note, .screen .micro, .screen .mono { color:var(--muted); }
+.screen .objective { color:var(--ink); }
+.screen .panel { background:var(--card); border-color:var(--edge); border-top-color:var(--edgeHi); }
+.screen .summary, .screen .hp-small, .screen .stat-value, .screen .code-string { color:var(--heading); }
+.screen .data-row, .screen .chip-row, .screen .offer-row { background:var(--card); border-color:var(--edge); }
+.screen .data-row:nth-child(even), .screen .chip-row:nth-child(even), .screen .offer-row:nth-child(even) { background:var(--cardAlt); }
+.screen .row-label, .screen .chip-name, .screen .offer-name { color:var(--ink); }
+.screen .row-value, .screen .chip-power { color:var(--heading); }
+.screen .slot, .screen .tiny-status, .screen .offer-note { color:var(--muted); }
+.screen .chip-code { background:var(--accent); color:var(--accentInk); }
+.screen .button, .screen .small-button { background:var(--button); border-color:var(--edge); border-bottom-color:var(--buttonEdge); }
+.screen .button > .label, .screen .small-button > .label { color:var(--ink); }
+.screen .small-button.is-selected { background:var(--primary); border-bottom-color:var(--edgeHi); }
+.screen .small-button.is-selected > .label { color:var(--primaryInk); }
+.screen .pager { background:var(--raised); }
+.screen .pager .muted { color:var(--ink); }
+.screen .app-tile { background:var(--card); border-color:var(--edge); border-bottom-color:var(--buttonEdge); }
+.screen .app-name { color:var(--ink); }
+.screen .app-caption, .screen .app-index { color:var(--muted); }
+.screen .app-tile:first-child { background:var(--primary); border-bottom-color:var(--edgeHi); }
+.screen .app-tile:first-child .app-name, .screen .app-tile:first-child .app-caption, .screen .app-tile:first-child .app-index { color:var(--primaryInk); }
+.screen .icon-well { background:var(--well); border-color:var(--edgeHi); }
+.screen .nav { background:var(--card); border-bottom-color:var(--buttonEdge); }
+.screen .nav-label { color:var(--ink); }
+.screen .nav-number { color:var(--muted); }
+.screen .nav.selected { background:var(--accent); border-bottom-color:var(--heroMuted); }
+.screen .nav.selected .nav-label, .screen .nav.selected .nav-number { color:var(--accentInk); }
+.screen .context-label { color:var(--heading); }
+.screen .now-hero, .screen .beast-showcase, .screen .combat-health, .screen .chip-showcase { background:linear-gradient(100deg,var(--heroA),var(--heroB)); border-left-color:var(--accent); }
+.screen .now-navi, .screen .beast-showcase-name, .screen .chip-showcase .detail-title, .screen .combat-health .hp-small { color:var(--heroInk); }
+.screen .now-hp, .screen .now-percent { color:var(--heroInk); }
+.screen .now-hp-max, .screen .now-hp-label, .screen .beast-showcase-subtitle, .screen .chip-showcase .note, .screen .chip-showcase .micro, .screen .chip-showcase .eyebrow, .screen .combat-health .eyebrow { color:var(--heroMuted); }
+.screen .now-portrait-well { background:var(--well); border-color:var(--edgeHi); }
+.screen .now-brief, .screen .briefing { background:var(--brief); border-color:var(--edge); border-left-color:var(--briefEdge); }
+.screen .now-title, .screen .briefing .eyebrow { color:var(--heading); }
+.screen .now-subtitle, .screen .now-folder-summary { color:var(--muted); }
+.screen .now-objective { color:var(--ink); }
+.screen .brief-portrait { border-color:var(--edgeHi); background:var(--well); }
+.screen .context-command { background:var(--card); border-color:var(--edge); border-bottom-color:var(--buttonEdge); }
+.screen .context-command-name { color:var(--ink); }
+.screen .context-command-caption { color:var(--muted); }
+.screen .context-command.primary { background:var(--primary); border-bottom-color:var(--edgeHi); }
+.screen .context-command.primary .context-command-name, .screen .context-command.primary .context-command-caption { color:var(--primaryInk); }
+.screen .now-wallet, .screen .wallet-line { color:var(--heading); }
+.screen .now-recap { background:var(--card); border-top-color:var(--edgeHi); }
+.screen .recap-stat { background:var(--raised); }
+.screen .recap-value { color:var(--heading); }
+.screen .form-strip { background:var(--raised); }
+.screen .form-name { color:var(--ink); }
+.screen .beast-counter { color:var(--muted); }
+.screen .field-frame { background:var(--field); border-color:var(--edgeHi); }
+.screen .field-caption { color:var(--heroMuted); }
+.screen .battle-grid { background:var(--field); }
+.screen .cross-card { background:var(--formCard); border-color:var(--edge); border-bottom-color:var(--edgeHi); }
+.screen .cross-name { color:var(--ink); }
+.screen .cross-state { color:var(--muted); }
+.screen .cross-card.locked { opacity:.65; }
+.screen .offer-price, .screen .page-shops .row-value { background:var(--badge); color:var(--badgeInk); }
+.screen .ncp-grid { background:var(--field); border-color:var(--edgeHi); }
+.screen .cust-workspace .data-row, .screen .page-shops .data-row, .screen .page-requests .data-row { border-left-color:var(--edgeHi); }
+.screen .hp-bar { background:var(--field); border-color:var(--edgeHi); }
+.screen .chip-art { background:var(--raised); border-color:var(--edgeHi); }
+/* Status semantics remain distinct from edition identity. */
+.screen .now-hero.danger { background:var(--warn); border-left-color:var(--warnHeading); }
+.screen .now-hero.danger .now-navi, .screen .now-hero.danger .now-hp, .screen .now-hero.danger .now-hp-max, .screen .now-hero.danger .now-percent, .screen .now-hero.danger .now-hp-label { color:var(--warnInk); }
+.screen .now-brief.danger { background:var(--warn); border-left-color:var(--warnHeading); }
+.screen .now-brief.danger .now-title { color:var(--warnHeading); }
+.screen .now-brief.danger .now-subtitle, .screen .now-brief.danger .now-objective { color:var(--warnInk); }
+.screen .now-brief.report-ready { background:var(--success); border-left-color:#4daf7d; }
+.screen .now-brief.report-ready .now-title, .screen .now-brief.report-ready .now-subtitle, .screen .now-brief.report-ready .now-objective { color:var(--successInk); }
+
+.screen .cross-card.locked { opacity:1; }
+.screen .cross-card.locked .cross-icon { opacity:.5; }
+.screen button:pressed, .screen .app-tile:pressed, .screen .context-command:pressed, .screen .nav:pressed { border-color:var(--accent); }
+
+.screen .now-hero { border-bottom-color:var(--shell); }
+
+/* Boot screen: a ROM-backed Navi chamber and honest connection diagnostics. */
+.screen .waiting.link-screen { padding:10px; gap:8px; justify-content:flex-start; min-height:0; border:2px solid var(--edgeHi); background-image:url("assets/substrate.png"); background-size:cover; }
+.link-topline { align-items:center; justify-content:space-between; flex-shrink:0; }
+.link-kicker { font-size:7px; letter-spacing:1.1px; font-weight:700; color:var(--heading); }
+.link-hero { flex:1; min-height:178px; gap:13px; align-items:stretch; }
+.link-art { width:163px; flex-shrink:0; background:var(--heroB); border:2px solid var(--edgeHi); border-bottom:5px solid var(--accent); padding:7px; gap:4px; }
+.link-art-top { align-items:center; justify-content:space-between; border-bottom:1px solid var(--edgeHi); padding-bottom:4px; }
+.link-micro { color:var(--heroMuted); font-size:7px; letter-spacing:1px; }
+.link-port { color:var(--accent); font-family:"PET Pixel"; font-size:18px; }
+.link-chamber { flex:1; min-height:100px; justify-content:center; align-items:center; background:var(--heroA); border-left:3px solid var(--edgeHi); border-right:3px solid var(--edgeHi); }
+.link-mega { width:94px; height:116px; object-fit:contain; image-rendering:pixelated; }
+.link-unknown { font-family:"PET Pixel"; font-size:90px; color:var(--accent); }
+.link-art-label { align-items:center; justify-content:center; gap:5px; padding-top:3px; }
+.link-mini { width:18px; height:21px; object-fit:contain; image-rendering:pixelated; }
+.link-callsign { color:var(--heroInk); font-family:"PET Pixel"; font-size:15px; }
+.link-copy { flex:1; min-width:0; gap:5px; justify-content:center; }
+.link-title { font-family:"PET Pixel"; font-size:49px; line-height:1; color:var(--heading); letter-spacing:1px; }
+.link-subtitle { color:var(--ink); font-size:11px; font-weight:700; line-height:1.35; }
+.link-signal { display:grid; grid-template-columns:repeat(8,1fr); gap:3px; margin-top:8px; height:15px; flex-shrink:0; }
+.link-segment { background:var(--raised); border:1px solid var(--edge); height:15px; }
+.link-segment.lit { background:var(--accent); border-color:var(--briefEdge); }
+.link-signal-label { color:var(--heading); font-size:7px; letter-spacing:.7px; font-weight:700; }
+.link-instruction { color:var(--ink); font-size:12px; line-height:1.45; margin-top:6px; }
+.link-checks { flex-shrink:0; gap:1px; background:var(--edge); border:1px solid var(--edge); }
+.link-check { background:var(--card); align-items:center; padding:6px 9px; gap:9px; }
+.link-step { color:var(--heading); font-family:"PET Pixel"; font-size:23px; width:25px; }
+.link-check-name { color:var(--ink); font-size:10px; font-weight:700; }
+.link-check-detail { color:var(--muted); font-size:8px; line-height:1.4; }
+.link-result { color:var(--accentInk); background:var(--accent); font-family:"PET Pixel"; font-size:17px; padding:3px 9px; }
+.link-pending { color:var(--heading); font-family:"PET Pixel"; font-size:17px; padding:3px 0; }
+.link-footer { flex-shrink:0; align-items:center; gap:9px; background:linear-gradient(100deg,var(--heroA),var(--heroB)); padding:5px 9px; border-left:3px solid var(--accent); }
+.link-beast { width:40px; height:36px; object-fit:contain; image-rendering:pixelated; }
+.link-footer-name { color:var(--accent); font-family:"PET Pixel"; font-size:16px; }
+.link-footer-note { color:var(--heroMuted); font-size:8px; line-height:1.4; }
+.link-screen.mismatch .link-result { background:var(--warn); color:var(--warnInk); }
+
+/* Version identity is an emblem; health art describes the current playable form. */
+.screen .edition-icon-well { width:30px; height:28px; background:var(--heroB); border:0; }
+.screen .edition-icon { width:24px; height:24px; }
+.hero-form-status { width:68px; align-items:center; justify-content:center; gap:2px; flex-shrink:0; }
+.hero-form-kicker { font-size:6px; letter-spacing:.7px; color:var(--heroMuted); }
+.hero-form-label { font-family:"PET Pixel"; font-size:14px; color:var(--accent); text-align:center; }
+.screen .hero-form-status .hero-form-art { width:52px; height:48px; }
+.screen .now-hero.compact .hero-form-status .hero-form-art { width:42px; height:31px; }
+.screen .now-hero.danger .hero-form-kicker, .screen .now-hero.danger .hero-form-label { color:var(--warnInk); }
+
+/* Front-facing edition crests sit directly on the PET shell, without a badge box. */
+.screen .version-identity { background:transparent; border:0; padding:0 4px; gap:6px; }
+.screen .version-identity .edition { background:transparent; border:0; color:var(--accent); padding:0; font-size:20px; }
+.screen .edition-icon-well { width:32px; height:32px; background:transparent; border:0; }
+.screen .edition-icon { width:30px; height:30px; }
+
+/* A quiet silver PET header: edition color is carried by the name, not a large fill. */
+.screen .header { background:#eef2f7; padding:3px 6px 5px; border:0; }
+.screen .header .brand { color:#173562; }
+.screen .header .eyebrow { color:#53677f; }
+.screen .version-identity .edition { color:var(--heading); }
+
+/* A snug, quiet housing for the edition crest and name. */
+.screen .version-identity { background:#e4eaf2; border:1px solid #c8d2df; padding:2px 5px; gap:4px; }
+.screen .version-identity .edition { font-size:18px; }
+.screen .edition-icon-well { width:25px; height:25px; background:transparent; border:0; }
+.screen .edition-icon { width:24px; height:24px; }

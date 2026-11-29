@@ -1,0 +1,276 @@
+[
+  {
+    "version": "Gregar",
+    "checks": "PASS",
+    "tests": [
+      "all 22 pages execute on real initial-game RAM within 1M Lua instructions",
+      "folder, chip description, icon palette and stock",
+      "inventory and stat offsets",
+      "field HP art indicates Normal MegaMan, independent of edition Beast identity",
+      "all 35 ROM request briefs decode completely, without crossing entries",
+      "context-sensitive advice follows actual flag 041A branches",
+      "ROM P.A. recipe/code compatibility and recorded flag bank",
+      "request posting/active/goal/completion flag states",
+      "Cross and Beast unlock flags",
+      "battle HP/enemy/gauge/position/form and UI-only auto-switch fixtures",
+      "relocated toolkit GameState pointer",
+      "94 vendor rows / all 18 map references / Zenny and BugFrag pricing / finite, unlimited and unavailable stock / budgets / library flags / relocated shop pointer",
+      "real 40x48 ROM mugshot and nine PET icons; six adaptive contexts; HP threshold; shop IDs 0/18/invalid; request completion; recap deltas/dismissal/expiry/rollback; browsing stability",
+      "23 real transformation sprites, 11 linked Navis, tight-alpha centering for all 9 menu icons, independent Cross/Beast unlocks and six native panel textures",
+      "offline/title/corrupt guards",
+      "actions only expose UI settings",
+      "damage arithmetic"
+    ],
+    "perPage": {
+      "status": {
+        "seconds": 0.0359,
+        "memoryReads": 17253,
+        "luaInstructions": 14000
+      },
+      "home": {
+        "seconds": 0.0036,
+        "memoryReads": 2093,
+        "luaInstructions": 8000
+      },
+      "mission": {
+        "seconds": 0.0061,
+        "memoryReads": 5444,
+        "luaInstructions": 212000
+      },
+      "requests": {
+        "seconds": 0.0017,
+        "memoryReads": 658,
+        "luaInstructions": 64000
+      },
+      "request": {
+        "seconds": 0.0017,
+        "memoryReads": 658,
+        "luaInstructions": 64000
+      },
+      "folder": {
+        "seconds": 0.0049,
+        "memoryReads": 3687,
+        "luaInstructions": 12000
+      },
+      "analysis": {
+        "seconds": 0.0009,
+        "memoryReads": 395,
+        "luaInstructions": 13000
+      },
+      "library": {
+        "seconds": 0.0117,
+        "memoryReads": 10177,
+        "luaInstructions": 199000
+      },
+      "chip": {
+        "seconds": 0.005,
+        "memoryReads": 5177,
+        "luaInstructions": 47000
+      },
+      "inventory": {
+        "seconds": 0.001,
+        "memoryReads": 644,
+        "luaInstructions": 14000
+      },
+      "progress": {
+        "seconds": 0.0025,
+        "memoryReads": 1194,
+        "luaInstructions": 91000
+      },
+      "navicust": {
+        "seconds": 0.0016,
+        "memoryReads": 1192,
+        "luaInstructions": 31000
+      },
+      "navi": {
+        "seconds": 0.0203,
+        "memoryReads": 15209,
+        "luaInstructions": 8000
+      },
+      "battle": {
+        "seconds": 0.0007,
+        "memoryReads": 273,
+        "luaInstructions": 7000
+      },
+      "atlas": {
+        "seconds": 0.0009,
+        "memoryReads": 374,
+        "luaInstructions": 8000
+      },
+      "session": {
+        "seconds": 0.0006,
+        "memoryReads": 273,
+        "luaInstructions": 7000
+      },
+      "flags": {
+        "seconds": 0.0008,
+        "memoryReads": 343,
+        "luaInstructions": 9000
+      },
+      "tools": {
+        "seconds": 0.001,
+        "memoryReads": 395,
+        "luaInstructions": 13000
+      },
+      "guide": {
+        "seconds": 0.0006,
+        "memoryReads": 273,
+        "luaInstructions": 7000
+      },
+      "about": {
+        "seconds": 0.0006,
+        "memoryReads": 273,
+        "luaInstructions": 7000
+      },
+      "pa": {
+        "seconds": 0.0017,
+        "memoryReads": 1108,
+        "luaInstructions": 32000
+      },
+      "shops": {
+        "seconds": 0.0026,
+        "memoryReads": 2282,
+        "luaInstructions": 44000
+      }
+    },
+    "sha256": "cbe1639c823815c5e1e4f893f44f31d84d9a5e18111fa3a12bbec15104425ad8",
+    "bytes": 793557
+  },
+  {
+    "version": "Falzar",
+    "checks": "PASS",
+    "tests": [
+      "all 22 pages execute on real initial-game RAM within 1M Lua instructions",
+      "folder, chip description, icon palette and stock",
+      "inventory and stat offsets",
+      "field HP art indicates Normal MegaMan, independent of edition Beast identity",
+      "all 35 ROM request briefs decode completely, without crossing entries",
+      "context-sensitive advice follows actual flag 041A branches",
+      "ROM P.A. recipe/code compatibility and recorded flag bank",
+      "request posting/active/goal/completion flag states",
+      "Cross and Beast unlock flags",
+      "battle HP/enemy/gauge/position/form and UI-only auto-switch fixtures",
+      "relocated toolkit GameState pointer",
+      "94 vendor rows / all 18 map references / Zenny and BugFrag pricing / finite, unlimited and unavailable stock / budgets / library flags / relocated shop pointer",
+      "real 40x48 ROM mugshot and nine PET icons; six adaptive contexts; HP threshold; shop IDs 0/18/invalid; request completion; recap deltas/dismissal/expiry/rollback; browsing stability",
+      "23 real transformation sprites, 11 linked Navis, tight-alpha centering for all 9 menu icons, independent Cross/Beast unlocks and six native panel textures",
+      "offline/title/corrupt guards",
+      "actions only expose UI settings",
+      "damage arithmetic"
+    ],
+    "perPage": {
+      "status": {
+        "seconds": 0.021,
+        "memoryReads": 12689,
+        "luaInstructions": 14000
+      },
+      "home": {
+        "seconds": 0.0035,
+        "memoryReads": 2093,
+        "luaInstructions": 8000
+      },
+      "mission": {
+        "seconds": 0.006,
+        "memoryReads": 5444,
+        "luaInstructions": 212000
+      },
+      "requests": {
+        "seconds": 0.0018,
+        "memoryReads": 658,
+        "luaInstructions": 64000
+      },
+      "request": {
+        "seconds": 0.0016,
+        "memoryReads": 658,
+        "luaInstructions": 64000
+      },
+      "folder": {
+        "seconds": 0.0044,
+        "memoryReads": 3687,
+        "luaInstructions": 12000
+      },
+      "analysis": {
+        "seconds": 0.0008,
+        "memoryReads": 395,
+        "luaInstructions": 13000
+      },
+      "library": {
+        "seconds": 0.0125,
+        "memoryReads": 10181,
+        "luaInstructions": 199000
+      },
+      "chip": {
+        "seconds": 0.0051,
+        "memoryReads": 5177,
+        "luaInstructions": 47000
+      },
+      "inventory": {
+        "seconds": 0.0011,
+        "memoryReads": 644,
+        "luaInstructions": 14000
+      },
+      "progress": {
+        "seconds": 0.0026,
+        "memoryReads": 1194,
+        "luaInstructions": 91000
+      },
+      "navicust": {
+        "seconds": 0.0017,
+        "memoryReads": 1192,
+        "luaInstructions": 31000
+      },
+      "navi": {
+        "seconds": 0.0221,
+        "memoryReads": 16801,
+        "luaInstructions": 8000
+      },
+      "battle": {
+        "seconds": 0.0007,
+        "memoryReads": 273,
+        "luaInstructions": 7000
+      },
+      "atlas": {
+        "seconds": 0.0007,
+        "memoryReads": 374,
+        "luaInstructions": 8000
+      },
+      "session": {
+        "seconds": 0.0006,
+        "memoryReads": 273,
+        "luaInstructions": 7000
+      },
+      "flags": {
+        "seconds": 0.0009,
+        "memoryReads": 343,
+        "luaInstructions": 9000
+      },
+      "tools": {
+        "seconds": 0.0008,
+        "memoryReads": 395,
+        "luaInstructions": 13000
+      },
+      "guide": {
+        "seconds": 0.0005,
+        "memoryReads": 273,
+        "luaInstructions": 7000
+      },
+      "about": {
+        "seconds": 0.0005,
+        "memoryReads": 273,
+        "luaInstructions": 7000
+      },
+      "pa": {
+        "seconds": 0.0024,
+        "memoryReads": 1104,
+        "luaInstructions": 32000
+      },
+      "shops": {
+        "seconds": 0.0027,
+        "memoryReads": 2282,
+        "luaInstructions": 44000
+      }
+    },
+    "sha256": "248e2c41cf7884aa42af1af6ee9c3d127303b7f5de21422dd9672c6234805b8e",
+    "bytes": 604531
+  }
+]

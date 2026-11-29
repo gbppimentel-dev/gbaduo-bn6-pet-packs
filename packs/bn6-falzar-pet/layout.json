@@ -1,0 +1,4873 @@
+{
+  "type": "column",
+  "children": [
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "image",
+              "src": "$megaPortrait",
+              "class": "header-emblem"
+            },
+            {
+              "type": "column",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "PET / LINK SYSTEM",
+                  "class": "eyebrow"
+                },
+                {
+                  "type": "text",
+                  "text": "MEGAMAN.EXE",
+                  "class": "brand"
+                }
+              ]
+            }
+          ],
+          "class": "header-identity"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "column",
+              "children": [
+                {
+                  "type": "image",
+                  "src": "asset:edition-emblem.png",
+                  "class": "centered-icon edition-icon"
+                }
+              ],
+              "class": "icon-well edition-icon-well"
+            },
+            {
+              "type": "text",
+              "text": "FALZAR",
+              "class": "edition"
+            }
+          ],
+          "class": "version-identity"
+        }
+      ],
+      "class": "header"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "{location}",
+          "class": "location"
+        },
+        {
+          "type": "text",
+          "text": "{connection}",
+          "class": "connection"
+        }
+      ],
+      "class": "location-row"
+    },
+    {
+      "type": "column",
+      "children": [
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "NET LINK / STANDBY",
+              "class": "link-kicker"
+            },
+            {
+              "type": "text",
+              "text": "PET CONNECTION",
+              "class": "link-kicker"
+            }
+          ],
+          "class": "link-topline"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "column",
+              "children": [
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "NAVI SIGNAL",
+                      "class": "link-micro"
+                    },
+                    {
+                      "type": "text",
+                      "text": "01",
+                      "class": "link-port"
+                    }
+                  ],
+                  "class": "link-art-top"
+                },
+                {
+                  "type": "column",
+                  "children": [
+                    {
+                      "type": "image",
+                      "src": "$linkMegaArt",
+                      "visibleIf": "$linkVerified",
+                      "class": "link-mega"
+                    },
+                    {
+                      "type": "text",
+                      "text": "?",
+                      "visibleIf": "$linkMismatch",
+                      "class": "link-unknown"
+                    }
+                  ],
+                  "class": "link-chamber"
+                },
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "image",
+                      "src": "$megaPortrait",
+                      "class": "link-mini"
+                    },
+                    {
+                      "type": "text",
+                      "text": "MEGAMAN.EXE",
+                      "class": "link-callsign"
+                    }
+                  ],
+                  "class": "link-art-label"
+                }
+              ],
+              "class": "link-art"
+            },
+            {
+              "type": "column",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "{linkTitle}",
+                  "class": "link-title"
+                },
+                {
+                  "type": "text",
+                  "text": "{linkSubtitle}",
+                  "class": "link-subtitle"
+                },
+                {
+                  "type": "list",
+                  "items": "$linkBars",
+                  "empty": "Nothing to show",
+                  "template": {
+                    "type": "column",
+                    "children": [],
+                    "class": "link-segment",
+                    "classIf": {
+                      "lit": "$lit"
+                    }
+                  },
+                  "class": "link-signal"
+                },
+                {
+                  "type": "text",
+                  "text": "{linkSignal}",
+                  "class": "link-signal-label"
+                },
+                {
+                  "type": "text",
+                  "text": "{linkInstruction}",
+                  "class": "link-instruction"
+                }
+              ],
+              "class": "link-copy"
+            }
+          ],
+          "class": "link-hero"
+        },
+        {
+          "type": "column",
+          "children": [
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "01",
+                  "class": "link-step"
+                },
+                {
+                  "type": "column",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Game Identity",
+                      "class": "link-check-name"
+                    },
+                    {
+                      "type": "text",
+                      "text": "{linkIdentity}",
+                      "class": "link-check-detail"
+                    }
+                  ],
+                  "class": "grow"
+                },
+                {
+                  "type": "text",
+                  "text": "{linkRom}",
+                  "class": "link-result"
+                }
+              ],
+              "class": "link-check"
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "02",
+                  "class": "link-step"
+                },
+                {
+                  "type": "column",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Navi Session",
+                      "class": "link-check-name"
+                    },
+                    {
+                      "type": "text",
+                      "text": "Start Or Continue To Connect",
+                      "class": "link-check-detail"
+                    }
+                  ],
+                  "class": "grow"
+                },
+                {
+                  "type": "text",
+                  "text": "Standing By",
+                  "class": "link-pending"
+                }
+              ],
+              "class": "link-check"
+            }
+          ],
+          "class": "link-checks"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "image",
+              "src": "$versionBeastArt",
+              "class": "link-beast"
+            },
+            {
+              "type": "column",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "FALZAR LINK SYSTEM",
+                  "class": "link-footer-name"
+                },
+                {
+                  "type": "text",
+                  "text": "{linkNote}",
+                  "class": "link-footer-note"
+                }
+              ],
+              "class": "grow"
+            }
+          ],
+          "class": "link-footer"
+        }
+      ],
+      "class": "waiting link-screen",
+      "visibleIf": "$waiting",
+      "classIf": {
+        "mismatch": "$linkMismatch"
+      }
+    },
+    {
+      "type": "pages",
+      "initial": "status",
+      "pages": [
+        {
+          "name": "status",
+          "child": {
+            "type": "column",
+            "children": [
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$operatorPortrait",
+                        "class": "operator-mini"
+                      },
+                      {
+                        "type": "text",
+                        "text": "OPERATOR / NOW",
+                        "class": "eyebrow"
+                      }
+                    ],
+                    "class": "operator-identity"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{contextLabel}",
+                    "class": "context-label"
+                  }
+                ],
+                "class": "now-kicker"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$naviPortrait",
+                        "class": "now-portrait"
+                      }
+                    ],
+                    "class": "now-portrait-well"
+                  },
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "row",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "{navi}.EXE",
+                            "class": "now-navi"
+                          },
+                          {
+                            "type": "text",
+                            "text": "{nowHpLabel}",
+                            "class": "now-hp-label"
+                          }
+                        ],
+                        "class": "now-name-row"
+                      },
+                      {
+                        "type": "row",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "{nowHp}",
+                            "class": "now-hp"
+                          },
+                          {
+                            "type": "text",
+                            "text": "/ {nowMaxHp}",
+                            "class": "now-hp-max"
+                          },
+                          {
+                            "type": "text",
+                            "text": "{nowHpPercent}",
+                            "class": "now-percent"
+                          }
+                        ],
+                        "class": "now-health-row"
+                      },
+                      {
+                        "type": "bar",
+                        "value": "$nowHp",
+                        "maxKey": "$nowMaxHp",
+                        "class": "hp-bar"
+                      }
+                    ],
+                    "class": "now-health"
+                  },
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "CURRENT FORM",
+                        "class": "hero-form-kicker"
+                      },
+                      {
+                        "type": "image",
+                        "src": "$activeFormArt",
+                        "class": "hero-form-art"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{currentFormLabel}",
+                        "class": "hero-form-label"
+                      }
+                    ],
+                    "class": "hero-form-status"
+                  }
+                ],
+                "class": "now-hero",
+                "visibleIf": "$showNowHero",
+                "classIf": {
+                  "danger": "$nowAlert",
+                  "compact": "$nowCompact"
+                }
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$megaPortrait",
+                        "class": "brief-portrait"
+                      },
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "{nowTitle}",
+                            "class": "now-title"
+                          },
+                          {
+                            "type": "text",
+                            "text": "{nowSubtitle}",
+                            "class": "now-subtitle"
+                          }
+                        ],
+                        "class": "grow"
+                      }
+                    ],
+                    "class": "brief-heading"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{nowBody}",
+                    "class": "now-objective"
+                  }
+                ],
+                "class": "now-brief",
+                "visibleIf": "$nowBrief",
+                "classIf": {
+                  "danger": "$nowAlert",
+                  "report-ready": "$nowRequest"
+                }
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "{nowForm}",
+                        "class": "form-name"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{nowBeast}",
+                        "class": "beast-counter"
+                      }
+                    ],
+                    "class": "form-strip"
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "list",
+                            "items": "$panels",
+                            "empty": "Nothing to show",
+                            "template": {
+                              "type": "column",
+                              "children": [
+                                {
+                                  "type": "image",
+                                  "src": "$texture",
+                                  "class": "panel-texture"
+                                },
+                                {
+                                  "type": "image",
+                                  "src": "$icon",
+                                  "visibleIf": "$player",
+                                  "class": "field-avatar"
+                                },
+                                {
+                                  "type": "text",
+                                  "text": "{label}",
+                                  "class": "field-target",
+                                  "visibleIf": "$occupied"
+                                }
+                              ],
+                              "class": "battle-cell"
+                            },
+                            "class": "battle-grid"
+                          },
+                          {
+                            "type": "text",
+                            "text": "Position Map / Terrain Not Shown",
+                            "class": "field-caption"
+                          }
+                        ],
+                        "class": "field-frame"
+                      },
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "ENEMIES",
+                            "class": "eyebrow"
+                          },
+                          {
+                            "type": "list",
+                            "items": "$enemies",
+                            "empty": "No active enemies.",
+                            "template": {
+                              "type": "column",
+                              "children": [
+                                {
+                                  "type": "row",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "text": "{marker}  {label}",
+                                      "class": "row-label"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "text": "{value}",
+                                      "class": "row-value"
+                                    }
+                                  ],
+                                  "class": "key-row"
+                                },
+                                {
+                                  "type": "bar",
+                                  "value": "$hp",
+                                  "maxKey": "$maxHp",
+                                  "class": "hp-bar"
+                                },
+                                {
+                                  "type": "text",
+                                  "text": "{note}",
+                                  "class": "micro"
+                                }
+                              ],
+                              "class": "data-row"
+                            },
+                            "class": "data-list"
+                          }
+                        ],
+                        "class": "panel"
+                      }
+                    ],
+                    "class": "tactical"
+                  },
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "{nowGaugeLabel}",
+                        "class": "now-subtitle"
+                      },
+                      {
+                        "type": "bar",
+                        "value": "$customGauge",
+                        "max": 16384,
+                        "class": "hp-bar"
+                      }
+                    ],
+                    "class": "now-gauge"
+                  }
+                ],
+                "class": "now-combat",
+                "visibleIf": "$nowBattle"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "{nowTitle}",
+                        "class": "now-title"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{nowSubtitle}",
+                        "class": "now-subtitle"
+                      }
+                    ],
+                    "class": "now-shop-heading"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{nowBody}",
+                    "class": "wallet-line"
+                  },
+                  {
+                    "type": "list",
+                    "items": "$nowShopRows",
+                    "empty": "Open Shop Scout for this vendor.",
+                    "template": {
+                      "type": "row",
+                      "children": [
+                        {
+                          "type": "column",
+                          "children": [
+                            {
+                              "type": "image",
+                              "src": "$icon",
+                              "class": "centered-icon offer-icon"
+                            }
+                          ],
+                          "class": "icon-well offer-icon-well"
+                        },
+                        {
+                          "type": "column",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "{label}",
+                              "class": "offer-name"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{tag} / {budget}",
+                              "class": "offer-note"
+                            }
+                          ],
+                          "class": "grow"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{value}",
+                          "class": "offer-price"
+                        }
+                      ],
+                      "class": "offer-row",
+                      "onClick": [
+                        {
+                          "set": {
+                            "chip": "{id}",
+                            "chipCode": "{code}"
+                          }
+                        },
+                        {
+                          "navigate": "{page}"
+                        }
+                      ]
+                    },
+                    "class": "data-list",
+                    "visibleIf": "$nowDirectShop"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Review missing chips in your Library before choosing an order in the game.",
+                    "class": "now-objective",
+                    "visibleIf": "$nowChipOrder"
+                  }
+                ],
+                "class": "now-shop",
+                "visibleIf": "$nowShop"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "{nowTitle}",
+                        "class": "now-title"
+                      },
+                      {
+                        "type": "button",
+                        "text": "CONTINUE",
+                        "onClick": {
+                          "call": "dismissRecap",
+                          "args": []
+                        },
+                        "class": "small-button"
+                      }
+                    ],
+                    "class": "now-shop-heading"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{nowSubtitle}",
+                    "class": "now-subtitle"
+                  },
+                  {
+                    "type": "list",
+                    "items": "$nowRecapRows",
+                    "empty": "Nothing to show",
+                    "template": {
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "{label}",
+                          "class": "eyebrow"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{value}",
+                          "class": "recap-value"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{note}",
+                          "class": "micro"
+                        }
+                      ],
+                      "class": "recap-stat"
+                    },
+                    "class": "recap-grid"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{nowBody}",
+                    "class": "micro"
+                  }
+                ],
+                "class": "now-recap",
+                "visibleIf": "$nowRecap"
+              },
+              {
+                "type": "list",
+                "items": "$contextActions",
+                "empty": "Nothing to show",
+                "template": {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "$icon",
+                          "class": "centered-icon context-icon"
+                        }
+                      ],
+                      "class": "icon-well context-icon-well"
+                    },
+                    {
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "{label}",
+                          "class": "context-command-name"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{caption}",
+                          "class": "context-command-caption"
+                        }
+                      ],
+                      "class": "grow"
+                    }
+                  ],
+                  "class": "context-command",
+                  "classIf": {
+                    "primary": "$primary"
+                  },
+                  "onClick": [
+                    {
+                      "set": {
+                        "request": "{request}",
+                        "shopMode": "{shopMode}",
+                        "currentShop": "{currentShop}",
+                        "shopPage": 0
+                      }
+                    },
+                    {
+                      "navigate": "{page}"
+                    }
+                  ]
+                },
+                "class": "context-commands"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "{folderSummary}",
+                    "class": "now-folder-summary"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{zenny} Z / {bugfrags} BF",
+                    "class": "now-wallet"
+                  }
+                ],
+                "class": "now-footer",
+                "visibleIf": "$nowBrief"
+              }
+            ],
+            "class": "page page-status scroll-page"
+          }
+        },
+        {
+          "name": "home",
+          "child": {
+            "type": "column",
+            "children": [
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "APPLICATIONS",
+                    "class": "section"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Select A PET Function",
+                    "class": "muted"
+                  }
+                ],
+                "class": "page-heading"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "image",
+                            "src": "$appArt.mission",
+                            "class": "centered-icon app-icon"
+                          }
+                        ],
+                        "class": "icon-well app-icon-well"
+                      },
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "MISSION",
+                            "class": "app-name"
+                          },
+                          {
+                            "type": "text",
+                            "text": "Next Objective",
+                            "class": "app-caption"
+                          }
+                        ],
+                        "class": "app-copy"
+                      },
+                      {
+                        "type": "text",
+                        "text": "01",
+                        "class": "app-index"
+                      }
+                    ],
+                    "class": "app-tile",
+                    "onClick": {
+                      "navigate": "mission"
+                    }
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "image",
+                            "src": "$appArt.requests",
+                            "class": "centered-icon app-icon"
+                          }
+                        ],
+                        "class": "icon-well app-icon-well"
+                      },
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "REQUESTS",
+                            "class": "app-name"
+                          },
+                          {
+                            "type": "text",
+                            "text": "Job Board",
+                            "class": "app-caption"
+                          }
+                        ],
+                        "class": "app-copy"
+                      },
+                      {
+                        "type": "text",
+                        "text": "02",
+                        "class": "app-index"
+                      }
+                    ],
+                    "class": "app-tile",
+                    "onClick": {
+                      "navigate": "requests"
+                    }
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "image",
+                            "src": "$appArt.atlas",
+                            "class": "centered-icon app-icon"
+                          }
+                        ],
+                        "class": "icon-well app-icon-well"
+                      },
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "ATLAS",
+                            "class": "app-name"
+                          },
+                          {
+                            "type": "text",
+                            "text": "Area Directory",
+                            "class": "app-caption"
+                          }
+                        ],
+                        "class": "app-copy"
+                      },
+                      {
+                        "type": "text",
+                        "text": "03",
+                        "class": "app-index"
+                      }
+                    ],
+                    "class": "app-tile",
+                    "onClick": {
+                      "navigate": "atlas"
+                    }
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "image",
+                            "src": "$appArt.folder",
+                            "class": "centered-icon app-icon"
+                          }
+                        ],
+                        "class": "icon-well app-icon-well"
+                      },
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "FOLDER",
+                            "class": "app-name"
+                          },
+                          {
+                            "type": "text",
+                            "text": "Battle Chips",
+                            "class": "app-caption"
+                          }
+                        ],
+                        "class": "app-copy"
+                      },
+                      {
+                        "type": "text",
+                        "text": "04",
+                        "class": "app-index"
+                      }
+                    ],
+                    "class": "app-tile",
+                    "onClick": {
+                      "navigate": "folder"
+                    }
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "image",
+                            "src": "$appArt.library",
+                            "class": "centered-icon app-icon"
+                          }
+                        ],
+                        "class": "icon-well app-icon-well"
+                      },
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "LIBRARY",
+                            "class": "app-name"
+                          },
+                          {
+                            "type": "text",
+                            "text": "Chip Collection",
+                            "class": "app-caption"
+                          }
+                        ],
+                        "class": "app-copy"
+                      },
+                      {
+                        "type": "text",
+                        "text": "05",
+                        "class": "app-index"
+                      }
+                    ],
+                    "class": "app-tile",
+                    "onClick": {
+                      "navigate": "library"
+                    }
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "image",
+                            "src": "$appArt.pa",
+                            "class": "centered-icon app-icon"
+                          }
+                        ],
+                        "class": "icon-well app-icon-well"
+                      },
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "P.A. LAB",
+                            "class": "app-name"
+                          },
+                          {
+                            "type": "text",
+                            "text": "Combinations",
+                            "class": "app-caption"
+                          }
+                        ],
+                        "class": "app-copy"
+                      },
+                      {
+                        "type": "text",
+                        "text": "06",
+                        "class": "app-index"
+                      }
+                    ],
+                    "class": "app-tile",
+                    "onClick": {
+                      "navigate": "pa"
+                    }
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "image",
+                            "src": "$appArt.navicust",
+                            "class": "centered-icon app-icon"
+                          }
+                        ],
+                        "class": "icon-well app-icon-well"
+                      },
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "NAVICUST",
+                            "class": "app-name"
+                          },
+                          {
+                            "type": "text",
+                            "text": "Installed Parts",
+                            "class": "app-caption"
+                          }
+                        ],
+                        "class": "app-copy"
+                      },
+                      {
+                        "type": "text",
+                        "text": "07",
+                        "class": "app-index"
+                      }
+                    ],
+                    "class": "app-tile",
+                    "onClick": {
+                      "navigate": "navicust"
+                    }
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "image",
+                            "src": "$appArt.navi",
+                            "class": "centered-icon app-icon"
+                          }
+                        ],
+                        "class": "icon-well app-icon-well"
+                      },
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "NAVI",
+                            "class": "app-name"
+                          },
+                          {
+                            "type": "text",
+                            "text": "Crosses & Abilities",
+                            "class": "app-caption"
+                          }
+                        ],
+                        "class": "app-copy"
+                      },
+                      {
+                        "type": "text",
+                        "text": "08",
+                        "class": "app-index"
+                      }
+                    ],
+                    "class": "app-tile",
+                    "onClick": {
+                      "navigate": "navi"
+                    }
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "image",
+                            "src": "$appArt.battle",
+                            "class": "centered-icon app-icon"
+                          }
+                        ],
+                        "class": "icon-well app-icon-well"
+                      },
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "BATTLE",
+                            "class": "app-name"
+                          },
+                          {
+                            "type": "text",
+                            "text": "Live Telemetry",
+                            "class": "app-caption"
+                          }
+                        ],
+                        "class": "app-copy"
+                      },
+                      {
+                        "type": "text",
+                        "text": "09",
+                        "class": "app-index"
+                      }
+                    ],
+                    "class": "app-tile",
+                    "onClick": {
+                      "navigate": "battle"
+                    }
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "image",
+                            "src": "$appArt.analysis",
+                            "class": "centered-icon app-icon"
+                          }
+                        ],
+                        "class": "icon-well app-icon-well"
+                      },
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "FOLDER LAB",
+                            "class": "app-name"
+                          },
+                          {
+                            "type": "text",
+                            "text": "Codes & Draw Odds",
+                            "class": "app-caption"
+                          }
+                        ],
+                        "class": "app-copy"
+                      },
+                      {
+                        "type": "text",
+                        "text": "10",
+                        "class": "app-index"
+                      }
+                    ],
+                    "class": "app-tile",
+                    "onClick": {
+                      "navigate": "analysis"
+                    }
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "image",
+                            "src": "$appArt.shops",
+                            "class": "centered-icon app-icon"
+                          }
+                        ],
+                        "class": "icon-well app-icon-well"
+                      },
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "SHOP SCOUT",
+                            "class": "app-name"
+                          },
+                          {
+                            "type": "text",
+                            "text": "Offers & Budgets",
+                            "class": "app-caption"
+                          }
+                        ],
+                        "class": "app-copy"
+                      },
+                      {
+                        "type": "text",
+                        "text": "11",
+                        "class": "app-index"
+                      }
+                    ],
+                    "class": "app-tile",
+                    "onClick": {
+                      "navigate": "shops"
+                    }
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "image",
+                            "src": "$appArt.inventory",
+                            "class": "centered-icon app-icon"
+                          }
+                        ],
+                        "class": "icon-well app-icon-well"
+                      },
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "INVENTORY",
+                            "class": "app-name"
+                          },
+                          {
+                            "type": "text",
+                            "text": "Items & Supplies",
+                            "class": "app-caption"
+                          }
+                        ],
+                        "class": "app-copy"
+                      },
+                      {
+                        "type": "text",
+                        "text": "12",
+                        "class": "app-index"
+                      }
+                    ],
+                    "class": "app-tile",
+                    "onClick": {
+                      "navigate": "inventory"
+                    }
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "image",
+                            "src": "$appArt.progress",
+                            "class": "centered-icon app-icon"
+                          }
+                        ],
+                        "class": "icon-well app-icon-well"
+                      },
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "COLLECTION",
+                            "class": "app-name"
+                          },
+                          {
+                            "type": "text",
+                            "text": "Progress Tracker",
+                            "class": "app-caption"
+                          }
+                        ],
+                        "class": "app-copy"
+                      },
+                      {
+                        "type": "text",
+                        "text": "13",
+                        "class": "app-index"
+                      }
+                    ],
+                    "class": "app-tile",
+                    "onClick": {
+                      "navigate": "progress"
+                    }
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "image",
+                            "src": "$appArt.session",
+                            "class": "centered-icon app-icon"
+                          }
+                        ],
+                        "class": "icon-well app-icon-well"
+                      },
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "JOURNAL",
+                            "class": "app-name"
+                          },
+                          {
+                            "type": "text",
+                            "text": "Session Events",
+                            "class": "app-caption"
+                          }
+                        ],
+                        "class": "app-copy"
+                      },
+                      {
+                        "type": "text",
+                        "text": "14",
+                        "class": "app-index"
+                      }
+                    ],
+                    "class": "app-tile",
+                    "onClick": {
+                      "navigate": "session"
+                    }
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "image",
+                            "src": "$appArt.tools",
+                            "class": "centered-icon app-icon"
+                          }
+                        ],
+                        "class": "icon-well app-icon-well"
+                      },
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "CALCULATOR",
+                            "class": "app-name"
+                          },
+                          {
+                            "type": "text",
+                            "text": "Damage Planning",
+                            "class": "app-caption"
+                          }
+                        ],
+                        "class": "app-copy"
+                      },
+                      {
+                        "type": "text",
+                        "text": "15",
+                        "class": "app-index"
+                      }
+                    ],
+                    "class": "app-tile",
+                    "onClick": {
+                      "navigate": "tools"
+                    }
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "image",
+                            "src": "$appArt.flags",
+                            "class": "centered-icon app-icon"
+                          }
+                        ],
+                        "class": "icon-well app-icon-well"
+                      },
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "FLAG LAB",
+                            "class": "app-name"
+                          },
+                          {
+                            "type": "text",
+                            "text": "Event Inspector",
+                            "class": "app-caption"
+                          }
+                        ],
+                        "class": "app-copy"
+                      },
+                      {
+                        "type": "text",
+                        "text": "16",
+                        "class": "app-index"
+                      }
+                    ],
+                    "class": "app-tile",
+                    "onClick": {
+                      "navigate": "flags"
+                    }
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "image",
+                            "src": "$appArt.guide",
+                            "class": "centered-icon app-icon"
+                          }
+                        ],
+                        "class": "icon-well app-icon-well"
+                      },
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "FIELD GUIDE",
+                            "class": "app-name"
+                          },
+                          {
+                            "type": "text",
+                            "text": "Game Reference",
+                            "class": "app-caption"
+                          }
+                        ],
+                        "class": "app-copy"
+                      },
+                      {
+                        "type": "text",
+                        "text": "17",
+                        "class": "app-index"
+                      }
+                    ],
+                    "class": "app-tile",
+                    "onClick": {
+                      "navigate": "guide"
+                    }
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "image",
+                            "src": "$appArt.about",
+                            "class": "centered-icon app-icon"
+                          }
+                        ],
+                        "class": "icon-well app-icon-well"
+                      },
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "SETTINGS",
+                            "class": "app-name"
+                          },
+                          {
+                            "type": "text",
+                            "text": "PET Preferences",
+                            "class": "app-caption"
+                          }
+                        ],
+                        "class": "app-copy"
+                      },
+                      {
+                        "type": "text",
+                        "text": "18",
+                        "class": "app-index"
+                      }
+                    ],
+                    "class": "app-tile",
+                    "onClick": {
+                      "navigate": "about"
+                    }
+                  }
+                ],
+                "class": "app-grid"
+              }
+            ],
+            "class": "page page-home scroll-page"
+          }
+        },
+        {
+          "name": "mission",
+          "child": {
+            "type": "column",
+            "children": [
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "MISSION CONTROL",
+                    "class": "section"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Your Next Move, From Your Navi.",
+                    "class": "muted"
+                  }
+                ],
+                "class": "page-heading"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "{chapterLabel}",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{objective}",
+                    "class": "objective"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{hintConfidence}",
+                    "class": "micro"
+                  }
+                ],
+                "class": "panel briefing"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "button",
+                    "text": "REQUEST BOARD",
+                    "onClick": {
+                      "navigate": "requests"
+                    },
+                    "class": "button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "FLAGS USED",
+                    "onClick": {
+                      "navigate": "flags"
+                    },
+                    "class": "button"
+                  }
+                ],
+                "class": "toolbar"
+              },
+              {
+                "type": "text",
+                "text": "CURRENT REQUESTS",
+                "class": "eyebrow"
+              },
+              {
+                "type": "list",
+                "items": "$activeRequests",
+                "empty": "No active request.",
+                "template": {
+                  "type": "column",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "{name}",
+                      "class": "row-label"
+                    },
+                    {
+                      "type": "text",
+                      "text": "{value}",
+                      "class": "row-value"
+                    },
+                    {
+                      "type": "text",
+                      "text": "{note}",
+                      "class": "muted"
+                    }
+                  ],
+                  "class": "data-row",
+                  "onClick": [
+                    {
+                      "set": {
+                        "request": "{id}"
+                      }
+                    },
+                    {
+                      "navigate": "request"
+                    }
+                  ]
+                },
+                "class": "data-list"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "STORY STATE",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{chapterCode}",
+                    "class": "mono"
+                  },
+                  {
+                    "type": "list",
+                    "items": "$hintTrace",
+                    "empty": "No flag branch was needed for this hint.",
+                    "template": {
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "row",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "{label}",
+                              "class": "row-label"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{value}",
+                              "class": "row-value"
+                            }
+                          ],
+                          "class": "key-row"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{note}",
+                          "class": "muted"
+                        }
+                      ],
+                      "class": "data-row"
+                    },
+                    "class": "data-list"
+                  }
+                ],
+                "class": "panel"
+              }
+            ],
+            "class": "page page-mission scroll-page"
+          }
+        },
+        {
+          "name": "requests",
+          "child": {
+            "type": "column",
+            "children": [
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "REQUEST BBS",
+                    "class": "section"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{requestSummary}",
+                    "class": "muted"
+                  }
+                ],
+                "class": "page-heading"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "button",
+                    "text": "REVEAL / HIDE UNPOSTED",
+                    "onClick": {
+                      "call": "toggle",
+                      "args": [
+                        "showLocked"
+                      ]
+                    },
+                    "class": "small-button"
+                  }
+                ],
+                "class": "toolbar"
+              },
+              {
+                "type": "text",
+                "text": "{requestVisibility}",
+                "class": "micro"
+              },
+              {
+                "type": "list",
+                "items": "$requests",
+                "empty": "No posted requests yet. The request board unlocks as the story advances.",
+                "template": {
+                  "type": "column",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "{name}",
+                      "class": "row-label"
+                    },
+                    {
+                      "type": "row",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "{value}",
+                          "class": "row-value"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{note}",
+                          "class": "muted"
+                        }
+                      ],
+                      "class": "key-row"
+                    }
+                  ],
+                  "class": "data-row",
+                  "onClick": [
+                    {
+                      "set": {
+                        "request": "{id}"
+                      }
+                    },
+                    {
+                      "navigate": "request"
+                    }
+                  ]
+                },
+                "class": "data-list"
+              }
+            ],
+            "class": "page page-requests scroll-page"
+          }
+        },
+        {
+          "name": "request",
+          "child": {
+            "type": "column",
+            "children": [
+              {
+                "type": "button",
+                "text": "‹ REQUEST BOARD",
+                "onClick": {
+                  "navigate": "requests"
+                },
+                "class": "button"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "{requestDetail.name}",
+                    "class": "section"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{requestDetail.value}",
+                    "class": "muted"
+                  }
+                ],
+                "class": "page-heading"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "REQUEST BRIEF",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{requestDetail.description}",
+                    "class": "objective"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{requestDetail.textStatus}",
+                    "class": "micro"
+                  }
+                ],
+                "class": "panel"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "LIVE QUEST FLAGS",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{requestDetail.flags}",
+                    "class": "mono"
+                  }
+                ],
+                "class": "panel"
+              },
+              {
+                "type": "text",
+                "text": "REPORT BACK means the game’s objective-complete flag is set. The original request text gives the client and task.",
+                "class": "muted"
+              }
+            ],
+            "class": "page page-request scroll-page"
+          }
+        },
+        {
+          "name": "folder",
+          "child": {
+            "type": "column",
+            "children": [
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "CHIP FOLDER",
+                    "class": "section"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{folderViewLabel}",
+                    "class": "muted"
+                  }
+                ],
+                "class": "page-heading"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "button",
+                    "text": "1",
+                    "onClick": {
+                      "set": {
+                        "folder": 0
+                      }
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "2",
+                    "onClick": {
+                      "set": {
+                        "folder": 1
+                      }
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "3",
+                    "onClick": {
+                      "set": {
+                        "folder": 2
+                      }
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "ANALYZE",
+                    "onClick": {
+                      "navigate": "analysis"
+                    },
+                    "class": "button"
+                  }
+                ],
+                "class": "toolbar"
+              },
+              {
+                "type": "text",
+                "text": "{folderNote}",
+                "class": "micro"
+              },
+              {
+                "type": "list",
+                "items": "$folder",
+                "empty": "Folder unavailable or not unlocked.",
+                "template": {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "{slotLabel}",
+                      "class": "slot"
+                    },
+                    {
+                      "type": "image",
+                      "src": "$icon",
+                      "class": "chip-icon"
+                    },
+                    {
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "{name}",
+                          "class": "chip-name"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{marker}",
+                          "class": "muted"
+                        }
+                      ],
+                      "class": "grow"
+                    },
+                    {
+                      "type": "text",
+                      "text": "{code}",
+                      "class": "chip-code"
+                    },
+                    {
+                      "type": "text",
+                      "text": "{powerText}",
+                      "class": "chip-power"
+                    }
+                  ],
+                  "class": "chip-row",
+                  "onClick": [
+                    {
+                      "set": {
+                        "chip": "{id}",
+                        "chipCode": "{code}"
+                      }
+                    },
+                    {
+                      "navigate": "chip"
+                    }
+                  ]
+                },
+                "class": "data-list"
+              }
+            ],
+            "class": "page page-folder"
+          }
+        },
+        {
+          "name": "analysis",
+          "child": {
+            "type": "column",
+            "children": [
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "FOLDER LAB",
+                    "class": "section"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Analyzes The Selected Folder Without Changing It.",
+                    "class": "muted"
+                  }
+                ],
+                "class": "page-heading"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "button",
+                    "text": "FOLDER 1",
+                    "onClick": {
+                      "set": {
+                        "folder": 0
+                      }
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "FOLDER 2",
+                    "onClick": {
+                      "set": {
+                        "folder": 1
+                      }
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "FOLDER 3",
+                    "onClick": {
+                      "set": {
+                        "folder": 2
+                      }
+                    },
+                    "class": "small-button"
+                  }
+                ],
+                "class": "toolbar"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "COMPOSITION",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{analysis.total} chips · {analysis.codes} letters · {analysis.stars} wildcards",
+                    "class": "summary"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Standard {analysis.standard} / Mega {analysis.mega} of {analysis.megaLimit} / Giga {analysis.giga} of {analysis.gigaLimit}",
+                    "class": "note"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Total MB {analysis.totalMB} · mean printed damage {analysis.avgDamage}",
+                    "class": "muted"
+                  }
+                ],
+                "class": "panel"
+              },
+              {
+                "type": "list",
+                "items": "$folderWarnings",
+                "empty": "Nothing to show",
+                "template": {
+                  "type": "column",
+                  "children": [
+                    {
+                      "type": "row",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "{label}",
+                          "class": "row-label"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{value}",
+                          "class": "row-value"
+                        }
+                      ],
+                      "class": "key-row"
+                    },
+                    {
+                      "type": "text",
+                      "text": "{note}",
+                      "class": "muted"
+                    }
+                  ],
+                  "class": "data-row"
+                },
+                "class": "data-list"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "CODE DISTRIBUTION",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "list",
+                    "items": "$codeCounts",
+                    "empty": "Nothing to show",
+                    "template": {
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "row",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "{label}",
+                              "class": "row-label"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{value}",
+                              "class": "row-value"
+                            }
+                          ],
+                          "class": "key-row"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{note}",
+                          "class": "muted"
+                        }
+                      ],
+                      "class": "data-row"
+                    },
+                    "class": "data-list"
+                  }
+                ],
+                "class": "panel"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "DUPLICATES",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "list",
+                    "items": "$duplicates",
+                    "empty": "No duplicates.",
+                    "template": {
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "row",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "{label}",
+                              "class": "row-label"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{value}",
+                              "class": "row-value"
+                            }
+                          ],
+                          "class": "key-row"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{note}",
+                          "class": "muted"
+                        }
+                      ],
+                      "class": "data-row"
+                    },
+                    "class": "data-list"
+                  }
+                ],
+                "class": "panel"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "DRAW PROBABILITY / {drawChip}",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "list",
+                    "items": "$drawOdds",
+                    "empty": "Nothing to show",
+                    "template": {
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "row",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "{label}",
+                              "class": "row-label"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{value}",
+                              "class": "row-value"
+                            }
+                          ],
+                          "class": "key-row"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{note}",
+                          "class": "muted"
+                        }
+                      ],
+                      "class": "data-row"
+                    },
+                    "class": "data-list"
+                  },
+                  {
+                    "type": "text",
+                    "text": "At least one copy in a uniformly random draw from 30 chips. Regular/Tag forcing and in-battle draws are excluded from this model.",
+                    "class": "muted"
+                  }
+                ],
+                "class": "panel"
+              }
+            ],
+            "class": "page page-analysis scroll-page"
+          }
+        },
+        {
+          "name": "library",
+          "child": {
+            "type": "column",
+            "children": [
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "CHIP LIBRARY",
+                    "class": "section"
+                  },
+                  {
+                    "type": "text",
+                    "text": "USA-Accessible Chips, Including Tradable Opposite-Version Chips.",
+                    "class": "muted"
+                  }
+                ],
+                "class": "page-heading"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "button",
+                    "text": "ALL",
+                    "onClick": {
+                      "set": {
+                        "libMode": "all",
+                        "libPage": 0
+                      }
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "MISSING",
+                    "onClick": {
+                      "set": {
+                        "libMode": "missing",
+                        "libPage": 0
+                      }
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "OWNED",
+                    "onClick": {
+                      "set": {
+                        "libMode": "owned",
+                        "libPage": 0
+                      }
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "P.A.",
+                    "onClick": {
+                      "set": {
+                        "libMode": "pa",
+                        "libPage": 0
+                      }
+                    },
+                    "class": "small-button"
+                  }
+                ],
+                "class": "toolbar"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "button",
+                    "text": "CLASS",
+                    "onClick": {
+                      "call": "cycle",
+                      "args": [
+                        "libKind"
+                      ]
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "CODE",
+                    "onClick": {
+                      "call": "cycle",
+                      "args": [
+                        "libCode"
+                      ]
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "A–Z GROUP",
+                    "onClick": {
+                      "call": "cycle",
+                      "args": [
+                        "libLetter"
+                      ]
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "RESET",
+                    "onClick": {
+                      "call": "resetLibrary",
+                      "args": []
+                    },
+                    "class": "small-button"
+                  }
+                ],
+                "class": "toolbar"
+              },
+              {
+                "type": "text",
+                "text": "{libraryFilter}",
+                "class": "micro"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "button",
+                    "text": "‹ PREV",
+                    "onClick": {
+                      "call": "bump",
+                      "args": [
+                        "libPage",
+                        -1
+                      ]
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{libraryPage}",
+                    "class": "muted"
+                  },
+                  {
+                    "type": "button",
+                    "text": "NEXT ›",
+                    "onClick": {
+                      "call": "bump",
+                      "args": [
+                        "libPage",
+                        1
+                      ]
+                    },
+                    "class": "small-button"
+                  }
+                ],
+                "class": "pager"
+              },
+              {
+                "type": "list",
+                "items": "$library",
+                "empty": "No chips match these filters.",
+                "template": {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "{number}",
+                      "class": "slot"
+                    },
+                    {
+                      "type": "image",
+                      "src": "$icon",
+                      "class": "chip-icon"
+                    },
+                    {
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "{name}",
+                          "class": "chip-name"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{note}",
+                          "class": "muted"
+                        }
+                      ],
+                      "class": "grow"
+                    },
+                    {
+                      "type": "text",
+                      "text": "{value}",
+                      "class": "tiny-status"
+                    },
+                    {
+                      "type": "text",
+                      "text": "{powerText}",
+                      "class": "chip-power"
+                    }
+                  ],
+                  "class": "chip-row",
+                  "onClick": [
+                    {
+                      "set": {
+                        "chip": "{id}",
+                        "chipCode": "{code}"
+                      }
+                    },
+                    {
+                      "navigate": "chip"
+                    }
+                  ]
+                },
+                "class": "data-list"
+              }
+            ],
+            "class": "page page-library"
+          }
+        },
+        {
+          "name": "chip",
+          "child": {
+            "type": "column",
+            "children": [
+              {
+                "type": "button",
+                "text": "‹ BACK",
+                "onClick": "back",
+                "class": "small-button"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "image",
+                    "src": "$detail.art",
+                    "class": "chip-art"
+                  },
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "{detail.kind}",
+                        "class": "eyebrow"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{detail.name}",
+                        "class": "detail-title"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{detail.code} / {detail.mb} MB / {detail.element}",
+                        "class": "note"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{detail.libraryStatus}",
+                        "class": "micro"
+                      }
+                    ],
+                    "class": "grow"
+                  }
+                ],
+                "class": "panel chip-showcase"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "CHIP DATA",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "text",
+                    "text": "POWER {detail.powerText} / LIBRARY NO. {detail.number}",
+                    "class": "summary"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{detail.description}",
+                    "class": "objective"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{detail.descStatus}",
+                    "class": "micro"
+                  }
+                ],
+                "class": "panel"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "CODES / PACK STOCK",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{detail.codes}",
+                    "class": "code-string"
+                  },
+                  {
+                    "type": "list",
+                    "items": "$detail.stock",
+                    "empty": "Nothing to show",
+                    "template": {
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "row",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "{label}",
+                              "class": "row-label"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{value}",
+                              "class": "row-value"
+                            }
+                          ],
+                          "class": "key-row"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{note}",
+                          "class": "muted"
+                        }
+                      ],
+                      "class": "data-row"
+                    },
+                    "class": "data-list"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Pack {detail.totalStock} / In folders {detail.inFolders}",
+                    "class": "note"
+                  }
+                ],
+                "class": "panel"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "SHOP OFFERS FOR THIS CHIP",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "list",
+                    "items": "$shopOffers",
+                    "empty": "No direct shop offers found.",
+                    "template": {
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "row",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "{label}",
+                              "class": "row-label"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{value}",
+                              "class": "row-value"
+                            }
+                          ],
+                          "class": "key-row"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{note}",
+                          "class": "muted"
+                        }
+                      ],
+                      "class": "data-row"
+                    },
+                    "class": "data-list"
+                  }
+                ],
+                "class": "panel"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "button",
+                    "text": "SHOP SCOUT",
+                    "onClick": [
+                      {
+                        "set": {
+                          "shopMode": "selected",
+                          "shopPage": 0
+                        }
+                      },
+                      {
+                        "navigate": "shops"
+                      }
+                    ],
+                    "class": "button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "DRAW ODDS",
+                    "onClick": {
+                      "navigate": "analysis"
+                    },
+                    "class": "button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "DAMAGE LAB",
+                    "onClick": {
+                      "navigate": "tools"
+                    },
+                    "class": "button"
+                  }
+                ],
+                "class": "toolbar"
+              }
+            ],
+            "class": "page page-chip scroll-page"
+          }
+        },
+        {
+          "name": "inventory",
+          "child": {
+            "type": "column",
+            "children": [
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "INVENTORY",
+                    "class": "section"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{subCapacity} SubChips Per Type",
+                    "class": "muted"
+                  }
+                ],
+                "class": "page-heading"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "SUBCHIPS",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "list",
+                    "items": "$subchips",
+                    "empty": "Nothing to show",
+                    "template": {
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "row",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "{label}",
+                              "class": "row-label"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{value}",
+                              "class": "row-value"
+                            }
+                          ],
+                          "class": "key-row"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{note}",
+                          "class": "muted"
+                        }
+                      ],
+                      "class": "data-row"
+                    },
+                    "class": "data-list"
+                  }
+                ],
+                "class": "panel"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "KEY ITEMS",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "list",
+                    "items": "$keyItems",
+                    "empty": "No key items.",
+                    "template": {
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "row",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "{label}",
+                              "class": "row-label"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{value}",
+                              "class": "row-value"
+                            }
+                          ],
+                          "class": "key-row"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{note}",
+                          "class": "muted"
+                        }
+                      ],
+                      "class": "data-row"
+                    },
+                    "class": "data-list"
+                  }
+                ],
+                "class": "panel"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "UPGRADE ITEMS",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "list",
+                    "items": "$upgradeItems",
+                    "empty": "Nothing to show",
+                    "template": {
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "row",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "{label}",
+                              "class": "row-label"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{value}",
+                              "class": "row-value"
+                            }
+                          ],
+                          "class": "key-row"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{note}",
+                          "class": "muted"
+                        }
+                      ],
+                      "class": "data-row"
+                    },
+                    "class": "data-list"
+                  }
+                ],
+                "class": "panel"
+              }
+            ],
+            "class": "page page-inventory scroll-page"
+          }
+        },
+        {
+          "name": "progress",
+          "child": {
+            "type": "column",
+            "children": [
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "COLLECTION TRACKER",
+                    "class": "section"
+                  }
+                ],
+                "class": "page-heading"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "REGISTERED USA CHIP IDS",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "list",
+                    "items": "$collection",
+                    "empty": "Nothing to show",
+                    "template": {
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "row",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "{label}",
+                              "class": "row-label"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{value}",
+                              "class": "row-value"
+                            }
+                          ],
+                          "class": "key-row"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{note}",
+                          "class": "muted"
+                        }
+                      ],
+                      "class": "data-row"
+                    },
+                    "class": "data-list"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Mega totals include both version rosters. Traded counterparts may share an in-game library number.",
+                    "class": "micro"
+                  }
+                ],
+                "class": "panel"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "PERMANENT UPGRADES",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "list",
+                    "items": "$progressRows",
+                    "empty": "Nothing to show",
+                    "template": {
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "row",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "{label}",
+                              "class": "row-label"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{value}",
+                              "class": "row-value"
+                            }
+                          ],
+                          "class": "key-row"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{note}",
+                          "class": "muted"
+                        }
+                      ],
+                      "class": "data-row"
+                    },
+                    "class": "data-list"
+                  }
+                ],
+                "class": "panel"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "REQUEST PROGRESS",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{collectionRequests}",
+                    "class": "summary"
+                  }
+                ],
+                "class": "panel"
+              },
+              {
+                "type": "button",
+                "text": "FIND MISSING CHIPS",
+                "onClick": {
+                  "navigate": "library"
+                },
+                "class": "button"
+              }
+            ],
+            "class": "page page-progress scroll-page"
+          }
+        },
+        {
+          "name": "navicust",
+          "child": {
+            "type": "column",
+            "children": [
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "NAVI CUSTOMIZER",
+                    "class": "section"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{ncpSummary}",
+                    "class": "muted"
+                  }
+                ],
+                "class": "page-heading"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "list",
+                    "items": "$ncpGrid",
+                    "empty": "Nothing to show",
+                    "template": {
+                      "type": "text",
+                      "text": "{label}",
+                      "class": "ncp-cell",
+                      "classIf": {
+                        "outside": "$outer"
+                      },
+                      "bindStyle": {
+                        "background-color": "{color}",
+                        "color": "{ink}"
+                      }
+                    },
+                    "class": "ncp-grid"
+                  },
+                  {
+                    "type": "list",
+                    "items": "$ncpParts",
+                    "empty": "No installed programs.",
+                    "template": {
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "{label}",
+                          "class": "row-label"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{value}",
+                          "class": "note"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{note}",
+                          "class": "muted"
+                        }
+                      ],
+                      "class": "data-row",
+                      "onClick": {
+                        "set": {
+                          "ncp": "{id}"
+                        }
+                      }
+                    },
+                    "class": "data-list"
+                  }
+                ],
+                "class": "cust-workspace"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "{ncpDetail.name}",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{ncpDetail.description}",
+                    "class": "objective"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{ncpDetail.status}",
+                    "class": "micro"
+                  }
+                ],
+                "class": "panel"
+              },
+              {
+                "type": "button",
+                "text": "ACTIVE ABILITIES / BUGS",
+                "onClick": {
+                  "navigate": "navi"
+                },
+                "class": "button"
+              },
+              {
+                "type": "text",
+                "text": "Outer squares show the off-grid margin. The center row marks the command line. Numbers match placement slots.",
+                "class": "micro"
+              }
+            ],
+            "class": "page page-navicust scroll-page"
+          }
+        },
+        {
+          "name": "navi",
+          "child": {
+            "type": "column",
+            "children": [
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "{navi} / STATUS",
+                    "class": "section"
+                  }
+                ],
+                "class": "page-heading"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "image",
+                    "src": "$versionBeastArt",
+                    "class": "beast-showcase-art"
+                  },
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "FALZAR BEAST",
+                        "class": "beast-showcase-name"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{beastUnlock}",
+                        "class": "beast-unlock"
+                      },
+                      {
+                        "type": "text",
+                        "text": "Cross System / Beast Out",
+                        "class": "beast-showcase-subtitle"
+                      }
+                    ],
+                    "class": "grow"
+                  }
+                ],
+                "class": "beast-showcase"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "button",
+                    "text": "CROSS FORMS",
+                    "onClick": {
+                      "set": {
+                        "fusionMode": "cross"
+                      }
+                    },
+                    "classIf": {
+                      "is-selected": "$fusionIsCross"
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "BEAST FUSIONS",
+                    "onClick": {
+                      "set": {
+                        "fusionMode": "beast"
+                      }
+                    },
+                    "classIf": {
+                      "is-selected": "$fusionIsBeast"
+                    },
+                    "class": "small-button"
+                  }
+                ],
+                "class": "toolbar"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "{fusionHeading}",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "list",
+                    "items": "$crosses",
+                    "empty": "Nothing to show",
+                    "template": {
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "$icon",
+                          "class": "cross-icon"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{label}",
+                          "class": "cross-name"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{value}",
+                          "class": "cross-state"
+                        }
+                      ],
+                      "class": "cross-card",
+                      "classIf": {
+                        "locked": "$locked"
+                      }
+                    },
+                    "class": "cross-grid"
+                  }
+                ],
+                "class": "panel"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "LIVE STATS",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "list",
+                    "items": "$naviStats",
+                    "empty": "Nothing to show",
+                    "template": {
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "row",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "{label}",
+                              "class": "row-label"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{value}",
+                              "class": "row-value"
+                            }
+                          ],
+                          "class": "key-row"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{note}",
+                          "class": "muted"
+                        }
+                      ],
+                      "class": "data-row"
+                    },
+                    "class": "data-list"
+                  }
+                ],
+                "class": "panel"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "ABILITY FLAGS",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "list",
+                    "items": "$abilities",
+                    "empty": "Nothing to show",
+                    "template": {
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "row",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "{label}",
+                              "class": "row-label"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{value}",
+                              "class": "row-value"
+                            }
+                          ],
+                          "class": "key-row"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{note}",
+                          "class": "muted"
+                        }
+                      ],
+                      "class": "data-row"
+                    },
+                    "class": "data-list"
+                  }
+                ],
+                "class": "panel"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "BUG INDICATORS",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "list",
+                    "items": "$bugs",
+                    "empty": "No listed bug indicators are active.",
+                    "template": {
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "row",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "{label}",
+                              "class": "row-label"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{value}",
+                              "class": "row-value"
+                            }
+                          ],
+                          "class": "key-row"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{note}",
+                          "class": "muted"
+                        }
+                      ],
+                      "class": "data-row"
+                    },
+                    "class": "data-list"
+                  }
+                ],
+                "class": "panel"
+              },
+              {
+                "type": "text",
+                "text": "Unlocks use persistent Cross flags. Battle availability can also depend on current form, weakness hits and battle rules.",
+                "class": "micro"
+              }
+            ],
+            "class": "page page-navi scroll-page"
+          }
+        },
+        {
+          "name": "battle",
+          "child": {
+            "type": "column",
+            "children": [
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "BATTLE TELEMETRY",
+                    "class": "section"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{battleState}",
+                    "class": "muted"
+                  }
+                ],
+                "class": "page-heading"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "{navi}",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{battleHp} / {battleMaxHp} HP",
+                    "class": "hp-small"
+                  },
+                  {
+                    "type": "bar",
+                    "value": "$battleHp",
+                    "maxKey": "$battleMaxHp",
+                    "class": "hp-bar"
+                  }
+                ],
+                "class": "panel combat-health"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "list",
+                        "items": "$panels",
+                        "empty": "Nothing to show",
+                        "template": {
+                          "type": "column",
+                          "children": [
+                            {
+                              "type": "image",
+                              "src": "$texture",
+                              "class": "panel-texture"
+                            },
+                            {
+                              "type": "image",
+                              "src": "$icon",
+                              "visibleIf": "$player",
+                              "class": "field-avatar"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{label}",
+                              "class": "field-target",
+                              "visibleIf": "$occupied"
+                            }
+                          ],
+                          "class": "battle-cell"
+                        },
+                        "class": "battle-grid"
+                      },
+                      {
+                        "type": "text",
+                        "text": "Position Map / Terrain Not Shown",
+                        "class": "field-caption"
+                      }
+                    ],
+                    "class": "field-frame"
+                  },
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "ENEMIES",
+                        "class": "eyebrow"
+                      },
+                      {
+                        "type": "list",
+                        "items": "$enemies",
+                        "empty": "No active enemies.",
+                        "template": {
+                          "type": "column",
+                          "children": [
+                            {
+                              "type": "row",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "{marker}  {label}",
+                                  "class": "row-label"
+                                },
+                                {
+                                  "type": "text",
+                                  "text": "{value}",
+                                  "class": "row-value"
+                                }
+                              ],
+                              "class": "key-row"
+                            },
+                            {
+                              "type": "bar",
+                              "value": "$hp",
+                              "maxKey": "$maxHp",
+                              "class": "hp-bar"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{note}",
+                              "class": "micro"
+                            }
+                          ],
+                          "class": "data-row"
+                        },
+                        "class": "data-list"
+                      }
+                    ],
+                    "class": "panel"
+                  }
+                ],
+                "class": "tactical"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "CUSTOM GAUGE",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "bar",
+                    "value": "$customGauge",
+                    "max": 16384,
+                    "class": "hp-bar"
+                  }
+                ],
+                "class": "panel"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "BATTLE STATUS",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "list",
+                    "items": "$battleAbilities",
+                    "empty": "Battle details appear during combat.",
+                    "template": {
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "row",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "{label}",
+                              "class": "row-label"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{value}",
+                              "class": "row-value"
+                            }
+                          ],
+                          "class": "key-row"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{note}",
+                          "class": "muted"
+                        }
+                      ],
+                      "class": "data-row"
+                    },
+                    "class": "data-list"
+                  }
+                ],
+                "class": "panel"
+              },
+              {
+                "type": "text",
+                "text": "Actor names are decoded from the ROM. The panel diagram marks positions; it does not classify terrain, traps or panel ownership changes.",
+                "class": "micro"
+              }
+            ],
+            "class": "page page-battle scroll-page"
+          }
+        },
+        {
+          "name": "atlas",
+          "child": {
+            "type": "column",
+            "children": [
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "AREA ATLAS",
+                    "class": "section"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{atlasLabel}",
+                    "class": "muted"
+                  }
+                ],
+                "class": "page-heading"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "button",
+                    "text": "‹ GROUP",
+                    "onClick": {
+                      "call": "bump",
+                      "args": [
+                        "atlasGroup",
+                        -1
+                      ]
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "CURRENT AREA",
+                    "onClick": {
+                      "call": "currentAtlas",
+                      "args": []
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "GROUP ›",
+                    "onClick": {
+                      "call": "bump",
+                      "args": [
+                        "atlasGroup",
+                        1
+                      ]
+                    },
+                    "class": "small-button"
+                  }
+                ],
+                "class": "toolbar"
+              },
+              {
+                "type": "list",
+                "items": "$atlasRooms",
+                "empty": "No named rooms in this group.",
+                "template": {
+                  "type": "column",
+                  "children": [
+                    {
+                      "type": "row",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "{label}",
+                          "class": "row-label"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{value}",
+                          "class": "row-value"
+                        }
+                      ],
+                      "class": "key-row"
+                    },
+                    {
+                      "type": "text",
+                      "text": "{note}",
+                      "class": "muted"
+                    }
+                  ],
+                  "class": "data-row"
+                },
+                "class": "data-list"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "CURRENT AREA WARP DESTINATIONS",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "list",
+                    "items": "$warps",
+                    "empty": "No safe warp table available in this state.",
+                    "template": {
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "row",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "{label}",
+                              "class": "row-label"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{value}",
+                              "class": "row-value"
+                            }
+                          ],
+                          "class": "key-row"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{note}",
+                          "class": "muted"
+                        }
+                      ],
+                      "class": "data-row"
+                    },
+                    "class": "data-list"
+                  }
+                ],
+                "class": "panel"
+              },
+              {
+                "type": "text",
+                "text": "{arrival}",
+                "class": "micro"
+              },
+              {
+                "type": "text",
+                "text": "This is a room and destination directory. It does not claim that a listed path is currently unlocked.",
+                "class": "micro"
+              }
+            ],
+            "class": "page page-atlas scroll-page"
+          }
+        },
+        {
+          "name": "session",
+          "child": {
+            "type": "column",
+            "children": [
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "SESSION JOURNAL",
+                    "class": "section"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Live Game-Time Changes Since This Pack Connected.",
+                    "class": "muted"
+                  }
+                ],
+                "class": "page-heading"
+              },
+              {
+                "type": "list",
+                "items": "$sessionRows",
+                "empty": "Nothing to show",
+                "template": {
+                  "type": "column",
+                  "children": [
+                    {
+                      "type": "row",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "{label}",
+                          "class": "row-label"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{value}",
+                          "class": "row-value"
+                        }
+                      ],
+                      "class": "key-row"
+                    },
+                    {
+                      "type": "text",
+                      "text": "{note}",
+                      "class": "muted"
+                    }
+                  ],
+                  "class": "data-row"
+                },
+                "class": "data-list"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "RECENT EVENTS",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "list",
+                    "items": "$sessionLog",
+                    "empty": "Nothing to show",
+                    "template": {
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "row",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "{label}",
+                              "class": "row-label"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{value}",
+                              "class": "row-value"
+                            }
+                          ],
+                          "class": "key-row"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{note}",
+                          "class": "muted"
+                        }
+                      ],
+                      "class": "data-row"
+                    },
+                    "class": "data-list"
+                  }
+                ],
+                "class": "panel"
+              },
+              {
+                "type": "text",
+                "text": "Session history resets on pack reload or loading an earlier game time. It is not written to the ROM or save.",
+                "class": "micro"
+              }
+            ],
+            "class": "page page-session scroll-page"
+          }
+        },
+        {
+          "name": "flags",
+          "child": {
+            "type": "column",
+            "children": [
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "FLAG LAB",
+                    "class": "section"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{flagLabel}",
+                    "class": "muted"
+                  }
+                ],
+                "class": "page-heading"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "button",
+                    "text": "‹ PREV",
+                    "onClick": {
+                      "call": "bump",
+                      "args": [
+                        "flagPage",
+                        -1
+                      ]
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{flagLabel}",
+                    "class": "muted"
+                  },
+                  {
+                    "type": "button",
+                    "text": "NEXT ›",
+                    "onClick": {
+                      "call": "bump",
+                      "args": [
+                        "flagPage",
+                        1
+                      ]
+                    },
+                    "class": "small-button"
+                  }
+                ],
+                "class": "pager"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "button",
+                    "text": "STORY",
+                    "onClick": {
+                      "set": {
+                        "flagPage": 32
+                      }
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "CROSSES",
+                    "onClick": {
+                      "set": {
+                        "flagPage": 7
+                      }
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "JOBS",
+                    "onClick": {
+                      "set": {
+                        "flagPage": 219
+                      }
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "CHIPS",
+                    "onClick": {
+                      "set": {
+                        "flagPage": 241
+                      }
+                    },
+                    "class": "small-button"
+                  }
+                ],
+                "class": "toolbar"
+              },
+              {
+                "type": "list",
+                "items": "$flags",
+                "empty": "Nothing to show",
+                "template": {
+                  "type": "column",
+                  "children": [
+                    {
+                      "type": "row",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "{label}",
+                          "class": "row-label"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{value}",
+                          "class": "row-value"
+                        }
+                      ],
+                      "class": "key-row"
+                    },
+                    {
+                      "type": "text",
+                      "text": "{note}",
+                      "class": "muted"
+                    }
+                  ],
+                  "class": "data-row"
+                },
+                "class": "data-list"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "CURRENT POINTERS",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "list",
+                    "items": "$pointerRows",
+                    "empty": "Nothing to show",
+                    "template": {
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "row",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "{label}",
+                              "class": "row-label"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{value}",
+                              "class": "row-value"
+                            }
+                          ],
+                          "class": "key-row"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{note}",
+                          "class": "muted"
+                        }
+                      ],
+                      "class": "data-row"
+                    },
+                    "class": "data-list"
+                  }
+                ],
+                "class": "panel"
+              },
+              {
+                "type": "text",
+                "text": "Flags without a verified meaning remain numeric. Pointer values can move during battle; all reads follow the toolkit.",
+                "class": "micro"
+              }
+            ],
+            "class": "page page-flags scroll-page"
+          }
+        },
+        {
+          "name": "tools",
+          "child": {
+            "type": "column",
+            "children": [
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "DAMAGE CALCULATOR",
+                    "class": "section"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Select A Chip In The Folder Or Library First.",
+                    "class": "muted"
+                  }
+                ],
+                "class": "page-heading"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "{calcChip}",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{calcDamage}",
+                    "class": "hp-small"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{calcFormula}",
+                    "class": "note"
+                  }
+                ],
+                "class": "panel"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "button",
+                    "text": "BOOST −10",
+                    "onClick": {
+                      "call": "bump",
+                      "args": [
+                        "boost",
+                        -10
+                      ]
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "text",
+                    "text": "+{calcBoost}",
+                    "class": "summary"
+                  },
+                  {
+                    "type": "button",
+                    "text": "BOOST +10",
+                    "onClick": {
+                      "call": "bump",
+                      "args": [
+                        "boost",
+                        10
+                      ]
+                    },
+                    "class": "small-button"
+                  }
+                ],
+                "class": "toolbar"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "button",
+                    "text": "HITS −",
+                    "onClick": {
+                      "call": "bump",
+                      "args": [
+                        "hits",
+                        -1
+                      ]
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{calcHits} HITS",
+                    "class": "summary"
+                  },
+                  {
+                    "type": "button",
+                    "text": "HITS +",
+                    "onClick": {
+                      "call": "bump",
+                      "args": [
+                        "hits",
+                        1
+                      ]
+                    },
+                    "class": "small-button"
+                  }
+                ],
+                "class": "toolbar"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "button",
+                    "text": "SYNCHRO {calcSynchro}",
+                    "onClick": {
+                      "call": "toggle",
+                      "args": [
+                        "synchro"
+                      ]
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "WEAKNESS {calcWeakness}",
+                    "onClick": {
+                      "call": "toggle",
+                      "args": [
+                        "weakness"
+                      ]
+                    },
+                    "class": "small-button"
+                  }
+                ],
+                "class": "toolbar"
+              },
+              {
+                "type": "text",
+                "text": "Simple arithmetic model for chips whose per-hit damage follows this formula. Special scaling, armor, terrain, multi-hit behavior and chip-specific boost rules can differ.",
+                "class": "note"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "SELECTED CHIP DRAW ODDS",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{drawChip}",
+                    "class": "summary"
+                  },
+                  {
+                    "type": "list",
+                    "items": "$drawOdds",
+                    "empty": "Nothing to show",
+                    "template": {
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "row",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "{label}",
+                              "class": "row-label"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{value}",
+                              "class": "row-value"
+                            }
+                          ],
+                          "class": "key-row"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{note}",
+                          "class": "muted"
+                        }
+                      ],
+                      "class": "data-row"
+                    },
+                    "class": "data-list"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Uniform random draw model / Regular and Tag forcing excluded.",
+                    "class": "micro"
+                  }
+                ],
+                "class": "panel"
+              }
+            ],
+            "class": "page page-tools scroll-page"
+          }
+        },
+        {
+          "name": "guide",
+          "child": {
+            "type": "column",
+            "children": [
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "FIELD GUIDE",
+                    "class": "section"
+                  }
+                ],
+                "class": "page-heading"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "CHIP CHAINS",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Select matching letters or matching chip names together. * is a wildcard. Regular chips affect the opening Custom screen; Tag chips can arrive together.",
+                    "class": "note"
+                  }
+                ],
+                "class": "panel"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "ELEMENTS",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Fire → Wood → Elec → Aqua → Fire. The arrow points to the elemental weakness. Sword / Wind / Cursor / Break interactions depend on the target’s form or property.",
+                    "class": "note"
+                  }
+                ],
+                "class": "panel"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "FULL SYNCHRO",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Counters can grant Full Synchro. Read the emotion window in the game before committing a boosted chip. The calculator is a planning aid.",
+                    "class": "note"
+                  }
+                ],
+                "class": "panel"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "NAVICUST",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Solid programs generally need the command line. Plus parts generally should avoid it. Same-color contact, too many colors and off-grid placement can introduce bugs. BugStop and other rules can affect the outcome; active indicators appear in NAVI.",
+                    "class": "note"
+                  }
+                ],
+                "class": "panel"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "USA CONTENT",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "text",
+                    "text": "These packs match the original USA ROMs. Japanese-only maps, Patch Cards and cut chips are not silently treated as available. P.A. reference includes ROM entries that may be unavailable; the game remains authoritative.",
+                    "class": "note"
+                  }
+                ],
+                "class": "panel"
+              }
+            ],
+            "class": "page page-guide scroll-page"
+          }
+        },
+        {
+          "name": "about",
+          "child": {
+            "type": "column",
+            "children": [
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "PET SETTINGS / 0.9.4",
+                    "class": "section"
+                  }
+                ],
+                "class": "page-heading"
+              },
+              {
+                "type": "button",
+                "text": "AUTO BATTLE PAGE: {autoBattleLabel}",
+                "onClick": {
+                  "call": "toggle",
+                  "args": [
+                    "autoBattle"
+                  ]
+                },
+                "class": "small-button"
+              },
+              {
+                "type": "button",
+                "text": "UNPOSTED REQUESTS: {spoilerLabel}",
+                "onClick": {
+                  "call": "toggle",
+                  "args": [
+                    "showLocked"
+                  ]
+                },
+                "class": "small-button"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "THIS BUILD",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Read-only. No memory-write permission, no gameScript and no ROM or save edits. Game actions are never triggered by a PET tap.",
+                    "class": "note"
+                  }
+                ],
+                "class": "panel"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "VERIFICATION",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Initial-game snapshots from both ROMs plus synthetic edge cases are checked locally. Late-game content and actual GBADuo performance still need hardware testing. Unresolved script branches are labeled partial.",
+                    "class": "note"
+                  }
+                ],
+                "class": "panel"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "ROM IDENTITY",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{romIdentity}",
+                    "class": "mono"
+                  }
+                ],
+                "class": "panel"
+              },
+              {
+                "type": "text",
+                "text": "References: GBADuo pack docs, dism-exe/bn6f, Prof9/TextPet and tangobattle/tango. Text and artwork are read from your ROM at runtime.",
+                "class": "micro"
+              }
+            ],
+            "class": "page page-about scroll-page"
+          }
+        },
+        {
+          "name": "pa",
+          "child": {
+            "type": "column",
+            "children": [
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "PROGRAM ADVANCE WORKSHOP",
+                    "class": "section"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{paSummary}",
+                    "class": "muted"
+                  }
+                ],
+                "class": "page-heading"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "button",
+                    "text": "FOLDER 1",
+                    "onClick": {
+                      "set": {
+                        "folder": 0
+                      }
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "FOLDER 2",
+                    "onClick": {
+                      "set": {
+                        "folder": 1
+                      }
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "FOLDER 3",
+                    "onClick": {
+                      "set": {
+                        "folder": 2
+                      }
+                    },
+                    "class": "small-button"
+                  }
+                ],
+                "class": "toolbar"
+              },
+              {
+                "type": "text",
+                "text": "Recipes come from this ROM’s combination table. FOLDER READY checks ingredients and code compatibility; select chips in the displayed order in the game.",
+                "class": "micro"
+              },
+              {
+                "type": "list",
+                "items": "$paRecipes",
+                "empty": "No compatible recipes.",
+                "template": {
+                  "type": "column",
+                  "children": [
+                    {
+                      "type": "row",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "{label}",
+                          "class": "row-label"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{value}",
+                          "class": "row-value"
+                        }
+                      ],
+                      "class": "key-row"
+                    },
+                    {
+                      "type": "text",
+                      "text": "{note}",
+                      "class": "note"
+                    },
+                    {
+                      "type": "text",
+                      "text": "{state}",
+                      "class": "micro"
+                    }
+                  ],
+                  "class": "data-row",
+                  "onClick": [
+                    {
+                      "set": {
+                        "chip": "{id}"
+                      }
+                    },
+                    {
+                      "navigate": "chip"
+                    }
+                  ]
+                },
+                "class": "data-list"
+              }
+            ],
+            "class": "page page-pa scroll-page"
+          }
+        },
+        {
+          "name": "shops",
+          "child": {
+            "type": "column",
+            "children": [
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "SHOP SCOUT",
+                    "class": "section"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{shopSummary}",
+                    "class": "muted"
+                  }
+                ],
+                "class": "page-heading"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "button",
+                    "text": "MISSING CHIPS",
+                    "onClick": {
+                      "set": {
+                        "shopMode": "missing",
+                        "libPage": 0,
+                        "shopPage": 0
+                      }
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "SELECTED CHIP",
+                    "onClick": {
+                      "set": {
+                        "shopMode": "selected",
+                        "libPage": 0,
+                        "shopPage": 0
+                      }
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "UPGRADES",
+                    "onClick": {
+                      "set": {
+                        "shopMode": "upgrades",
+                        "libPage": 0,
+                        "shopPage": 0
+                      }
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "ALL",
+                    "onClick": {
+                      "set": {
+                        "shopMode": "all",
+                        "libPage": 0,
+                        "shopPage": 0
+                      }
+                    },
+                    "class": "small-button"
+                  }
+                ],
+                "class": "toolbar"
+              },
+              {
+                "type": "text",
+                "text": "{shopModeLabel}",
+                "class": "eyebrow"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "button",
+                    "text": "‹ PREV",
+                    "onClick": {
+                      "call": "bump",
+                      "args": [
+                        "shopPage",
+                        -1
+                      ]
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{shopPageLabel}",
+                    "class": "muted"
+                  },
+                  {
+                    "type": "button",
+                    "text": "NEXT ›",
+                    "onClick": {
+                      "call": "bump",
+                      "args": [
+                        "shopPage",
+                        1
+                      ]
+                    },
+                    "class": "small-button"
+                  }
+                ],
+                "class": "pager"
+              },
+              {
+                "type": "list",
+                "items": "$shopRows",
+                "empty": "No matching direct-shop offers.",
+                "template": {
+                  "type": "column",
+                  "children": [
+                    {
+                      "type": "row",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "{label}",
+                          "class": "row-label"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{value}",
+                          "class": "row-value"
+                        }
+                      ],
+                      "class": "key-row"
+                    },
+                    {
+                      "type": "text",
+                      "text": "{note}",
+                      "class": "note"
+                    },
+                    {
+                      "type": "text",
+                      "text": "{state}",
+                      "class": "micro"
+                    }
+                  ],
+                  "class": "data-row"
+                },
+                "class": "data-list"
+              },
+              {
+                "type": "text",
+                "text": "Locations are ROM NPC-script references across story chapters; access and vendor presence are not verified. Current-area references sort first. BUDGET FITS checks currency, stock and the LinkNavi HP-memory restriction; capacity limits may still apply. Chip Order is excluded.",
+                "class": "micro"
+              }
+            ],
+            "class": "page page-shops scroll-page"
+          }
+        }
+      ],
+      "visibleIf": "$ready",
+      "class": "content"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "column",
+              "children": [
+                {
+                  "type": "image",
+                  "src": "$gameNavi",
+                  "class": "centered-icon nav-icon"
+                }
+              ],
+              "class": "icon-well nav-icon-well"
+            },
+            {
+              "type": "text",
+              "text": "NOW",
+              "class": "nav-label"
+            },
+            {
+              "type": "text",
+              "text": "01",
+              "class": "nav-number"
+            }
+          ],
+          "class": "nav",
+          "classIf": {
+            "selected": "$navStatus"
+          },
+          "onClick": {
+            "navigate": "status"
+          }
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "column",
+              "children": [
+                {
+                  "type": "image",
+                  "src": "$gameMail",
+                  "class": "centered-icon nav-icon"
+                }
+              ],
+              "class": "icon-well nav-icon-well"
+            },
+            {
+              "type": "text",
+              "text": "MISSION",
+              "class": "nav-label"
+            },
+            {
+              "type": "text",
+              "text": "02",
+              "class": "nav-number"
+            }
+          ],
+          "class": "nav",
+          "classIf": {
+            "selected": "$navMission"
+          },
+          "onClick": {
+            "navigate": "mission"
+          }
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "column",
+              "children": [
+                {
+                  "type": "image",
+                  "src": "$gameBook",
+                  "class": "centered-icon nav-icon"
+                }
+              ],
+              "class": "icon-well nav-icon-well"
+            },
+            {
+              "type": "text",
+              "text": "APPS",
+              "class": "nav-label"
+            },
+            {
+              "type": "text",
+              "text": "03",
+              "class": "nav-number"
+            }
+          ],
+          "class": "nav",
+          "classIf": {
+            "selected": "$navApps"
+          },
+          "onClick": {
+            "navigate": "home"
+          }
+        }
+      ],
+      "class": "navbar",
+      "visibleIf": "$ready"
+    },
+    {
+      "type": "text",
+      "text": "{_scriptError}",
+      "class": "error",
+      "visibleIf": "$_scriptError"
+    }
+  ],
+  "class": "screen edition-falzar"
+}
