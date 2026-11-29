@@ -1,0 +1,24 @@
+[
+  {
+    "edition": "Gregar",
+    "starterConservation": "PASS",
+    "fullCollectionConservation": "PASS",
+    "legality": "PASS",
+    "permissionDenial": "PASS",
+    "partialFailureRollback": "PASS",
+    "stalePlan": "PASS",
+    "maxLuaInstructions": 174000,
+    "thorUsed": false
+  },
+  {
+    "edition": "Falzar",
+    "starterConservation": "PASS",
+    "fullCollectionConservation": "PASS",
+    "legality": "PASS",
+    "permissionDenial": "PASS",
+    "partialFailureRollback": "PASS",
+    "stalePlan": "PASS",
+    "maxLuaInstructions": 176000,
+    "thorUsed": false
+  }
+]

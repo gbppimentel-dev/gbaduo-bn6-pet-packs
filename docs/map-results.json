@@ -1,0 +1,18 @@
+[
+  {
+    "edition": "Gregar",
+    "terrainAssets": 108,
+    "playerProjection": "PASS",
+    "livePickupAndFilter": "PASS",
+    "battleAndLoadingGuards": "PASS",
+    "thorUsed": false
+  },
+  {
+    "edition": "Falzar",
+    "terrainAssets": 108,
+    "playerProjection": "PASS",
+    "livePickupAndFilter": "PASS",
+    "battleAndLoadingGuards": "PASS",
+    "thorUsed": false
+  }
+]

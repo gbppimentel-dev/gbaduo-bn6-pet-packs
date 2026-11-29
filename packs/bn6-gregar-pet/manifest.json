@@ -1,9 +1,12 @@
 {
   "id": "bn6-gregar-pet",
   "name": "Battle Network 6 \u00b7 Gregar Advanced PET",
-  "version": "0.9.4",
+  "version": "0.11.0",
   "author": "Thor local packs",
-  "formatVersion": 2,
+  "formatVersion": 3,
+  "permissions": [
+    "memory-write"
+  ],
   "match": {
     "gameCode": [
       "BR5E"

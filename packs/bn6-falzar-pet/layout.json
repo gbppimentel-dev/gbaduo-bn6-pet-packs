@@ -574,7 +574,7 @@
                               ],
                               "class": "data-row"
                             },
-                            "class": "data-list"
+                            "class": "data-list ledger-list"
                           }
                         ],
                         "class": "panel"
@@ -680,7 +680,7 @@
                         }
                       ]
                     },
-                    "class": "data-list",
+                    "class": "data-list ledger-list",
                     "visibleIf": "$nowDirectShop"
                   },
                   {
@@ -1594,6 +1594,88 @@
                     "onClick": {
                       "navigate": "about"
                     }
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "image",
+                            "src": "$appArt.map",
+                            "class": "centered-icon app-icon"
+                          }
+                        ],
+                        "class": "icon-well app-icon-well"
+                      },
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "LIVE MAP",
+                            "class": "app-name"
+                          },
+                          {
+                            "type": "text",
+                            "text": "Area Scanner",
+                            "class": "app-caption"
+                          }
+                        ],
+                        "class": "app-copy"
+                      },
+                      {
+                        "type": "text",
+                        "text": "19",
+                        "class": "app-index"
+                      }
+                    ],
+                    "class": "app-tile",
+                    "onClick": {
+                      "navigate": "map"
+                    }
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "image",
+                            "src": "$appArt.optimizer",
+                            "class": "centered-icon app-icon"
+                          }
+                        ],
+                        "class": "icon-well app-icon-well"
+                      },
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "DECK BUILDER",
+                            "class": "app-name"
+                          },
+                          {
+                            "type": "text",
+                            "text": "Owned Chip Presets",
+                            "class": "app-caption"
+                          }
+                        ],
+                        "class": "app-copy"
+                      },
+                      {
+                        "type": "text",
+                        "text": "20",
+                        "class": "app-index"
+                      }
+                    ],
+                    "class": "app-tile",
+                    "onClick": {
+                      "navigate": "optimizer"
+                    }
                   }
                 ],
                 "class": "app-grid"
@@ -1608,123 +1690,302 @@
             "type": "column",
             "children": [
               {
-                "type": "column",
+                "type": "row",
                 "children": [
                   {
-                    "type": "text",
-                    "text": "MISSION CONTROL",
-                    "class": "section"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$pageIcon",
+                        "class": "centered-icon workspace-icon"
+                      }
+                    ],
+                    "class": "icon-well workspace-icon-well"
                   },
                   {
-                    "type": "text",
-                    "text": "Your Next Move, From Your Navi.",
-                    "class": "muted"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "MISSION CONTROL",
+                        "class": "workspace-title"
+                      },
+                      {
+                        "type": "text",
+                        "text": "A Briefing From Your Navi",
+                        "class": "workspace-caption"
+                      }
+                    ],
+                    "class": "grow"
+                  },
+                  {
+                    "type": "button",
+                    "text": "‹ APPS",
+                    "onClick": {
+                      "navigate": "home"
+                    },
+                    "class": "button"
                   }
                 ],
-                "class": "page-heading"
-              },
-              {
-                "type": "column",
-                "children": [
-                  {
-                    "type": "text",
-                    "text": "{chapterLabel}",
-                    "class": "eyebrow"
-                  },
-                  {
-                    "type": "text",
-                    "text": "{objective}",
-                    "class": "objective"
-                  },
-                  {
-                    "type": "text",
-                    "text": "{hintConfidence}",
-                    "class": "micro"
-                  }
-                ],
-                "class": "panel briefing"
+                "class": "workspace-head"
               },
               {
                 "type": "row",
                 "children": [
                   {
                     "type": "button",
-                    "text": "REQUEST BOARD",
+                    "text": "BRIEFING",
+                    "onClick": {
+                      "set": {
+                        "missionTab": "briefing"
+                      }
+                    },
+                    "class": "workspace-tab",
+                    "classIf": {
+                      "is-selected": "$selected_missionTab_briefing"
+                    }
+                  },
+                  {
+                    "type": "button",
+                    "text": "REQUESTS",
+                    "onClick": {
+                      "set": {
+                        "missionTab": "requests"
+                      }
+                    },
+                    "class": "workspace-tab",
+                    "classIf": {
+                      "is-selected": "$selected_missionTab_requests"
+                    }
+                  },
+                  {
+                    "type": "button",
+                    "text": "SIGNALS",
+                    "onClick": {
+                      "set": {
+                        "missionTab": "signals"
+                      }
+                    },
+                    "class": "workspace-tab",
+                    "classIf": {
+                      "is-selected": "$selected_missionTab_signals"
+                    }
+                  }
+                ],
+                "class": "workspace-tabs"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "CURRENT LOCATION",
+                        "class": "eyebrow"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{missionLocation}",
+                        "class": "mission-area"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{activeJobCount} Active Requests",
+                        "class": "mission-counter"
+                      }
+                    ],
+                    "class": "mission-locator"
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$megaPortrait",
+                        "class": "dialog-portrait"
+                      },
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "MEGAMAN.EXE / NEXT OBJECTIVE",
+                            "class": "dialog-speaker"
+                          },
+                          {
+                            "type": "text",
+                            "text": "{objective}",
+                            "class": "dialog-copy"
+                          },
+                          {
+                            "type": "text",
+                            "text": "{hintConfidence}",
+                            "class": "dialog-footnote"
+                          }
+                        ],
+                        "class": "grow"
+                      }
+                    ],
+                    "class": "navi-dialog"
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "button",
+                        "text": "REQUEST BOARD ›",
+                        "onClick": {
+                          "navigate": "requests"
+                        },
+                        "class": "button"
+                      },
+                      {
+                        "type": "button",
+                        "text": "AREA DIRECTORY ›",
+                        "onClick": {
+                          "navigate": "atlas"
+                        },
+                        "class": "button"
+                      }
+                    ],
+                    "class": "workspace-actions"
+                  }
+                ],
+                "class": "mission-briefing",
+                "visibleIf": "$missionOverview"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$operatorPortrait",
+                        "class": "dialog-portrait"
+                      },
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "REQUEST DESK",
+                            "class": "dialog-speaker"
+                          },
+                          {
+                            "type": "text",
+                            "text": "Your accepted jobs appear here. When a goal is met, return to the client to finish the request.",
+                            "class": "dialog-copy"
+                          }
+                        ],
+                        "class": "grow"
+                      }
+                    ],
+                    "class": "navi-dialog"
+                  },
+                  {
+                    "type": "list",
+                    "items": "$activeRequests",
+                    "empty": "No accepted requests. Check the board when it becomes available.",
+                    "template": {
+                      "type": "row",
+                      "children": [
+                        {
+                          "type": "column",
+                          "children": [
+                            {
+                              "type": "image",
+                              "src": "$mailIcon",
+                              "class": "centered-icon workspace-icon"
+                            }
+                          ],
+                          "class": "icon-well workspace-icon-well"
+                        },
+                        {
+                          "type": "column",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "{name}",
+                              "class": "row-label"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{note}",
+                              "class": "micro"
+                            }
+                          ],
+                          "class": "grow"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{value}",
+                          "class": "status-pill"
+                        }
+                      ],
+                      "class": "request-ticket",
+                      "onClick": [
+                        {
+                          "set": {
+                            "request": "{id}"
+                          }
+                        },
+                        {
+                          "navigate": "request"
+                        }
+                      ]
+                    },
+                    "class": "data-list ledger-list"
+                  },
+                  {
+                    "type": "button",
+                    "text": "OPEN REQUEST BOARD ›",
                     "onClick": {
                       "navigate": "requests"
                     },
                     "class": "button"
-                  },
-                  {
-                    "type": "button",
-                    "text": "FLAGS USED",
-                    "onClick": {
-                      "navigate": "flags"
-                    },
-                    "class": "button"
                   }
                 ],
-                "class": "toolbar"
-              },
-              {
-                "type": "text",
-                "text": "CURRENT REQUESTS",
-                "class": "eyebrow"
-              },
-              {
-                "type": "list",
-                "items": "$activeRequests",
-                "empty": "No active request.",
-                "template": {
-                  "type": "column",
-                  "children": [
-                    {
-                      "type": "text",
-                      "text": "{name}",
-                      "class": "row-label"
-                    },
-                    {
-                      "type": "text",
-                      "text": "{value}",
-                      "class": "row-value"
-                    },
-                    {
-                      "type": "text",
-                      "text": "{note}",
-                      "class": "muted"
-                    }
-                  ],
-                  "class": "data-row",
-                  "onClick": [
-                    {
-                      "set": {
-                        "request": "{id}"
-                      }
-                    },
-                    {
-                      "navigate": "request"
-                    }
-                  ]
-                },
-                "class": "data-list"
+                "class": "workspace-stack",
+                "visibleIf": "$missionRequests"
               },
               {
                 "type": "column",
                 "children": [
                   {
                     "type": "text",
-                    "text": "STORY STATE",
+                    "text": "HOW THIS ADVICE WAS CHOSEN",
                     "class": "eyebrow"
                   },
                   {
                     "type": "text",
-                    "text": "{chapterCode}",
-                    "class": "mono"
+                    "text": "The game’s story state and event flags select Navi advice. These signals explain the briefing; they are not steps to complete.",
+                    "class": "note"
+                  },
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "STORY SIGNAL",
+                        "class": "eyebrow"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{chapterCode}",
+                        "class": "mono"
+                      }
+                    ],
+                    "class": "panel"
                   },
                   {
                     "type": "list",
                     "items": "$hintTrace",
-                    "empty": "No flag branch was needed for this hint.",
+                    "empty": "This advice needs no flag branch.",
                     "template": {
                       "type": "column",
                       "children": [
@@ -1752,10 +2013,11 @@
                       ],
                       "class": "data-row"
                     },
-                    "class": "data-list"
+                    "class": "data-list ledger-list"
                   }
                 ],
-                "class": "panel"
+                "class": "workspace-stack",
+                "visibleIf": "$missionSignals"
               }
             ],
             "class": "page page-mission scroll-page"
@@ -1767,27 +2029,79 @@
             "type": "column",
             "children": [
               {
-                "type": "column",
+                "type": "row",
                 "children": [
                   {
-                    "type": "text",
-                    "text": "REQUEST BBS",
-                    "class": "section"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$pageIcon",
+                        "class": "centered-icon workspace-icon"
+                      }
+                    ],
+                    "class": "icon-well workspace-icon-well"
                   },
                   {
-                    "type": "text",
-                    "text": "{requestSummary}",
-                    "class": "muted"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "REQUEST BBS",
+                        "class": "workspace-title"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{requestSummary}",
+                        "class": "workspace-caption"
+                      }
+                    ],
+                    "class": "grow"
+                  },
+                  {
+                    "type": "button",
+                    "text": "‹ APPS",
+                    "onClick": {
+                      "navigate": "home"
+                    },
+                    "class": "button"
                   }
                 ],
-                "class": "page-heading"
+                "class": "workspace-head"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "image",
+                    "src": "$operatorPortrait",
+                    "class": "dialog-portrait"
+                  },
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "REQUEST DESK",
+                        "class": "dialog-speaker"
+                      },
+                      {
+                        "type": "text",
+                        "text": "Choose a posted job to read its client brief. Accepted jobs stay at the top; Report Back means the objective is met.",
+                        "class": "dialog-copy"
+                      }
+                    ],
+                    "class": "grow"
+                  }
+                ],
+                "class": "navi-dialog"
               },
               {
                 "type": "row",
                 "children": [
                   {
                     "type": "button",
-                    "text": "REVEAL / HIDE UNPOSTED",
+                    "text": "HIDDEN POSTS: {spoilerLabel}",
                     "onClick": {
                       "call": "toggle",
                       "args": [
@@ -1795,45 +2109,65 @@
                       ]
                     },
                     "class": "small-button"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{requestVisibility}",
+                    "class": "micro"
                   }
                 ],
-                "class": "toolbar"
-              },
-              {
-                "type": "text",
-                "text": "{requestVisibility}",
-                "class": "micro"
+                "class": "workspace-actions"
               },
               {
                 "type": "list",
                 "items": "$requests",
-                "empty": "No posted requests yet. The request board unlocks as the story advances.",
+                "empty": "The Request BBS unlocks as the story advances.",
                 "template": {
-                  "type": "column",
+                  "type": "row",
                   "children": [
                     {
-                      "type": "text",
-                      "text": "{name}",
-                      "class": "row-label"
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "$mailIcon",
+                          "class": "centered-icon workspace-icon"
+                        }
+                      ],
+                      "class": "icon-well workspace-icon-well"
                     },
                     {
-                      "type": "row",
+                      "type": "column",
                       "children": [
                         {
                           "type": "text",
-                          "text": "{value}",
-                          "class": "row-value"
+                          "text": "{name}",
+                          "class": "ticket-title"
                         },
                         {
                           "type": "text",
                           "text": "{note}",
-                          "class": "muted"
+                          "class": "micro"
                         }
                       ],
-                      "class": "key-row"
+                      "class": "grow"
+                    },
+                    {
+                      "type": "text",
+                      "text": "{value}",
+                      "class": "status-pill"
+                    },
+                    {
+                      "type": "text",
+                      "text": "›",
+                      "class": "ticket-arrow"
                     }
                   ],
-                  "class": "data-row",
+                  "class": "request-ticket",
+                  "classIf": {
+                    "ticket-complete": "$complete",
+                    "ticket-report": "$report"
+                  },
                   "onClick": [
                     {
                       "set": {
@@ -1845,7 +2179,7 @@
                     }
                   ]
                 },
-                "class": "data-list"
+                "class": "data-list ledger-list"
               }
             ],
             "class": "page page-requests scroll-page"
@@ -1856,6 +2190,47 @@
           "child": {
             "type": "column",
             "children": [
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$pageIcon",
+                        "class": "centered-icon workspace-icon"
+                      }
+                    ],
+                    "class": "icon-well workspace-icon-well"
+                  },
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "REQUEST BRIEF",
+                        "class": "workspace-title"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{requestDetail.name}",
+                        "class": "workspace-caption"
+                      }
+                    ],
+                    "class": "grow"
+                  },
+                  {
+                    "type": "button",
+                    "text": "‹ APPS",
+                    "onClick": {
+                      "navigate": "home"
+                    },
+                    "class": "button"
+                  }
+                ],
+                "class": "workspace-head"
+              },
               {
                 "type": "button",
                 "text": "‹ REQUEST BOARD",
@@ -1869,58 +2244,116 @@
                 "children": [
                   {
                     "type": "text",
-                    "text": "{requestDetail.name}",
-                    "class": "section"
-                  },
-                  {
-                    "type": "text",
                     "text": "{requestDetail.value}",
-                    "class": "muted"
+                    "class": "status-pill"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{requestDetail.name}",
+                    "class": "request-name"
                   }
                 ],
-                "class": "page-heading"
+                "class": "request-masthead"
               },
               {
-                "type": "column",
+                "type": "row",
                 "children": [
                   {
-                    "type": "text",
-                    "text": "REQUEST BRIEF",
-                    "class": "eyebrow"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "01",
+                        "class": "step-number"
+                      },
+                      {
+                        "type": "text",
+                        "text": "Accept",
+                        "class": "step-label"
+                      }
+                    ],
+                    "class": "quest-step",
+                    "classIf": {
+                      "step-done": "$requestAccepted"
+                    }
                   },
                   {
-                    "type": "text",
-                    "text": "{requestDetail.description}",
-                    "class": "objective"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "02",
+                        "class": "step-number"
+                      },
+                      {
+                        "type": "text",
+                        "text": "Meet The Goal",
+                        "class": "step-label"
+                      }
+                    ],
+                    "class": "quest-step",
+                    "classIf": {
+                      "step-done": "$requestGoal"
+                    }
                   },
                   {
-                    "type": "text",
-                    "text": "{requestDetail.textStatus}",
-                    "class": "micro"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "03",
+                        "class": "step-number"
+                      },
+                      {
+                        "type": "text",
+                        "text": "Report Back",
+                        "class": "step-label"
+                      }
+                    ],
+                    "class": "quest-step",
+                    "classIf": {
+                      "step-done": "$requestComplete"
+                    }
                   }
                 ],
-                "class": "panel"
+                "class": "quest-progress"
               },
               {
-                "type": "column",
+                "type": "row",
                 "children": [
                   {
-                    "type": "text",
-                    "text": "LIVE QUEST FLAGS",
-                    "class": "eyebrow"
+                    "type": "image",
+                    "src": "$operatorPortrait",
+                    "class": "dialog-portrait"
                   },
                   {
-                    "type": "text",
-                    "text": "{requestDetail.flags}",
-                    "class": "mono"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "CLIENT BRIEF",
+                        "class": "dialog-speaker"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{requestDetail.description}",
+                        "class": "dialog-copy"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{requestDetail.textStatus}",
+                        "class": "dialog-footnote"
+                      }
+                    ],
+                    "class": "grow"
                   }
                 ],
-                "class": "panel"
+                "class": "navi-dialog"
               },
               {
                 "type": "text",
-                "text": "REPORT BACK means the game’s objective-complete flag is set. The original request text gives the client and task.",
-                "class": "muted"
+                "text": "Follow the original client brief. The tracker reports game flags; it does not complete objectives for you.",
+                "class": "micro"
               }
             ],
             "class": "page page-request scroll-page"
@@ -1932,153 +2365,45 @@
             "type": "column",
             "children": [
               {
-                "type": "column",
-                "children": [
-                  {
-                    "type": "text",
-                    "text": "CHIP FOLDER",
-                    "class": "section"
-                  },
-                  {
-                    "type": "text",
-                    "text": "{folderViewLabel}",
-                    "class": "muted"
-                  }
-                ],
-                "class": "page-heading"
-              },
-              {
                 "type": "row",
                 "children": [
                   {
-                    "type": "button",
-                    "text": "1",
-                    "onClick": {
-                      "set": {
-                        "folder": 0
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$pageIcon",
+                        "class": "centered-icon workspace-icon"
                       }
-                    },
-                    "class": "small-button"
+                    ],
+                    "class": "icon-well workspace-icon-well"
+                  },
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "CHIP FOLDER",
+                        "class": "workspace-title"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{folderViewLabel}",
+                        "class": "workspace-caption"
+                      }
+                    ],
+                    "class": "grow"
                   },
                   {
                     "type": "button",
-                    "text": "2",
+                    "text": "‹ APPS",
                     "onClick": {
-                      "set": {
-                        "folder": 1
-                      }
-                    },
-                    "class": "small-button"
-                  },
-                  {
-                    "type": "button",
-                    "text": "3",
-                    "onClick": {
-                      "set": {
-                        "folder": 2
-                      }
-                    },
-                    "class": "small-button"
-                  },
-                  {
-                    "type": "button",
-                    "text": "ANALYZE",
-                    "onClick": {
-                      "navigate": "analysis"
+                      "navigate": "home"
                     },
                     "class": "button"
                   }
                 ],
-                "class": "toolbar"
-              },
-              {
-                "type": "text",
-                "text": "{folderNote}",
-                "class": "micro"
-              },
-              {
-                "type": "list",
-                "items": "$folder",
-                "empty": "Folder unavailable or not unlocked.",
-                "template": {
-                  "type": "row",
-                  "children": [
-                    {
-                      "type": "text",
-                      "text": "{slotLabel}",
-                      "class": "slot"
-                    },
-                    {
-                      "type": "image",
-                      "src": "$icon",
-                      "class": "chip-icon"
-                    },
-                    {
-                      "type": "column",
-                      "children": [
-                        {
-                          "type": "text",
-                          "text": "{name}",
-                          "class": "chip-name"
-                        },
-                        {
-                          "type": "text",
-                          "text": "{marker}",
-                          "class": "muted"
-                        }
-                      ],
-                      "class": "grow"
-                    },
-                    {
-                      "type": "text",
-                      "text": "{code}",
-                      "class": "chip-code"
-                    },
-                    {
-                      "type": "text",
-                      "text": "{powerText}",
-                      "class": "chip-power"
-                    }
-                  ],
-                  "class": "chip-row",
-                  "onClick": [
-                    {
-                      "set": {
-                        "chip": "{id}",
-                        "chipCode": "{code}"
-                      }
-                    },
-                    {
-                      "navigate": "chip"
-                    }
-                  ]
-                },
-                "class": "data-list"
-              }
-            ],
-            "class": "page page-folder"
-          }
-        },
-        {
-          "name": "analysis",
-          "child": {
-            "type": "column",
-            "children": [
-              {
-                "type": "column",
-                "children": [
-                  {
-                    "type": "text",
-                    "text": "FOLDER LAB",
-                    "class": "section"
-                  },
-                  {
-                    "type": "text",
-                    "text": "Analyzes The Selected Folder Without Changing It.",
-                    "class": "muted"
-                  }
-                ],
-                "class": "page-heading"
+                "class": "workspace-head"
               },
               {
                 "type": "row",
@@ -2091,7 +2416,10 @@
                         "folder": 0
                       }
                     },
-                    "class": "small-button"
+                    "class": "workspace-tab",
+                    "classIf": {
+                      "is-selected": "$selected_folder_0"
+                    }
                   },
                   {
                     "type": "button",
@@ -2101,79 +2429,395 @@
                         "folder": 1
                       }
                     },
-                    "class": "small-button"
+                    "class": "workspace-tab",
+                    "classIf": {
+                      "is-selected": "$selected_folder_1"
+                    }
                   },
                   {
                     "type": "button",
-                    "text": "FOLDER 3",
+                    "text": "EXTRA",
                     "onClick": {
                       "set": {
                         "folder": 2
                       }
                     },
+                    "class": "workspace-tab",
+                    "classIf": {
+                      "is-selected": "$selected_folder_2"
+                    }
+                  }
+                ],
+                "class": "workspace-tabs"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "{detail.kind}",
+                        "class": "eyebrow"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{detail.name}",
+                        "class": "selected-chip-name"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{detail.mb} MB / {detail.element}",
+                        "class": "micro"
+                      },
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "image",
+                            "src": "$detail.art",
+                            "class": "selected-chip-art"
+                          }
+                        ],
+                        "class": "selected-art-frame"
+                      },
+                      {
+                        "type": "row",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "{detail.code}",
+                            "class": "selected-code"
+                          },
+                          {
+                            "type": "text",
+                            "text": "{detail.powerText}",
+                            "class": "selected-power"
+                          },
+                          {
+                            "type": "text",
+                            "text": "DMG",
+                            "class": "micro"
+                          }
+                        ],
+                        "class": "selected-chip-strip"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{detail.description}",
+                        "class": "selected-description"
+                      },
+                      {
+                        "type": "text",
+                        "text": "Codes {detail.codes}",
+                        "class": "code-string"
+                      },
+                      {
+                        "type": "text",
+                        "text": "Pack {detail.totalStock} / Folders {detail.inFolders}",
+                        "class": "micro"
+                      },
+                      {
+                        "type": "button",
+                        "text": "FULL CHIP CARD ›",
+                        "onClick": {
+                          "navigate": "chip"
+                        },
+                        "class": "button"
+                      }
+                    ],
+                    "class": "selected-chip-card"
+                  },
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "row",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "NO. / CHIP",
+                            "class": "eyebrow"
+                          },
+                          {
+                            "type": "text",
+                            "text": "CODE",
+                            "class": "eyebrow"
+                          }
+                        ],
+                        "class": "list-column-head"
+                      },
+                      {
+                        "type": "list",
+                        "items": "$folder",
+                        "empty": "No chips match this view.",
+                        "template": {
+                          "type": "row",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "›",
+                              "class": "chip-cursor"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{slotLabel}",
+                              "class": "slot"
+                            },
+                            {
+                              "type": "image",
+                              "src": "$icon",
+                              "class": "chip-icon"
+                            },
+                            {
+                              "type": "column",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "{name}",
+                                  "class": "chip-name"
+                                },
+                                {
+                                  "type": "text",
+                                  "text": "{marker}",
+                                  "class": "micro"
+                                }
+                              ],
+                              "class": "grow"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{code}",
+                              "class": "row-chip-code"
+                            }
+                          ],
+                          "class": "workspace-chip-row",
+                          "classIf": {
+                            "is-selected": "$selected"
+                          },
+                          "onClick": {
+                            "set": {
+                              "chip": "{id}",
+                              "chipCode": "{code}",
+                              "folderSlot": "{slot}"
+                            }
+                          }
+                        },
+                        "class": "workspace-chip-list"
+                      }
+                    ],
+                    "class": "chip-list-frame"
+                  }
+                ],
+                "class": "chip-workbench"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "button",
+                    "text": "FOLDER LAB",
+                    "onClick": {
+                      "navigate": "analysis"
+                    },
+                    "class": "button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "P.A. LAB",
+                    "onClick": {
+                      "navigate": "pa"
+                    },
+                    "class": "button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "{regularLabel}",
+                    "onClick": {
+                      "call": "setRegular",
+                      "args": [
+                        "{selectedFolder}",
+                        "{selectedSlot}",
+                        "{regularChipId}",
+                        "{regularChipCode}"
+                      ]
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "CLEAR REG",
+                    "onClick": {
+                      "call": "clearRegular",
+                      "args": [
+                        "{selectedFolder}"
+                      ]
+                    },
                     "class": "small-button"
                   }
                 ],
-                "class": "toolbar"
+                "class": "workspace-actions"
               },
               {
-                "type": "column",
+                "type": "text",
+                "text": "{controlMessage}",
+                "class": "control-feedback",
+                "visibleIf": "$ui.controlMessage"
+              }
+            ],
+            "class": "page page-folder"
+          }
+        },
+        {
+          "name": "analysis",
+          "child": {
+            "type": "column",
+            "children": [
+              {
+                "type": "row",
                 "children": [
                   {
-                    "type": "text",
-                    "text": "COMPOSITION",
-                    "class": "eyebrow"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$pageIcon",
+                        "class": "centered-icon workspace-icon"
+                      }
+                    ],
+                    "class": "icon-well workspace-icon-well"
                   },
                   {
-                    "type": "text",
-                    "text": "{analysis.total} chips · {analysis.codes} letters · {analysis.stars} wildcards",
-                    "class": "summary"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "FOLDER LAB",
+                        "class": "workspace-title"
+                      },
+                      {
+                        "type": "text",
+                        "text": "Composition / Codes / Draw Odds",
+                        "class": "workspace-caption"
+                      }
+                    ],
+                    "class": "grow"
                   },
                   {
-                    "type": "text",
-                    "text": "Standard {analysis.standard} / Mega {analysis.mega} of {analysis.megaLimit} / Giga {analysis.giga} of {analysis.gigaLimit}",
-                    "class": "note"
-                  },
-                  {
-                    "type": "text",
-                    "text": "Total MB {analysis.totalMB} · mean printed damage {analysis.avgDamage}",
-                    "class": "muted"
+                    "type": "button",
+                    "text": "‹ APPS",
+                    "onClick": {
+                      "navigate": "home"
+                    },
+                    "class": "button"
                   }
                 ],
-                "class": "panel"
+                "class": "workspace-head"
               },
               {
-                "type": "list",
-                "items": "$folderWarnings",
-                "empty": "Nothing to show",
-                "template": {
-                  "type": "column",
-                  "children": [
-                    {
-                      "type": "row",
-                      "children": [
-                        {
-                          "type": "text",
-                          "text": "{label}",
-                          "class": "row-label"
-                        },
-                        {
-                          "type": "text",
-                          "text": "{value}",
-                          "class": "row-value"
-                        }
-                      ],
-                      "class": "key-row"
+                "type": "row",
+                "children": [
+                  {
+                    "type": "button",
+                    "text": "FOLDER 1",
+                    "onClick": {
+                      "set": {
+                        "folder": 0
+                      }
                     },
-                    {
-                      "type": "text",
-                      "text": "{note}",
-                      "class": "muted"
+                    "class": "workspace-tab",
+                    "classIf": {
+                      "is-selected": "$selected_folder_0"
                     }
-                  ],
-                  "class": "data-row"
-                },
-                "class": "data-list"
+                  },
+                  {
+                    "type": "button",
+                    "text": "FOLDER 2",
+                    "onClick": {
+                      "set": {
+                        "folder": 1
+                      }
+                    },
+                    "class": "workspace-tab",
+                    "classIf": {
+                      "is-selected": "$selected_folder_1"
+                    }
+                  },
+                  {
+                    "type": "button",
+                    "text": "EXTRA",
+                    "onClick": {
+                      "set": {
+                        "folder": 2
+                      }
+                    },
+                    "class": "workspace-tab",
+                    "classIf": {
+                      "is-selected": "$selected_folder_2"
+                    }
+                  }
+                ],
+                "class": "workspace-tabs"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "STANDARD",
+                        "class": "metric-label"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{analysis.standard}",
+                        "class": "metric-number"
+                      }
+                    ],
+                    "class": "composition-meter"
+                  },
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "MEGA",
+                        "class": "metric-label"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{analysis.mega} / {analysis.megaLimit}",
+                        "class": "metric-number"
+                      }
+                    ],
+                    "class": "composition-meter"
+                  },
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "GIGA",
+                        "class": "metric-label"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{analysis.giga} / {analysis.gigaLimit}",
+                        "class": "metric-number"
+                      }
+                    ],
+                    "class": "composition-meter"
+                  }
+                ],
+                "class": "composition-dashboard"
+              },
+              {
+                "type": "text",
+                "text": "{analysis.codes} Letter Codes / {analysis.stars} Wildcards / {analysis.total} Chips",
+                "class": "summary"
               },
               {
                 "type": "column",
@@ -2186,6 +2830,51 @@
                   {
                     "type": "list",
                     "items": "$codeCounts",
+                    "empty": "Nothing to show",
+                    "template": {
+                      "type": "row",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "{label}",
+                          "class": "code-gauge-letter"
+                        },
+                        {
+                          "type": "column",
+                          "children": [
+                            {
+                              "type": "bar",
+                              "value": "$count",
+                              "max": 30,
+                              "class": "hp-bar"
+                            }
+                          ],
+                          "class": "grow"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{value}",
+                          "class": "code-gauge-count"
+                        }
+                      ],
+                      "class": "code-gauge-row"
+                    },
+                    "class": "data-list ledger-list"
+                  }
+                ],
+                "class": "workspace-stack"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "FOLDER CHECK",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "list",
+                    "items": "$folderWarnings",
                     "empty": "Nothing to show",
                     "template": {
                       "type": "column",
@@ -2214,7 +2903,7 @@
                       ],
                       "class": "data-row"
                     },
-                    "class": "data-list"
+                    "class": "data-list ledger-list"
                   }
                 ],
                 "class": "panel"
@@ -2224,7 +2913,7 @@
                 "children": [
                   {
                     "type": "text",
-                    "text": "DUPLICATES",
+                    "text": "DUPLICATE CHIPS",
                     "class": "eyebrow"
                   },
                   {
@@ -2258,7 +2947,7 @@
                       ],
                       "class": "data-row"
                     },
-                    "class": "data-list"
+                    "class": "data-list ledger-list"
                   }
                 ],
                 "class": "panel"
@@ -2268,7 +2957,7 @@
                 "children": [
                   {
                     "type": "text",
-                    "text": "DRAW PROBABILITY / {drawChip}",
+                    "text": "DRAW ODDS / {drawChip}",
                     "class": "eyebrow"
                   },
                   {
@@ -2302,15 +2991,23 @@
                       ],
                       "class": "data-row"
                     },
-                    "class": "data-list"
+                    "class": "data-list ledger-list"
                   },
                   {
                     "type": "text",
-                    "text": "At least one copy in a uniformly random draw from 30 chips. Regular/Tag forcing and in-battle draws are excluded from this model.",
-                    "class": "muted"
+                    "text": "Uniform random draws. Regular and Tag forcing are excluded.",
+                    "class": "micro"
                   }
                 ],
                 "class": "panel"
+              },
+              {
+                "type": "button",
+                "text": "RETURN TO FOLDER",
+                "onClick": {
+                  "navigate": "folder"
+                },
+                "class": "button"
               }
             ],
             "class": "page page-analysis scroll-page"
@@ -2322,20 +3019,45 @@
             "type": "column",
             "children": [
               {
-                "type": "column",
+                "type": "row",
                 "children": [
                   {
-                    "type": "text",
-                    "text": "CHIP LIBRARY",
-                    "class": "section"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$pageIcon",
+                        "class": "centered-icon workspace-icon"
+                      }
+                    ],
+                    "class": "icon-well workspace-icon-well"
                   },
                   {
-                    "type": "text",
-                    "text": "USA-Accessible Chips, Including Tradable Opposite-Version Chips.",
-                    "class": "muted"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "CHIP LIBRARY",
+                        "class": "workspace-title"
+                      },
+                      {
+                        "type": "text",
+                        "text": "Select A Chip / Keep Its Card In View",
+                        "class": "workspace-caption"
+                      }
+                    ],
+                    "class": "grow"
+                  },
+                  {
+                    "type": "button",
+                    "text": "‹ APPS",
+                    "onClick": {
+                      "navigate": "home"
+                    },
+                    "class": "button"
                   }
                 ],
-                "class": "page-heading"
+                "class": "workspace-head"
               },
               {
                 "type": "row",
@@ -2349,7 +3071,10 @@
                         "libPage": 0
                       }
                     },
-                    "class": "small-button"
+                    "class": "workspace-tab",
+                    "classIf": {
+                      "is-selected": "$selected_libMode_all"
+                    }
                   },
                   {
                     "type": "button",
@@ -2360,7 +3085,10 @@
                         "libPage": 0
                       }
                     },
-                    "class": "small-button"
+                    "class": "workspace-tab",
+                    "classIf": {
+                      "is-selected": "$selected_libMode_missing"
+                    }
                   },
                   {
                     "type": "button",
@@ -2371,7 +3099,10 @@
                         "libPage": 0
                       }
                     },
-                    "class": "small-button"
+                    "class": "workspace-tab",
+                    "classIf": {
+                      "is-selected": "$selected_libMode_owned"
+                    }
                   },
                   {
                     "type": "button",
@@ -2382,10 +3113,24 @@
                         "libPage": 0
                       }
                     },
+                    "class": "workspace-tab",
+                    "classIf": {
+                      "is-selected": "$selected_libMode_pa"
+                    }
+                  },
+                  {
+                    "type": "button",
+                    "text": "FILTERS",
+                    "onClick": {
+                      "call": "toggle",
+                      "args": [
+                        "showFilters"
+                      ]
+                    },
                     "class": "small-button"
                   }
                 ],
-                "class": "toolbar"
+                "class": "workspace-tabs"
               },
               {
                 "type": "row",
@@ -2414,7 +3159,7 @@
                   },
                   {
                     "type": "button",
-                    "text": "A–Z GROUP",
+                    "text": "A–Z",
                     "onClick": {
                       "call": "cycle",
                       "args": [
@@ -2433,106 +3178,194 @@
                     "class": "small-button"
                   }
                 ],
-                "class": "toolbar"
-              },
-              {
-                "type": "text",
-                "text": "{libraryFilter}",
-                "class": "micro"
+                "class": "workspace-actions",
+                "visibleIf": "$showFilters"
               },
               {
                 "type": "row",
                 "children": [
                   {
-                    "type": "button",
-                    "text": "‹ PREV",
-                    "onClick": {
-                      "call": "bump",
-                      "args": [
-                        "libPage",
-                        -1
-                      ]
-                    },
-                    "class": "small-button"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "{detail.kind}",
+                        "class": "eyebrow"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{detail.name}",
+                        "class": "selected-chip-name"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{detail.mb} MB / {detail.element}",
+                        "class": "micro"
+                      },
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "image",
+                            "src": "$detail.art",
+                            "class": "selected-chip-art"
+                          }
+                        ],
+                        "class": "selected-art-frame"
+                      },
+                      {
+                        "type": "row",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "{detail.code}",
+                            "class": "selected-code"
+                          },
+                          {
+                            "type": "text",
+                            "text": "{detail.powerText}",
+                            "class": "selected-power"
+                          },
+                          {
+                            "type": "text",
+                            "text": "DMG",
+                            "class": "micro"
+                          }
+                        ],
+                        "class": "selected-chip-strip"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{detail.description}",
+                        "class": "selected-description"
+                      },
+                      {
+                        "type": "text",
+                        "text": "Codes {detail.codes}",
+                        "class": "code-string"
+                      },
+                      {
+                        "type": "text",
+                        "text": "Pack {detail.totalStock} / Folders {detail.inFolders}",
+                        "class": "micro"
+                      },
+                      {
+                        "type": "button",
+                        "text": "FULL CHIP CARD ›",
+                        "onClick": {
+                          "navigate": "chip"
+                        },
+                        "class": "button"
+                      }
+                    ],
+                    "class": "selected-chip-card"
                   },
                   {
-                    "type": "text",
-                    "text": "{libraryPage}",
-                    "class": "muted"
-                  },
-                  {
-                    "type": "button",
-                    "text": "NEXT ›",
-                    "onClick": {
-                      "call": "bump",
-                      "args": [
-                        "libPage",
-                        1
-                      ]
-                    },
-                    "class": "small-button"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "{libraryFilter}",
+                        "class": "list-column-head"
+                      },
+                      {
+                        "type": "list",
+                        "items": "$library",
+                        "empty": "No chips match this view.",
+                        "template": {
+                          "type": "row",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "›",
+                              "class": "chip-cursor"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{number}",
+                              "class": "slot"
+                            },
+                            {
+                              "type": "image",
+                              "src": "$icon",
+                              "class": "chip-icon"
+                            },
+                            {
+                              "type": "column",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "{name}",
+                                  "class": "chip-name"
+                                },
+                                {
+                                  "type": "text",
+                                  "text": "{note}",
+                                  "class": "micro"
+                                }
+                              ],
+                              "class": "grow"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{value}",
+                              "class": "row-chip-code"
+                            }
+                          ],
+                          "class": "workspace-chip-row",
+                          "classIf": {
+                            "is-selected": "$selected"
+                          },
+                          "onClick": {
+                            "set": {
+                              "chip": "{id}",
+                              "chipCode": "{code}",
+                              "folderSlot": "{slot}"
+                            }
+                          }
+                        },
+                        "class": "workspace-chip-list"
+                      },
+                      {
+                        "type": "row",
+                        "children": [
+                          {
+                            "type": "button",
+                            "text": "‹ PREV",
+                            "onClick": {
+                              "call": "bump",
+                              "args": [
+                                "libPage",
+                                -1
+                              ]
+                            },
+                            "class": "small-button"
+                          },
+                          {
+                            "type": "text",
+                            "text": "{libraryPage}",
+                            "class": "muted"
+                          },
+                          {
+                            "type": "button",
+                            "text": "NEXT ›",
+                            "onClick": {
+                              "call": "bump",
+                              "args": [
+                                "libPage",
+                                1
+                              ]
+                            },
+                            "class": "small-button"
+                          }
+                        ],
+                        "class": "pager"
+                      }
+                    ],
+                    "class": "chip-list-frame"
                   }
                 ],
-                "class": "pager"
-              },
-              {
-                "type": "list",
-                "items": "$library",
-                "empty": "No chips match these filters.",
-                "template": {
-                  "type": "row",
-                  "children": [
-                    {
-                      "type": "text",
-                      "text": "{number}",
-                      "class": "slot"
-                    },
-                    {
-                      "type": "image",
-                      "src": "$icon",
-                      "class": "chip-icon"
-                    },
-                    {
-                      "type": "column",
-                      "children": [
-                        {
-                          "type": "text",
-                          "text": "{name}",
-                          "class": "chip-name"
-                        },
-                        {
-                          "type": "text",
-                          "text": "{note}",
-                          "class": "muted"
-                        }
-                      ],
-                      "class": "grow"
-                    },
-                    {
-                      "type": "text",
-                      "text": "{value}",
-                      "class": "tiny-status"
-                    },
-                    {
-                      "type": "text",
-                      "text": "{powerText}",
-                      "class": "chip-power"
-                    }
-                  ],
-                  "class": "chip-row",
-                  "onClick": [
-                    {
-                      "set": {
-                        "chip": "{id}",
-                        "chipCode": "{code}"
-                      }
-                    },
-                    {
-                      "navigate": "chip"
-                    }
-                  ]
-                },
-                "class": "data-list"
+                "class": "chip-workbench"
               }
             ],
             "class": "page page-library"
@@ -2578,6 +3411,11 @@
                       {
                         "type": "text",
                         "text": "{detail.libraryStatus}",
+                        "class": "micro"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{detail.artCaption}",
                         "class": "micro"
                       }
                     ],
@@ -2656,7 +3494,7 @@
                       ],
                       "class": "data-row"
                     },
-                    "class": "data-list"
+                    "class": "data-list ledger-list"
                   },
                   {
                     "type": "text",
@@ -2705,7 +3543,7 @@
                       ],
                       "class": "data-row"
                     },
-                    "class": "data-list"
+                    "class": "data-list ledger-list"
                   }
                 ],
                 "class": "panel"
@@ -2758,77 +3596,157 @@
             "type": "column",
             "children": [
               {
-                "type": "column",
+                "type": "row",
                 "children": [
                   {
-                    "type": "text",
-                    "text": "INVENTORY",
-                    "class": "section"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$pageIcon",
+                        "class": "centered-icon workspace-icon"
+                      }
+                    ],
+                    "class": "icon-well workspace-icon-well"
                   },
                   {
-                    "type": "text",
-                    "text": "{subCapacity} SubChips Per Type",
-                    "class": "muted"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "ITEMS & SUBCHIPS",
+                        "class": "workspace-title"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{subCapacity} SubChips Per Type",
+                        "class": "workspace-caption"
+                      }
+                    ],
+                    "class": "grow"
+                  },
+                  {
+                    "type": "button",
+                    "text": "‹ APPS",
+                    "onClick": {
+                      "navigate": "home"
+                    },
+                    "class": "button"
                   }
                 ],
-                "class": "page-heading"
+                "class": "workspace-head"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "button",
+                    "text": "SUBCHIPS",
+                    "onClick": {
+                      "set": {
+                        "inventoryTab": "subchips"
+                      }
+                    },
+                    "class": "workspace-tab",
+                    "classIf": {
+                      "is-selected": "$selected_inventoryTab_subchips"
+                    }
+                  },
+                  {
+                    "type": "button",
+                    "text": "KEY ITEMS",
+                    "onClick": {
+                      "set": {
+                        "inventoryTab": "keys"
+                      }
+                    },
+                    "class": "workspace-tab",
+                    "classIf": {
+                      "is-selected": "$selected_inventoryTab_keys"
+                    }
+                  },
+                  {
+                    "type": "button",
+                    "text": "UPGRADES",
+                    "onClick": {
+                      "set": {
+                        "inventoryTab": "upgrades"
+                      }
+                    },
+                    "class": "workspace-tab",
+                    "classIf": {
+                      "is-selected": "$selected_inventoryTab_upgrades"
+                    }
+                  }
+                ],
+                "class": "workspace-tabs"
               },
               {
                 "type": "column",
                 "children": [
-                  {
-                    "type": "text",
-                    "text": "SUBCHIPS",
-                    "class": "eyebrow"
-                  },
                   {
                     "type": "list",
                     "items": "$subchips",
                     "empty": "Nothing to show",
                     "template": {
-                      "type": "column",
+                      "type": "row",
                       "children": [
                         {
-                          "type": "row",
+                          "type": "column",
+                          "children": [
+                            {
+                              "type": "image",
+                              "src": "$itemIcon",
+                              "class": "centered-icon workspace-icon"
+                            }
+                          ],
+                          "class": "icon-well workspace-icon-well"
+                        },
+                        {
+                          "type": "column",
                           "children": [
                             {
                               "type": "text",
                               "text": "{label}",
-                              "class": "row-label"
+                              "class": "supply-name"
                             },
                             {
                               "type": "text",
-                              "text": "{value}",
-                              "class": "row-value"
+                              "text": "{description}",
+                              "class": "micro"
                             }
                           ],
-                          "class": "key-row"
+                          "class": "grow"
                         },
                         {
                           "type": "text",
-                          "text": "{note}",
-                          "class": "muted"
+                          "text": "× {qty}",
+                          "class": "supply-count"
                         }
                       ],
-                      "class": "data-row"
+                      "class": "supply-card",
+                      "classIf": {
+                        "has-stock": "$hasStock"
+                      }
                     },
-                    "class": "data-list"
+                    "class": "supply-grid"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Items are shown from your inventory. Practice Heal is a separate assist in Navi → Practice; it does not consume an item.",
+                    "class": "micro"
                   }
                 ],
-                "class": "panel"
+                "class": "workspace-stack",
+                "visibleIf": "$inventorySubs"
               },
               {
                 "type": "column",
                 "children": [
-                  {
-                    "type": "text",
-                    "text": "KEY ITEMS",
-                    "class": "eyebrow"
-                  },
                   {
                     "type": "list",
                     "items": "$keyItems",
-                    "empty": "No key items.",
+                    "empty": "No key items found.",
                     "template": {
                       "type": "column",
                       "children": [
@@ -2856,23 +3774,19 @@
                       ],
                       "class": "data-row"
                     },
-                    "class": "data-list"
+                    "class": "data-list ledger-list"
                   }
                 ],
-                "class": "panel"
+                "class": "item-ledger",
+                "visibleIf": "$inventoryKeys"
               },
               {
                 "type": "column",
                 "children": [
                   {
-                    "type": "text",
-                    "text": "UPGRADE ITEMS",
-                    "class": "eyebrow"
-                  },
-                  {
                     "type": "list",
                     "items": "$upgradeItems",
-                    "empty": "Nothing to show",
+                    "empty": "No upgrades recorded.",
                     "template": {
                       "type": "column",
                       "children": [
@@ -2900,10 +3814,11 @@
                       ],
                       "class": "data-row"
                     },
-                    "class": "data-list"
+                    "class": "data-list ledger-list"
                   }
                 ],
-                "class": "panel"
+                "class": "item-ledger",
+                "visibleIf": "$inventoryUpgrades"
               }
             ],
             "class": "page page-inventory scroll-page"
@@ -2915,22 +3830,47 @@
             "type": "column",
             "children": [
               {
-                "type": "column",
+                "type": "row",
                 "children": [
                   {
-                    "type": "text",
-                    "text": "COLLECTION TRACKER",
-                    "class": "section"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$pageIcon",
+                        "class": "centered-icon workspace-icon"
+                      }
+                    ],
+                    "class": "icon-well workspace-icon-well"
+                  },
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "COLLECTION TRACKER",
+                        "class": "section"
+                      }
+                    ],
+                    "class": "page-heading"
+                  },
+                  {
+                    "type": "button",
+                    "text": "‹ APPS",
+                    "onClick": {
+                      "navigate": "home"
+                    },
+                    "class": "button"
                   }
                 ],
-                "class": "page-heading"
+                "class": "workspace-head"
               },
               {
                 "type": "column",
                 "children": [
                   {
                     "type": "text",
-                    "text": "REGISTERED USA CHIP IDS",
+                    "text": "CHIP LIBRARY",
                     "class": "eyebrow"
                   },
                   {
@@ -2938,41 +3878,42 @@
                     "items": "$collection",
                     "empty": "Nothing to show",
                     "template": {
-                      "type": "column",
+                      "type": "row",
                       "children": [
                         {
-                          "type": "row",
+                          "type": "column",
+                          "children": [
+                            {
+                              "type": "image",
+                              "src": "$libraryIcon",
+                              "class": "centered-icon workspace-icon"
+                            }
+                          ],
+                          "class": "icon-well workspace-icon-well"
+                        },
+                        {
+                          "type": "column",
                           "children": [
                             {
                               "type": "text",
                               "text": "{label}",
-                              "class": "row-label"
+                              "class": "metric-label"
                             },
                             {
                               "type": "text",
                               "text": "{value}",
-                              "class": "row-value"
+                              "class": "metric-number"
                             }
                           ],
-                          "class": "key-row"
-                        },
-                        {
-                          "type": "text",
-                          "text": "{note}",
-                          "class": "muted"
+                          "class": "grow"
                         }
                       ],
-                      "class": "data-row"
+                      "class": "collection-meter"
                     },
-                    "class": "data-list"
-                  },
-                  {
-                    "type": "text",
-                    "text": "Mega totals include both version rosters. Traded counterparts may share an in-game library number.",
-                    "class": "micro"
+                    "class": "collection-meters"
                   }
                 ],
-                "class": "panel"
+                "class": "collection-dashboard"
               },
               {
                 "type": "column",
@@ -3013,7 +3954,7 @@
                       ],
                       "class": "data-row"
                     },
-                    "class": "data-list"
+                    "class": "data-list ledger-list"
                   }
                 ],
                 "class": "panel"
@@ -3052,20 +3993,45 @@
             "type": "column",
             "children": [
               {
-                "type": "column",
+                "type": "row",
                 "children": [
                   {
-                    "type": "text",
-                    "text": "NAVI CUSTOMIZER",
-                    "class": "section"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$pageIcon",
+                        "class": "centered-icon workspace-icon"
+                      }
+                    ],
+                    "class": "icon-well workspace-icon-well"
                   },
                   {
-                    "type": "text",
-                    "text": "{ncpSummary}",
-                    "class": "muted"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "NAVI CUSTOMIZER",
+                        "class": "section"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{ncpSummary}",
+                        "class": "muted"
+                      }
+                    ],
+                    "class": "page-heading"
+                  },
+                  {
+                    "type": "button",
+                    "text": "‹ APPS",
+                    "onClick": {
+                      "navigate": "home"
+                    },
+                    "class": "button"
                   }
                 ],
-                "class": "page-heading"
+                "class": "workspace-head"
               },
               {
                 "type": "row",
@@ -3118,7 +4084,7 @@
                         }
                       }
                     },
-                    "class": "data-list"
+                    "class": "data-list ledger-list"
                   }
                 ],
                 "class": "cust-workspace"
@@ -3167,257 +4133,537 @@
             "type": "column",
             "children": [
               {
-                "type": "column",
-                "children": [
-                  {
-                    "type": "text",
-                    "text": "{navi} / STATUS",
-                    "class": "section"
-                  }
-                ],
-                "class": "page-heading"
-              },
-              {
                 "type": "row",
                 "children": [
                   {
-                    "type": "image",
-                    "src": "$versionBeastArt",
-                    "class": "beast-showcase-art"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$pageIcon",
+                        "class": "centered-icon workspace-icon"
+                      }
+                    ],
+                    "class": "icon-well workspace-icon-well"
                   },
                   {
                     "type": "column",
                     "children": [
                       {
                         "type": "text",
-                        "text": "FALZAR BEAST",
-                        "class": "beast-showcase-name"
+                        "text": "NAVI STATUS",
+                        "class": "workspace-title"
                       },
                       {
                         "type": "text",
-                        "text": "{beastUnlock}",
-                        "class": "beast-unlock"
-                      },
-                      {
-                        "type": "text",
-                        "text": "Cross System / Beast Out",
-                        "class": "beast-showcase-subtitle"
+                        "text": "Current Form / Crosses / Practice",
+                        "class": "workspace-caption"
                       }
                     ],
                     "class": "grow"
+                  },
+                  {
+                    "type": "button",
+                    "text": "‹ APPS",
+                    "onClick": {
+                      "navigate": "home"
+                    },
+                    "class": "button"
                   }
                 ],
-                "class": "beast-showcase"
+                "class": "workspace-head"
               },
               {
                 "type": "row",
                 "children": [
                   {
                     "type": "button",
-                    "text": "CROSS FORMS",
+                    "text": "FORMS",
                     "onClick": {
                       "set": {
-                        "fusionMode": "cross"
+                        "naviTab": "forms"
                       }
                     },
+                    "class": "workspace-tab",
                     "classIf": {
-                      "is-selected": "$fusionIsCross"
-                    },
-                    "class": "small-button"
+                      "is-selected": "$selected_naviTab_forms"
+                    }
                   },
                   {
                     "type": "button",
-                    "text": "BEAST FUSIONS",
+                    "text": "STATS & BUGS",
                     "onClick": {
                       "set": {
-                        "fusionMode": "beast"
+                        "naviTab": "stats"
                       }
                     },
+                    "class": "workspace-tab",
                     "classIf": {
-                      "is-selected": "$fusionIsBeast"
-                    },
-                    "class": "small-button"
-                  }
-                ],
-                "class": "toolbar"
-              },
-              {
-                "type": "column",
-                "children": [
-                  {
-                    "type": "text",
-                    "text": "{fusionHeading}",
-                    "class": "eyebrow"
+                      "is-selected": "$selected_naviTab_stats"
+                    }
                   },
                   {
-                    "type": "list",
-                    "items": "$crosses",
-                    "empty": "Nothing to show",
-                    "template": {
-                      "type": "column",
-                      "children": [
-                        {
-                          "type": "image",
-                          "src": "$icon",
-                          "class": "cross-icon"
-                        },
-                        {
-                          "type": "text",
-                          "text": "{label}",
-                          "class": "cross-name"
-                        },
-                        {
-                          "type": "text",
-                          "text": "{value}",
-                          "class": "cross-state"
-                        }
-                      ],
-                      "class": "cross-card",
-                      "classIf": {
-                        "locked": "$locked"
+                    "type": "button",
+                    "text": "PRACTICE",
+                    "onClick": {
+                      "set": {
+                        "naviTab": "practice"
                       }
                     },
-                    "class": "cross-grid"
+                    "class": "workspace-tab",
+                    "classIf": {
+                      "is-selected": "$selected_naviTab_practice"
+                    }
                   }
                 ],
-                "class": "panel"
+                "class": "workspace-tabs"
               },
               {
                 "type": "column",
                 "children": [
                   {
-                    "type": "text",
-                    "text": "LIVE STATS",
-                    "class": "eyebrow"
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$versionBeastArt",
+                        "class": "beast-showcase-art"
+                      },
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "FALZAR BEAST",
+                            "class": "beast-showcase-name"
+                          },
+                          {
+                            "type": "text",
+                            "text": "{beastUnlock}",
+                            "class": "beast-unlock"
+                          },
+                          {
+                            "type": "text",
+                            "text": "Cross System / Beast Out",
+                            "class": "beast-showcase-subtitle"
+                          }
+                        ],
+                        "class": "grow"
+                      }
+                    ],
+                    "class": "beast-showcase"
                   },
                   {
-                    "type": "list",
-                    "items": "$naviStats",
-                    "empty": "Nothing to show",
-                    "template": {
-                      "type": "column",
-                      "children": [
-                        {
-                          "type": "row",
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "button",
+                        "text": "CROSS FORMS",
+                        "onClick": {
+                          "set": {
+                            "fusionMode": "cross"
+                          }
+                        },
+                        "classIf": {
+                          "is-selected": "$fusionIsCross"
+                        },
+                        "class": "small-button"
+                      },
+                      {
+                        "type": "button",
+                        "text": "BEAST FUSIONS",
+                        "onClick": {
+                          "set": {
+                            "fusionMode": "beast"
+                          }
+                        },
+                        "classIf": {
+                          "is-selected": "$fusionIsBeast"
+                        },
+                        "class": "small-button"
+                      }
+                    ],
+                    "class": "toolbar"
+                  },
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "{fusionHeading}",
+                        "class": "eyebrow"
+                      },
+                      {
+                        "type": "list",
+                        "items": "$crosses",
+                        "empty": "Nothing to show",
+                        "template": {
+                          "type": "column",
                           "children": [
+                            {
+                              "type": "image",
+                              "src": "$icon",
+                              "class": "cross-icon"
+                            },
                             {
                               "type": "text",
                               "text": "{label}",
-                              "class": "row-label"
+                              "class": "cross-name"
                             },
                             {
                               "type": "text",
                               "text": "{value}",
-                              "class": "row-value"
+                              "class": "cross-state"
                             }
                           ],
-                          "class": "key-row"
+                          "class": "cross-card",
+                          "classIf": {
+                            "locked": "$locked"
+                          }
                         },
-                        {
-                          "type": "text",
-                          "text": "{note}",
-                          "class": "muted"
-                        }
-                      ],
-                      "class": "data-row"
-                    },
-                    "class": "data-list"
+                        "class": "cross-grid"
+                      }
+                    ],
+                    "class": "panel"
                   }
                 ],
-                "class": "panel"
+                "class": "workspace-stack",
+                "visibleIf": "$naviOverview"
               },
               {
                 "type": "column",
                 "children": [
                   {
-                    "type": "text",
-                    "text": "ABILITY FLAGS",
-                    "class": "eyebrow"
-                  },
-                  {
-                    "type": "list",
-                    "items": "$abilities",
-                    "empty": "Nothing to show",
-                    "template": {
-                      "type": "column",
-                      "children": [
-                        {
-                          "type": "row",
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "LIVE STATS",
+                        "class": "eyebrow"
+                      },
+                      {
+                        "type": "list",
+                        "items": "$naviStats",
+                        "empty": "Nothing to show",
+                        "template": {
+                          "type": "column",
                           "children": [
                             {
-                              "type": "text",
-                              "text": "{label}",
-                              "class": "row-label"
+                              "type": "row",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "{label}",
+                                  "class": "row-label"
+                                },
+                                {
+                                  "type": "text",
+                                  "text": "{value}",
+                                  "class": "row-value"
+                                }
+                              ],
+                              "class": "key-row"
                             },
                             {
                               "type": "text",
-                              "text": "{value}",
-                              "class": "row-value"
+                              "text": "{note}",
+                              "class": "muted"
                             }
                           ],
-                          "class": "key-row"
+                          "class": "data-row"
                         },
-                        {
-                          "type": "text",
-                          "text": "{note}",
-                          "class": "muted"
-                        }
-                      ],
-                      "class": "data-row"
-                    },
-                    "class": "data-list"
+                        "class": "data-list ledger-list"
+                      }
+                    ],
+                    "class": "panel"
+                  },
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "ABILITY FLAGS",
+                        "class": "eyebrow"
+                      },
+                      {
+                        "type": "list",
+                        "items": "$abilities",
+                        "empty": "Nothing to show",
+                        "template": {
+                          "type": "column",
+                          "children": [
+                            {
+                              "type": "row",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "{label}",
+                                  "class": "row-label"
+                                },
+                                {
+                                  "type": "text",
+                                  "text": "{value}",
+                                  "class": "row-value"
+                                }
+                              ],
+                              "class": "key-row"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{note}",
+                              "class": "muted"
+                            }
+                          ],
+                          "class": "data-row"
+                        },
+                        "class": "data-list ledger-list"
+                      }
+                    ],
+                    "class": "panel"
+                  },
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "BUG INDICATORS",
+                        "class": "eyebrow"
+                      },
+                      {
+                        "type": "list",
+                        "items": "$bugs",
+                        "empty": "No listed bug indicators are active.",
+                        "template": {
+                          "type": "column",
+                          "children": [
+                            {
+                              "type": "row",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "{label}",
+                                  "class": "row-label"
+                                },
+                                {
+                                  "type": "text",
+                                  "text": "{value}",
+                                  "class": "row-value"
+                                }
+                              ],
+                              "class": "key-row"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{note}",
+                              "class": "muted"
+                            }
+                          ],
+                          "class": "data-row"
+                        },
+                        "class": "data-list ledger-list"
+                      }
+                    ],
+                    "class": "panel"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Unlocks use persistent Cross flags. Battle availability can also depend on current form, weakness hits and battle rules.",
+                    "class": "micro"
                   }
                 ],
-                "class": "panel"
+                "class": "workspace-stack",
+                "visibleIf": "$naviStatsTab"
               },
               {
                 "type": "column",
                 "children": [
                   {
-                    "type": "text",
-                    "text": "BUG INDICATORS",
-                    "class": "eyebrow"
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$megaPortrait",
+                        "class": "dialog-portrait"
+                      },
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "PRACTICE ASSISTS",
+                            "class": "dialog-speaker"
+                          },
+                          {
+                            "type": "text",
+                            "text": "Practice Heal restores HP without spending items. Buster controls change your current levels; NaviCust may recalculate them.",
+                            "class": "dialog-copy"
+                          }
+                        ],
+                        "class": "grow"
+                      }
+                    ],
+                    "class": "navi-dialog"
                   },
                   {
-                    "type": "list",
-                    "items": "$bugs",
-                    "empty": "No listed bug indicators are active.",
-                    "template": {
-                      "type": "column",
-                      "children": [
-                        {
-                          "type": "row",
-                          "children": [
-                            {
-                              "type": "text",
-                              "text": "{label}",
-                              "class": "row-label"
-                            },
-                            {
-                              "type": "text",
-                              "text": "{value}",
-                              "class": "row-value"
-                            }
-                          ],
-                          "class": "key-row"
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "button",
+                        "text": "PRACTICE HEAL",
+                        "onClick": {
+                          "call": "practiceHeal",
+                          "args": []
                         },
-                        {
-                          "type": "text",
-                          "text": "{note}",
-                          "class": "muted"
-                        }
-                      ],
-                      "class": "data-row"
+                        "class": "small-button"
+                      },
+                      {
+                        "type": "button",
+                        "text": "RESTORE BUSTER",
+                        "onClick": {
+                          "call": "restoreBuster",
+                          "args": []
+                        },
+                        "class": "small-button"
+                      }
+                    ],
+                    "class": "workspace-actions"
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "ATTACK",
+                        "class": "buster-label"
+                      },
+                      {
+                        "type": "button",
+                        "text": "−",
+                        "onClick": {
+                          "call": "adjustBuster",
+                          "args": [
+                            1,
+                            -1
+                          ]
+                        },
+                        "class": "small-button"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{attack}",
+                        "class": "buster-value"
+                      },
+                      {
+                        "type": "button",
+                        "text": "+",
+                        "onClick": {
+                          "call": "adjustBuster",
+                          "args": [
+                            1,
+                            1
+                          ]
+                        },
+                        "class": "small-button"
+                      }
+                    ],
+                    "class": "buster-control"
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "RAPID",
+                        "class": "buster-label"
+                      },
+                      {
+                        "type": "button",
+                        "text": "−",
+                        "onClick": {
+                          "call": "adjustBuster",
+                          "args": [
+                            2,
+                            -1
+                          ]
+                        },
+                        "class": "small-button"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{rapid}",
+                        "class": "buster-value"
+                      },
+                      {
+                        "type": "button",
+                        "text": "+",
+                        "onClick": {
+                          "call": "adjustBuster",
+                          "args": [
+                            2,
+                            1
+                          ]
+                        },
+                        "class": "small-button"
+                      }
+                    ],
+                    "class": "buster-control"
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "CHARGE",
+                        "class": "buster-label"
+                      },
+                      {
+                        "type": "button",
+                        "text": "−",
+                        "onClick": {
+                          "call": "adjustBuster",
+                          "args": [
+                            3,
+                            -1
+                          ]
+                        },
+                        "class": "small-button"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{charge}",
+                        "class": "buster-value"
+                      },
+                      {
+                        "type": "button",
+                        "text": "+",
+                        "onClick": {
+                          "call": "adjustBuster",
+                          "args": [
+                            3,
+                            1
+                          ]
+                        },
+                        "class": "small-button"
+                      }
+                    ],
+                    "class": "buster-control"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{controlMessage}",
+                    "class": "control-feedback"
+                  },
+                  {
+                    "type": "button",
+                    "text": "GAME CONTROL SETTINGS ›",
+                    "onClick": {
+                      "navigate": "about"
                     },
-                    "class": "data-list"
+                    "class": "button"
                   }
                 ],
-                "class": "panel"
-              },
-              {
-                "type": "text",
-                "text": "Unlocks use persistent Cross flags. Battle availability can also depend on current form, weakness hits and battle rules.",
-                "class": "micro"
+                "class": "workspace-stack practice-controls",
+                "visibleIf": "$naviPractice"
               }
             ],
             "class": "page page-navi scroll-page"
@@ -3429,20 +4675,45 @@
             "type": "column",
             "children": [
               {
-                "type": "column",
+                "type": "row",
                 "children": [
                   {
-                    "type": "text",
-                    "text": "BATTLE TELEMETRY",
-                    "class": "section"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$pageIcon",
+                        "class": "centered-icon workspace-icon"
+                      }
+                    ],
+                    "class": "icon-well workspace-icon-well"
                   },
                   {
-                    "type": "text",
-                    "text": "{battleState}",
-                    "class": "muted"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "BATTLE TELEMETRY",
+                        "class": "section"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{battleState}",
+                        "class": "muted"
+                      }
+                    ],
+                    "class": "page-heading"
+                  },
+                  {
+                    "type": "button",
+                    "text": "‹ APPS",
+                    "onClick": {
+                      "navigate": "home"
+                    },
+                    "class": "button"
                   }
                 ],
-                "class": "page-heading"
+                "class": "workspace-head"
               },
               {
                 "type": "column",
@@ -3554,7 +4825,7 @@
                           ],
                           "class": "data-row"
                         },
-                        "class": "data-list"
+                        "class": "data-list ledger-list"
                       }
                     ],
                     "class": "panel"
@@ -3618,7 +4889,7 @@
                       ],
                       "class": "data-row"
                     },
-                    "class": "data-list"
+                    "class": "data-list ledger-list"
                   }
                 ],
                 "class": "panel"
@@ -3638,20 +4909,53 @@
             "type": "column",
             "children": [
               {
-                "type": "column",
+                "type": "row",
                 "children": [
                   {
-                    "type": "text",
-                    "text": "AREA ATLAS",
-                    "class": "section"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$pageIcon",
+                        "class": "centered-icon workspace-icon"
+                      }
+                    ],
+                    "class": "icon-well workspace-icon-well"
                   },
                   {
-                    "type": "text",
-                    "text": "{atlasLabel}",
-                    "class": "muted"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "AREA ATLAS",
+                        "class": "workspace-title"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{atlasLabel}",
+                        "class": "workspace-caption"
+                      }
+                    ],
+                    "class": "grow"
+                  },
+                  {
+                    "type": "button",
+                    "text": "‹ APPS",
+                    "onClick": {
+                      "navigate": "home"
+                    },
+                    "class": "button"
                   }
                 ],
-                "class": "page-heading"
+                "class": "workspace-head"
+              },
+              {
+                "type": "button",
+                "text": "LIVE MAP / CURRENT AREA ›",
+                "onClick": {
+                  "navigate": "map"
+                },
+                "class": "button"
               },
               {
                 "type": "row",
@@ -3690,58 +4994,77 @@
                     "class": "small-button"
                   }
                 ],
-                "class": "toolbar"
+                "class": "workspace-actions"
               },
               {
                 "type": "list",
                 "items": "$atlasRooms",
                 "empty": "No named rooms in this group.",
                 "template": {
-                  "type": "column",
+                  "type": "row",
                   "children": [
                     {
-                      "type": "row",
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "$pageIcon",
+                          "class": "centered-icon workspace-icon"
+                        }
+                      ],
+                      "class": "icon-well workspace-icon-well"
+                    },
+                    {
+                      "type": "column",
                       "children": [
                         {
                           "type": "text",
                           "text": "{label}",
-                          "class": "row-label"
+                          "class": "ticket-title"
                         },
                         {
                           "type": "text",
-                          "text": "{value}",
-                          "class": "row-value"
+                          "text": "{note}",
+                          "class": "micro"
                         }
                       ],
-                      "class": "key-row"
+                      "class": "grow"
                     },
                     {
                       "type": "text",
-                      "text": "{note}",
-                      "class": "muted"
+                      "text": "{value}",
+                      "class": "map-room-code"
                     }
                   ],
-                  "class": "data-row"
+                  "class": "atlas-room",
+                  "classIf": {
+                    "is-current": "$current"
+                  }
                 },
-                "class": "data-list"
+                "class": "data-list ledger-list"
               },
               {
                 "type": "column",
                 "children": [
                   {
                     "type": "text",
-                    "text": "CURRENT AREA WARP DESTINATIONS",
+                    "text": "DESTINATIONS FROM HERE",
                     "class": "eyebrow"
                   },
                   {
                     "type": "list",
                     "items": "$warps",
-                    "empty": "No safe warp table available in this state.",
+                    "empty": "No destination table available.",
                     "template": {
-                      "type": "column",
+                      "type": "row",
                       "children": [
                         {
-                          "type": "row",
+                          "type": "text",
+                          "text": "›",
+                          "class": "ticket-arrow"
+                        },
+                        {
+                          "type": "column",
                           "children": [
                             {
                               "type": "text",
@@ -3750,33 +5073,23 @@
                             },
                             {
                               "type": "text",
-                              "text": "{value}",
-                              "class": "row-value"
+                              "text": "{note}",
+                              "class": "micro"
                             }
                           ],
-                          "class": "key-row"
-                        },
-                        {
-                          "type": "text",
-                          "text": "{note}",
-                          "class": "muted"
+                          "class": "grow"
                         }
                       ],
-                      "class": "data-row"
+                      "class": "warp-route"
                     },
-                    "class": "data-list"
+                    "class": "data-list ledger-list"
                   }
                 ],
                 "class": "panel"
               },
               {
                 "type": "text",
-                "text": "{arrival}",
-                "class": "micro"
-              },
-              {
-                "type": "text",
-                "text": "This is a room and destination directory. It does not claim that a listed path is currently unlocked.",
+                "text": "A room directory, not a live route planner. Story gates can block listed destinations.",
                 "class": "micro"
               }
             ],
@@ -3789,20 +5102,45 @@
             "type": "column",
             "children": [
               {
-                "type": "column",
+                "type": "row",
                 "children": [
                   {
-                    "type": "text",
-                    "text": "SESSION JOURNAL",
-                    "class": "section"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$pageIcon",
+                        "class": "centered-icon workspace-icon"
+                      }
+                    ],
+                    "class": "icon-well workspace-icon-well"
                   },
                   {
-                    "type": "text",
-                    "text": "Live Game-Time Changes Since This Pack Connected.",
-                    "class": "muted"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "SESSION JOURNAL",
+                        "class": "section"
+                      },
+                      {
+                        "type": "text",
+                        "text": "Live Game-Time Changes Since This Pack Connected.",
+                        "class": "muted"
+                      }
+                    ],
+                    "class": "page-heading"
+                  },
+                  {
+                    "type": "button",
+                    "text": "‹ APPS",
+                    "onClick": {
+                      "navigate": "home"
+                    },
+                    "class": "button"
                   }
                 ],
-                "class": "page-heading"
+                "class": "workspace-head"
               },
               {
                 "type": "list",
@@ -3835,25 +5173,30 @@
                   ],
                   "class": "data-row"
                 },
-                "class": "data-list"
+                "class": "data-list ledger-list"
               },
               {
                 "type": "column",
                 "children": [
                   {
                     "type": "text",
-                    "text": "RECENT EVENTS",
+                    "text": "RECENT ACTIVITY",
                     "class": "eyebrow"
                   },
                   {
                     "type": "list",
                     "items": "$sessionLog",
-                    "empty": "Nothing to show",
+                    "empty": "No changes observed yet.",
                     "template": {
-                      "type": "column",
+                      "type": "row",
                       "children": [
                         {
-                          "type": "row",
+                          "type": "text",
+                          "text": "◆",
+                          "class": "timeline-dot"
+                        },
+                        {
+                          "type": "column",
                           "children": [
                             {
                               "type": "text",
@@ -3863,23 +5206,23 @@
                             {
                               "type": "text",
                               "text": "{value}",
-                              "class": "row-value"
+                              "class": "note"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{note}",
+                              "class": "micro"
                             }
                           ],
-                          "class": "key-row"
-                        },
-                        {
-                          "type": "text",
-                          "text": "{note}",
-                          "class": "muted"
+                          "class": "grow"
                         }
                       ],
-                      "class": "data-row"
+                      "class": "timeline-event"
                     },
-                    "class": "data-list"
+                    "class": "data-list ledger-list"
                   }
                 ],
-                "class": "panel"
+                "class": "timeline"
               },
               {
                 "type": "text",
@@ -3896,20 +5239,45 @@
             "type": "column",
             "children": [
               {
-                "type": "column",
+                "type": "row",
                 "children": [
                   {
-                    "type": "text",
-                    "text": "FLAG LAB",
-                    "class": "section"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$pageIcon",
+                        "class": "centered-icon workspace-icon"
+                      }
+                    ],
+                    "class": "icon-well workspace-icon-well"
                   },
                   {
-                    "type": "text",
-                    "text": "{flagLabel}",
-                    "class": "muted"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "FLAG LAB",
+                        "class": "section"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{flagLabel}",
+                        "class": "muted"
+                      }
+                    ],
+                    "class": "page-heading"
+                  },
+                  {
+                    "type": "button",
+                    "text": "‹ APPS",
+                    "onClick": {
+                      "navigate": "home"
+                    },
+                    "class": "button"
                   }
                 ],
-                "class": "page-heading"
+                "class": "workspace-head"
               },
               {
                 "type": "row",
@@ -4023,7 +5391,7 @@
                   ],
                   "class": "data-row"
                 },
-                "class": "data-list"
+                "class": "data-list ledger-list"
               },
               {
                 "type": "column",
@@ -4064,7 +5432,7 @@
                       ],
                       "class": "data-row"
                     },
-                    "class": "data-list"
+                    "class": "data-list ledger-list"
                   }
                 ],
                 "class": "panel"
@@ -4084,20 +5452,45 @@
             "type": "column",
             "children": [
               {
-                "type": "column",
+                "type": "row",
                 "children": [
                   {
-                    "type": "text",
-                    "text": "DAMAGE CALCULATOR",
-                    "class": "section"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$pageIcon",
+                        "class": "centered-icon workspace-icon"
+                      }
+                    ],
+                    "class": "icon-well workspace-icon-well"
                   },
                   {
-                    "type": "text",
-                    "text": "Select A Chip In The Folder Or Library First.",
-                    "class": "muted"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "DAMAGE CALCULATOR",
+                        "class": "section"
+                      },
+                      {
+                        "type": "text",
+                        "text": "Select A Chip In The Folder Or Library First.",
+                        "class": "muted"
+                      }
+                    ],
+                    "class": "page-heading"
+                  },
+                  {
+                    "type": "button",
+                    "text": "‹ APPS",
+                    "onClick": {
+                      "navigate": "home"
+                    },
+                    "class": "button"
                   }
                 ],
-                "class": "page-heading"
+                "class": "workspace-head"
               },
               {
                 "type": "column",
@@ -4267,7 +5660,7 @@
                       ],
                       "class": "data-row"
                     },
-                    "class": "data-list"
+                    "class": "data-list ledger-list"
                   },
                   {
                     "type": "text",
@@ -4287,15 +5680,40 @@
             "type": "column",
             "children": [
               {
-                "type": "column",
+                "type": "row",
                 "children": [
                   {
-                    "type": "text",
-                    "text": "FIELD GUIDE",
-                    "class": "section"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$pageIcon",
+                        "class": "centered-icon workspace-icon"
+                      }
+                    ],
+                    "class": "icon-well workspace-icon-well"
+                  },
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "FIELD GUIDE",
+                        "class": "section"
+                      }
+                    ],
+                    "class": "page-heading"
+                  },
+                  {
+                    "type": "button",
+                    "text": "‹ APPS",
+                    "onClick": {
+                      "navigate": "home"
+                    },
+                    "class": "button"
                   }
                 ],
-                "class": "page-heading"
+                "class": "workspace-head"
               },
               {
                 "type": "column",
@@ -4387,15 +5805,105 @@
             "type": "column",
             "children": [
               {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$pageIcon",
+                        "class": "centered-icon workspace-icon"
+                      }
+                    ],
+                    "class": "icon-well workspace-icon-well"
+                  },
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "PET SETTINGS / 0.11.0",
+                        "class": "section"
+                      }
+                    ],
+                    "class": "page-heading"
+                  },
+                  {
+                    "type": "button",
+                    "text": "‹ APPS",
+                    "onClick": {
+                      "navigate": "home"
+                    },
+                    "class": "button"
+                  }
+                ],
+                "class": "workspace-head"
+              },
+              {
                 "type": "column",
                 "children": [
                   {
                     "type": "text",
-                    "text": "PET SETTINGS / 0.9.4",
-                    "class": "section"
+                    "text": "GAME CONTROLS",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "button",
+                    "text": "GAME CONTROLS: {controlsLabel}",
+                    "onClick": {
+                      "call": "toggle",
+                      "args": [
+                        "controlsEnabled"
+                      ]
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "GBA-DUO PERMISSION: {_writePermLabel}",
+                    "onClick": {
+                      "call": "writePermission"
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Controls start enabled. Grant GBA-Duo permission to use them. Actions run only when tapped and only while MegaMan is free in the field.",
+                    "class": "note"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{controlMessage}",
+                    "class": "control-feedback"
                   }
                 ],
-                "class": "page-heading"
+                "class": "control-settings"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "LCD SCREEN",
+                    "class": "eyebrow"
+                  },
+                  {
+                    "type": "button",
+                    "text": "LCD SCREEN: {lcdLabel}",
+                    "onClick": {
+                      "call": "cycleLCD",
+                      "args": []
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Classic matches the built-in LCD Grid seam brightness. Soft lightens the grid; Clean removes it. This companion-only display setting does not change the game shader.",
+                    "class": "note"
+                  }
+                ],
+                "class": "panel"
               },
               {
                 "type": "button",
@@ -4429,7 +5937,7 @@
                   },
                   {
                     "type": "text",
-                    "text": "Read-only. No memory-write permission, no gameScript and no ROM or save edits. Game actions are never triggered by a PET tap.",
+                    "text": "Tap-only game controls are available. No background writes, automatic cheats, story-flag changes or direct save-file writes.",
                     "class": "note"
                   }
                 ],
@@ -4482,20 +5990,45 @@
             "type": "column",
             "children": [
               {
-                "type": "column",
+                "type": "row",
                 "children": [
                   {
-                    "type": "text",
-                    "text": "PROGRAM ADVANCE WORKSHOP",
-                    "class": "section"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$pageIcon",
+                        "class": "centered-icon workspace-icon"
+                      }
+                    ],
+                    "class": "icon-well workspace-icon-well"
                   },
                   {
-                    "type": "text",
-                    "text": "{paSummary}",
-                    "class": "muted"
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "PROGRAM ADVANCES",
+                        "class": "workspace-title"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{paSummary}",
+                        "class": "workspace-caption"
+                      }
+                    ],
+                    "class": "grow"
+                  },
+                  {
+                    "type": "button",
+                    "text": "‹ APPS",
+                    "onClick": {
+                      "navigate": "home"
+                    },
+                    "class": "button"
                   }
                 ],
-                "class": "page-heading"
+                "class": "workspace-head"
               },
               {
                 "type": "row",
@@ -4508,7 +6041,10 @@
                         "folder": 0
                       }
                     },
-                    "class": "small-button"
+                    "class": "workspace-tab",
+                    "classIf": {
+                      "is-selected": "$selected_folder_0"
+                    }
                   },
                   {
                     "type": "button",
@@ -4518,61 +6054,120 @@
                         "folder": 1
                       }
                     },
-                    "class": "small-button"
+                    "class": "workspace-tab",
+                    "classIf": {
+                      "is-selected": "$selected_folder_1"
+                    }
                   },
                   {
                     "type": "button",
-                    "text": "FOLDER 3",
+                    "text": "EXTRA",
                     "onClick": {
                       "set": {
                         "folder": 2
                       }
                     },
-                    "class": "small-button"
+                    "class": "workspace-tab",
+                    "classIf": {
+                      "is-selected": "$selected_folder_2"
+                    }
                   }
                 ],
-                "class": "toolbar"
+                "class": "workspace-tabs"
               },
               {
-                "type": "text",
-                "text": "Recipes come from this ROM’s combination table. FOLDER READY checks ingredients and code compatibility; select chips in the displayed order in the game.",
-                "class": "micro"
+                "type": "row",
+                "children": [
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$libraryIcon",
+                        "class": "centered-icon workspace-icon"
+                      }
+                    ],
+                    "class": "icon-well workspace-icon-well"
+                  },
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "BUILD A CHIP CHAIN",
+                        "class": "row-label"
+                      },
+                      {
+                        "type": "text",
+                        "text": "Read left to right: ingredients → matching codes → folder readiness.",
+                        "class": "micro"
+                      }
+                    ],
+                    "class": "grow"
+                  }
+                ],
+                "class": "recipe-guide"
               },
               {
                 "type": "list",
                 "items": "$paRecipes",
-                "empty": "No compatible recipes.",
+                "empty": "No recipes available for this view.",
                 "template": {
-                  "type": "column",
+                  "type": "row",
                   "children": [
                     {
-                      "type": "row",
+                      "type": "column",
                       "children": [
                         {
-                          "type": "text",
-                          "text": "{label}",
-                          "class": "row-label"
+                          "type": "image",
+                          "src": "$icon",
+                          "class": "recipe-art"
                         },
                         {
                           "type": "text",
-                          "text": "{value}",
-                          "class": "row-value"
+                          "text": "{state}",
+                          "class": "recipe-record"
                         }
                       ],
-                      "class": "key-row"
+                      "class": "recipe-art-well"
                     },
                     {
-                      "type": "text",
-                      "text": "{note}",
-                      "class": "note"
-                    },
-                    {
-                      "type": "text",
-                      "text": "{state}",
-                      "class": "micro"
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "row",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "{label}",
+                              "class": "recipe-name"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{value}",
+                              "class": "status-pill"
+                            }
+                          ],
+                          "class": "key-row"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{note}",
+                          "class": "recipe-ingredients"
+                        },
+                        {
+                          "type": "text",
+                          "text": "VIEW P.A. CHIP ›",
+                          "class": "recipe-link"
+                        }
+                      ],
+                      "class": "grow"
                     }
                   ],
-                  "class": "data-row",
+                  "class": "recipe-card",
+                  "classIf": {
+                    "recipe-ready": "$ready"
+                  },
                   "onClick": [
                     {
                       "set": {
@@ -4584,7 +6179,7 @@
                     }
                   ]
                 },
-                "class": "data-list"
+                "class": "data-list ledger-list"
               }
             ],
             "class": "page page-pa scroll-page"
@@ -4596,27 +6191,73 @@
             "type": "column",
             "children": [
               {
-                "type": "column",
+                "type": "row",
+                "children": [
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$pageIcon",
+                        "class": "centered-icon workspace-icon"
+                      }
+                    ],
+                    "class": "icon-well workspace-icon-well"
+                  },
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "SHOP SCOUT",
+                        "class": "workspace-title"
+                      },
+                      {
+                        "type": "text",
+                        "text": "Compare Stock / Prices / Your Budget",
+                        "class": "workspace-caption"
+                      }
+                    ],
+                    "class": "grow"
+                  },
+                  {
+                    "type": "button",
+                    "text": "‹ APPS",
+                    "onClick": {
+                      "navigate": "home"
+                    },
+                    "class": "button"
+                  }
+                ],
+                "class": "workspace-head"
+              },
+              {
+                "type": "row",
                 "children": [
                   {
                     "type": "text",
-                    "text": "SHOP SCOUT",
-                    "class": "section"
+                    "text": "{zenny} Z",
+                    "class": "wallet-amount"
                   },
                   {
                     "type": "text",
-                    "text": "{shopSummary}",
-                    "class": "muted"
+                    "text": "{bugfrags} BF",
+                    "class": "wallet-amount"
+                  },
+                  {
+                    "type": "text",
+                    "text": "YOUR WALLET",
+                    "class": "eyebrow"
                   }
                 ],
-                "class": "page-heading"
+                "class": "shop-wallet"
               },
               {
                 "type": "row",
                 "children": [
                   {
                     "type": "button",
-                    "text": "MISSING CHIPS",
+                    "text": "MISSING",
                     "onClick": {
                       "set": {
                         "shopMode": "missing",
@@ -4624,11 +6265,14 @@
                         "shopPage": 0
                       }
                     },
-                    "class": "small-button"
+                    "class": "workspace-tab",
+                    "classIf": {
+                      "is-selected": "$selected_shopMode_missing"
+                    }
                   },
                   {
                     "type": "button",
-                    "text": "SELECTED CHIP",
+                    "text": "THIS CHIP",
                     "onClick": {
                       "set": {
                         "shopMode": "selected",
@@ -4636,7 +6280,10 @@
                         "shopPage": 0
                       }
                     },
-                    "class": "small-button"
+                    "class": "workspace-tab",
+                    "classIf": {
+                      "is-selected": "$selected_shopMode_selected"
+                    }
                   },
                   {
                     "type": "button",
@@ -4648,7 +6295,10 @@
                         "shopPage": 0
                       }
                     },
-                    "class": "small-button"
+                    "class": "workspace-tab",
+                    "classIf": {
+                      "is-selected": "$selected_shopMode_upgrades"
+                    }
                   },
                   {
                     "type": "button",
@@ -4660,15 +6310,18 @@
                         "shopPage": 0
                       }
                     },
-                    "class": "small-button"
+                    "class": "workspace-tab",
+                    "classIf": {
+                      "is-selected": "$selected_shopMode_all"
+                    }
                   }
                 ],
-                "class": "toolbar"
+                "class": "workspace-tabs"
               },
               {
                 "type": "text",
-                "text": "{shopModeLabel}",
-                "class": "eyebrow"
+                "text": "{shopSummary}",
+                "class": "note"
               },
               {
                 "type": "row",
@@ -4708,12 +6361,320 @@
               {
                 "type": "list",
                 "items": "$shopRows",
-                "empty": "No matching direct-shop offers.",
+                "empty": "No matching offers.",
                 "template": {
-                  "type": "column",
+                  "type": "row",
                   "children": [
                     {
-                      "type": "row",
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "$icon",
+                          "class": "centered-icon workspace-icon"
+                        }
+                      ],
+                      "class": "icon-well workspace-icon-well"
+                    },
+                    {
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "row",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "{label}",
+                              "class": "ticket-title"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{value}",
+                              "class": "offer-price"
+                            }
+                          ],
+                          "class": "key-row"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{state}",
+                          "class": "shop-offer-state"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{note}",
+                          "class": "micro"
+                        }
+                      ],
+                      "class": "grow"
+                    }
+                  ],
+                  "class": "shop-offer",
+                  "classIf": {
+                    "budget-fit": "$affordable",
+                    "shop-here": "$here"
+                  }
+                },
+                "class": "data-list ledger-list"
+              },
+              {
+                "type": "text",
+                "text": "Shop locations are references across chapters. Stock and budget do not guarantee current access. Purchasing stays in the game.",
+                "class": "micro"
+              }
+            ],
+            "class": "page page-shops scroll-page"
+          }
+        },
+        {
+          "name": "map",
+          "child": {
+            "type": "column",
+            "children": [
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$pageIcon",
+                        "class": "centered-icon workspace-icon"
+                      }
+                    ],
+                    "class": "icon-well workspace-icon-well"
+                  },
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "LIVE AREA MAP",
+                        "class": "workspace-title"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{mapArea}",
+                        "class": "workspace-caption"
+                      }
+                    ],
+                    "class": "grow"
+                  },
+                  {
+                    "type": "button",
+                    "text": "‹ APPS",
+                    "onClick": {
+                      "navigate": "home"
+                    },
+                    "class": "button"
+                  }
+                ],
+                "class": "workspace-head"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "button",
+                    "text": "−",
+                    "onClick": {
+                      "call": "mapZoom",
+                      "args": [
+                        -1
+                      ]
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{mapZoomLabel}",
+                    "class": "map-zoom-label"
+                  },
+                  {
+                    "type": "button",
+                    "text": "+",
+                    "onClick": {
+                      "call": "mapZoom",
+                      "args": [
+                        1
+                      ]
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "SCAN AREA",
+                    "onClick": {
+                      "call": "mapZoom",
+                      "args": [
+                        0
+                      ]
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "AREA DIRECTORY",
+                    "onClick": {
+                      "navigate": "atlas"
+                    },
+                    "class": "button"
+                  }
+                ],
+                "class": "workspace-actions"
+              },
+              {
+                "type": "box",
+                "children": [
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$mapImage",
+                        "bindStyle": {
+                          "left": "{mapImageLeft}%",
+                          "top": "{mapImageTop}%",
+                          "width": "{mapImageWidth}%",
+                          "height": "{mapImageHeight}%"
+                        },
+                        "class": "map-terrain"
+                      },
+                      {
+                        "type": "list",
+                        "items": "$mapPins",
+                        "empty": "Nothing to show",
+                        "template": {
+                          "type": "text",
+                          "text": "{symbol}",
+                          "class": "map-pin",
+                          "bindStyle": {
+                            "left": "{x}%",
+                            "top": "{y}%",
+                            "background-color": "{color}"
+                          },
+                          "classIf": {
+                            "is-selected": "$selected",
+                            "is-ghost": "$ghost"
+                          },
+                          "onClick": {
+                            "set": {
+                              "mapSelected": "{id}"
+                            }
+                          }
+                        },
+                        "class": "map-pin-layer"
+                      }
+                    ],
+                    "class": "map-canvas"
+                  }
+                ],
+                "class": "map-viewport",
+                "zoom": {
+                  "min": 1,
+                  "max": 4,
+                  "state": "mapZoom"
+                },
+                "visibleIf": "$mapAvailable"
+              },
+              {
+                "type": "text",
+                "text": "{mapMessage}",
+                "class": "micro"
+              },
+              {
+                "type": "text",
+                "text": "{mapCounts}",
+                "class": "note"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "button",
+                    "text": "{mapNPCLabel}",
+                    "onClick": {
+                      "call": "toggle",
+                      "args": [
+                        "mapShowNPCs"
+                      ]
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "{mapItemLabel}",
+                    "onClick": {
+                      "call": "toggle",
+                      "args": [
+                        "mapShowItems"
+                      ]
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "{mapObjectLabel}",
+                    "onClick": {
+                      "call": "toggle",
+                      "args": [
+                        "mapShowObjects"
+                      ]
+                    },
+                    "class": "small-button"
+                  }
+                ],
+                "class": "workspace-actions"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "{mapSelected.label}",
+                    "class": "ticket-title"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{mapSelected.note}",
+                    "class": "note"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{mapSelected.value}",
+                    "class": "micro"
+                  }
+                ],
+                "class": "map-selection"
+              },
+              {
+                "type": "text",
+                "text": "P Player / N NPC / D Data / L Locked Data / G Known Gate / ○ Inactive Site",
+                "class": "micro"
+              },
+              {
+                "type": "text",
+                "text": "Pin positions are live. Terrain is the base map. Unknown gate locks are labeled unverified; inactive item sites may be collected or not spawned.",
+                "class": "micro"
+              },
+              {
+                "type": "list",
+                "items": "$mapPoints",
+                "empty": "No active points found.",
+                "template": {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "{symbol}",
+                      "class": "poi-symbol",
+                      "bindStyle": {
+                        "background-color": "{color}"
+                      }
+                    },
+                    {
+                      "type": "column",
                       "children": [
                         {
                           "type": "text",
@@ -4722,34 +6683,296 @@
                         },
                         {
                           "type": "text",
-                          "text": "{value}",
-                          "class": "row-value"
+                          "text": "{note}",
+                          "class": "micro"
                         }
                       ],
-                      "class": "key-row"
+                      "class": "grow"
                     },
                     {
                       "type": "text",
-                      "text": "{note}",
-                      "class": "note"
-                    },
-                    {
-                      "type": "text",
-                      "text": "{state}",
-                      "class": "micro"
+                      "text": "›",
+                      "class": "ticket-arrow"
                     }
                   ],
-                  "class": "data-row"
+                  "class": "poi-row",
+                  "onClick": {
+                    "set": {
+                      "mapSelected": "{id}"
+                    }
+                  }
                 },
-                "class": "data-list"
+                "class": "data-list ledger-list"
+              }
+            ],
+            "class": "page page-map scroll-page"
+          }
+        },
+        {
+          "name": "optimizer",
+          "child": {
+            "type": "column",
+            "children": [
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$pageIcon",
+                        "class": "centered-icon workspace-icon"
+                      }
+                    ],
+                    "class": "icon-well workspace-icon-well"
+                  },
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "DECK BUILDER",
+                        "class": "workspace-title"
+                      },
+                      {
+                        "type": "text",
+                        "text": "Your Chips / Your Game Folder",
+                        "class": "workspace-caption"
+                      }
+                    ],
+                    "class": "grow"
+                  },
+                  {
+                    "type": "button",
+                    "text": "‹ APPS",
+                    "onClick": {
+                      "navigate": "home"
+                    },
+                    "class": "button"
+                  }
+                ],
+                "class": "workspace-head"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "button",
+                    "text": "BALANCED",
+                    "onClick": {
+                      "call": "buildDeck",
+                      "args": [
+                        "balanced",
+                        "{optimizerTarget}"
+                      ]
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "POWER",
+                    "onClick": {
+                      "call": "buildDeck",
+                      "args": [
+                        "power",
+                        "{optimizerTarget}"
+                      ]
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "SURVIVAL",
+                    "onClick": {
+                      "call": "buildDeck",
+                      "args": [
+                        "survival",
+                        "{optimizerTarget}"
+                      ]
+                    },
+                    "class": "small-button"
+                  }
+                ],
+                "class": "workspace-actions"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "button",
+                    "text": "FOLDER 1",
+                    "onClick": {
+                      "call": "buildDeck",
+                      "args": [
+                        "{optimizerStyle}",
+                        0
+                      ]
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "FOLDER 2",
+                    "onClick": {
+                      "call": "buildDeck",
+                      "args": [
+                        "{optimizerStyle}",
+                        1
+                      ]
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{optimizerTargetLabel}",
+                    "class": "status-pill"
+                  }
+                ],
+                "class": "workspace-actions"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "{optimizerSummary}",
+                        "class": "builder-summary"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{optimizerCounts}",
+                        "class": "note"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{optimizerMessage}",
+                        "class": "builder-message"
+                      },
+                      {
+                        "type": "button",
+                        "text": "RESCAN & BUILD",
+                        "onClick": {
+                          "call": "buildDeck",
+                          "args": [
+                            "{optimizerStyle}",
+                            "{optimizerTarget}"
+                          ]
+                        },
+                        "class": "small-button"
+                      }
+                    ],
+                    "class": "builder-plan"
+                  },
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "PROPOSED / 30 CHIPS",
+                        "class": "eyebrow"
+                      },
+                      {
+                        "type": "list",
+                        "items": "$optimizerRows",
+                        "empty": "No Pending Proposal / Rescan To Build",
+                        "template": {
+                          "type": "row",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "{slot}",
+                              "class": "slot"
+                            },
+                            {
+                              "type": "image",
+                              "src": "$icon",
+                              "class": "chip-icon"
+                            },
+                            {
+                              "type": "column",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "{name}",
+                                  "class": "chip-name"
+                                },
+                                {
+                                  "type": "text",
+                                  "text": "{kind}",
+                                  "class": "micro"
+                                }
+                              ],
+                              "class": "grow"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{code}",
+                              "class": "chip-code"
+                            }
+                          ],
+                          "class": "builder-chip-row"
+                        },
+                        "class": "data-list ledger-list"
+                      }
+                    ],
+                    "class": "builder-preview"
+                  }
+                ],
+                "class": "builder-workbench"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "button",
+                    "text": "SAVE PRESET",
+                    "onClick": {
+                      "call": "saveDeck",
+                      "args": [
+                        false
+                      ]
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "SAVE & EQUIP",
+                    "onClick": {
+                      "call": "saveDeck",
+                      "args": [
+                        true
+                      ]
+                    },
+                    "class": "small-button"
+                  },
+                  {
+                    "type": "button",
+                    "text": "UNDO LAST APPLY",
+                    "onClick": {
+                      "call": "undoDeck",
+                      "args": []
+                    },
+                    "class": "small-button"
+                  }
+                ],
+                "class": "workspace-actions"
               },
               {
                 "type": "text",
-                "text": "Locations are ROM NPC-script references across story chapters; access and vendor presence are not verified. Current-area references sort first. BUDGET FITS checks currency, stock and the LinkNavi HP-memory restriction; capacity limits may still apply. Chip Order is excluded.",
+                "text": "Saving exchanges owned chips with your Pack. Use SAVE in the game to keep the folder after closing.",
+                "class": "micro"
+              },
+              {
+                "type": "text",
+                "text": "A code-focused heuristic, not a guaranteed best deck for every enemy. Regular/Tag choices are preserved when their chips remain.",
                 "class": "micro"
               }
             ],
-            "class": "page page-shops scroll-page"
+            "class": "page page-optimizer"
           }
         }
       ],
@@ -4867,6 +7090,18 @@
       "text": "{_scriptError}",
       "class": "error",
       "visibleIf": "$_scriptError"
+    },
+    {
+      "type": "column",
+      "children": [],
+      "class": "lcd-overlay lcd-classic",
+      "visibleIf": "$lcdClassic"
+    },
+    {
+      "type": "column",
+      "children": [],
+      "class": "lcd-overlay lcd-soft",
+      "visibleIf": "$lcdSoft"
     }
   ],
   "class": "screen edition-falzar"

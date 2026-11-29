@@ -1,4 +1,5 @@
 local C=pack.require('core');local F=pack.require('features');local A=pack.require('adaptive');local L=pack.require('link')
+local E=pack.require('experience');local G=pack.require('controls');local M=pack.require('live_map');local O=pack.require('optimizer')
 local lastUi,lastState={},nil
 local ranges={shopPage={0,12},folder={0,2},libPage={0,40},libKind={-1,4},libCode={-1,26},libLetter={0,5},flagPage={0,361},atlasGroup={0,29},boost={0,100},hits={1,10}}
 actions={}
@@ -14,8 +15,12 @@ function actions.cycle(key)
  return {set={[key]=vs[nextIndex],libPage=0}}
 end
 function actions.toggle(key)
- if key~='showLocked' and key~='autoBattle' and key~='synchro' and key~='weakness' then return end
+ if key~='showLocked' and key~='autoBattle' and key~='synchro' and key~='weakness' and key~='controlsEnabled' and key~='showFilters' and key~='mapShowNPCs' and key~='mapShowItems' and key~='mapShowObjects' then return end
  return {set={[key]=lastUi[key]~=true}}
+end
+function actions.cycleLCD()
+ local modes={classic='soft',soft='clean',clean='classic'}
+ return {set={lcdMode=modes[lastUi.lcdMode] or 'soft'}}
 end
 function actions.resetLibrary() return {set={libMode='all',libKind=-1,libCode=-1,libLetter=0,libPage=0}} end
 function actions.dismissRecap() return {set={dismissRecap=A.recapId()}} end
@@ -23,10 +28,25 @@ function actions.currentAtlas()
  if not lastState then return end
  local s=lastState;return {set={atlasGroup=s.group>=128 and s.group-128+7 or s.group}}
 end
+function actions.setRegular(folder,slot,id,code) return G.regular(lastUi,folder,slot,id,code) end
+function actions.clearRegular(folder) return G.clearRegular(lastUi,folder) end
+function actions.practiceHeal() return G.heal(lastUi) end
+function actions.adjustBuster(stat,delta) return G.buster(lastUi,stat,delta) end
+function actions.restoreBuster() return G.restoreBuster(lastUi) end
+function actions.mapZoom(direction)
+ local z=tonumber(lastUi.mapZoom)or 1
+ return {set={mapZoom=direction==0 and 1 or C.clamp(direction==1 and z*1.5 or z/1.5,1,4)}}
+end
+function actions.buildDeck(style,target) return O.start(lastUi,style,target)end
+function actions.saveDeck(equip) return O.apply(lastUi,equip==true)end
+function actions.undoDeck()return O.undo(lastUi)end
 local wasBattle=false;local previousPage='status'
 function update(u)
- u=u or {};lastUi=u
- local out={ready=false,waiting=true,location='OFFLINE',connection=C.cfg.version:upper()..' / USA',romIdentity=C.cfg.code..' / CRC32 '..C.cfg.crc32,
+ u=C.copy(u or {})
+ for _,key in ipairs({'autoBattle','showLocked','controlsEnabled','showFilters','mapShowNPCs','mapShowItems','mapShowObjects','mapShowWarps'}) do if u[key]==nil then u[key]=true end end
+ lastUi=u
+ local lcd=u.lcdMode;if lcd~='soft' and lcd~='clean' then lcd='classic' end
+ local out={lcdClassic=lcd=='classic',lcdSoft=lcd=='soft',lcdLabel=lcd:upper(),ready=false,waiting=true,location='OFFLINE',connection=C.cfg.version:upper()..' / USA',romIdentity=C.cfg.code..' / CRC32 '..C.cfg.crc32,
   autoBattleLabel=u.autoBattle==true and 'ON' or 'OFF',spoilerLabel=u.showLocked==true and 'REVEALED' or 'HIDDEN'}
  -- Refuse another region even if a user explicitly selects this pack through a fallback match.
  for i=1,4 do if mem.u8(0x080000ab+i)~=string.byte(C.cfg.code,i) then out.connection='ROM MISMATCH';return L.render(out,false) end end
@@ -66,10 +86,13 @@ function update(u)
  elseif page=='tools' then F.tools(s,u,out) end
  if page=='pa' then F.pa(s,u,out) end
  if page=='shops' then F.shops(s,u,out) end
+ if page=='map' then M.render(s,u,out);F.atlas(s,u,out)end
+ if page=='optimizer' then O.tick(s,u,out)end
  if u.autoBattle==true then
   if s.battle and not wasBattle then previousPage=page;out.ui={navigate='battle'}
   elseif not s.battle and wasBattle and page=='battle' then out.ui={navigate=previousPage} end
  end
+ E.render(s,u,out,page)
  wasBattle=s.battle
  return out
 end

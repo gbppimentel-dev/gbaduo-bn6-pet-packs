@@ -150,7 +150,7 @@ function F.inventory(s,u,out)
  local sub,keys,upgrades={},{},{}
  for id=0,143 do
   local qty=C.item(id)
-  if (id>=128 and id<=133) or qty>0 then
+  if (id>=128 and id<=133) or qty>=0 then
    local name=C.text(C.cfg.itemNames,id)
    if name~='' and name~='?' then
     local r={id=id,label=name,value=tostring(qty),qty=qty}
@@ -325,7 +325,7 @@ function F.tools(s,u,out)
 end
 function F.chipDetail(s,u,out)
  local id=math.floor(C.clamp(tonumber(u.chip) or 1,1,410));local c=C.chip(id,u.chipCode,true)
- c.art=C.art(id,true);c.registered=id<=320 and C.flag(0x1e20+id);c.libraryStatus=id>=320 and id<=349 and (C.flag(0x1f60+id-320) and 'P.A. RECORDED' or 'P.A. NOT YET RECORDED') or (c.registered and 'REGISTERED' or 'MISSING FROM LIBRARY')
+ c.art=C.art(id,true);c.artCaption=id>=320 and id<=349 and 'First Ingredient Artwork' or 'Original Chip Artwork';c.registered=id<=320 and C.flag(0x1e20+id);c.libraryStatus=id>=320 and id<=349 and (C.flag(0x1f60+id-320) and 'P.A. RECORDED' or 'P.A. NOT YET RECORDED') or (c.registered and 'REGISTERED' or 'MISSING FROM LIBRARY')
  c.stock,c.totalStock=F.stock(s,id);c.inFolders=F.folderCopies(s,id)
  local ptr=mem.u32(C.cfg.descPointers+(id//256)*4)
  local desc,ok=T.read(ptr,id%256,s,false,true)
@@ -371,7 +371,7 @@ function F.pa(s,u,out)
    end
   end
   local recorded=C.flag(0x1f60+id-320)
-  local r={id=id,label=C.name(id),value=compatible and 'FOLDER READY' or (deficit==0 and 'CHECK CODES' or ('NEED '..deficit)),
+  local r={id=id,artId=mem.u16(a+4),label=C.name(id),value=compatible and 'FOLDER READY' or (deficit==0 and 'CHECK CODES' or ('NEED '..deficit)),
    note=table.concat(parts,' → ')..' / '..(kind==0 and 'consecutive codes, at most one *' or 'matching code; * can substitute'),
    state=recorded and 'RECORDED' or 'NOT RECORDED',available=available}
   if not available then r.note=r.note..' / includes unavailable USA or opposite-version ingredient' end
@@ -381,7 +381,7 @@ function F.pa(s,u,out)
  end
  out.paRecipes=all;out.paReady=ready
  local total,used=0,0;for _ in pairs(totalIds) do total=total+1 end;for _ in pairs(usedIds) do used=used+1 end
- out.paSummary=used..' / '..total..' USA ingredient-compatible P.A.s recorded · '..#ready..' recipes in selected folder'
+ out.paSummary=used..' / '..total..' Advances Recorded / '..#ready..' Ready In This Folder'
 end
 -- Stock is read from the live toolkit. ROM defaults identify rows even after depletion.
 function F.shops(s,u,out)

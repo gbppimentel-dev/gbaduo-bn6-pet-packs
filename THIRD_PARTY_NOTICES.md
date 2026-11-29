@@ -4,7 +4,7 @@ This is an unofficial fan-made **GBA-Duo companion pack** project, unaffiliated 
 
 ## Mega Man Battle Network 6
 
-Mega Man, MegaMan.EXE, Gregar, Falzar, their likenesses, game graphics, text and trademarks belong to CAPCOM and their respective owners. No ROM, save, RAM dump or emulator is distributed. Most game text and graphics are decoded from the user's matching ROM at runtime. The packs include six tiny game-derived normal-panel textures and a composited Falzar Beast sprite; those assets and screenshots containing game graphics are **not** relicensed under this repository's MIT license.
+Mega Man, MegaMan.EXE, Gregar, Falzar, their likenesses, game graphics, text and trademarks belong to CAPCOM and their respective owners. No ROM, save, RAM dump or emulator is distributed. Most game text and character graphics are decoded from the user's matching ROM at runtime. The packs include 108 base-terrain map images per edition, six tiny game-derived normal-panel textures and a composited Falzar Beast sprite; those assets and screenshots containing game graphics are **not** relicensed under this repository's MIT license.
 
 The front-facing edition emblems are custom AI-generated interpretations based on Cybeast references, not authentic original game icons. They identify the edition, separately from the player's current form. The circuit substrate and layout/style implementation are original project work.
 

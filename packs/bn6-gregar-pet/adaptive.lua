@@ -21,9 +21,9 @@ function A.art(s,page,out)
  out.naviPortrait=s.naviId==0 and out.megaPortrait or C.art(s.naviId==11 and 224 or (227+(s.naviId-1)*3),true)
  out.gameFolder=C.gameArt('menu0');out.gameMail=C.gameArt('menu4');out.gameNavi=C.gameArt('menu3');out.gameBook=C.gameArt('menu2')
  if page=='home' then
-  local keys={mission=4,requests=4,atlas=7,folder=0,library=2,analysis=0,inventory=5,progress=2,navicust=3,navi=3,battle=7,session=4,flags=5,tools=7,guide=2,about=6,shops=1}
+  local keys={mission=4,requests=4,atlas=7,folder=0,library=2,analysis=0,inventory=5,progress=2,navicust=3,navi=3,battle=7,session=4,flags=5,tools=7,guide=2,about=6,shops=1,map=7,optimizer=0}
   out.appArt={};for k,v in pairs(keys) do out.appArt[k]=C.gameArt('menu'..v) end
-  out.appArt.pa=C.art(339,false)
+  out.appArt.pa=C.gameArt('menu2')
  end
 end
 function A.render(s,u,out)
@@ -75,7 +75,7 @@ function A.render(s,u,out)
   if vendor<18 then
    command('All Shop Offers','Prices & Stock','shops',C.gameArt('menu1'));command('Library','Check Your Collection','library',out.gameBook)
   else
-   command('Library','Check Missing Chips','library',out.gameBook);command('Folder','Your Battle Loadout','folder',out.gameFolder)
+   command('Library','Check Missing Chips','library',out.gameBook);if s.group>=128 and (C.cfg.mapAssets or {})[string.format('%02x-%02x',s.group,s.area)] then command('Live Map','Scan This Area','map',C.gameArt('menu7'))else command('Folder','Your Battle Loadout','folder',out.gameFolder)end
   end
  elseif mode=='recap' then
   out.nowTitle='Battle Recap';out.nowSubtitle='Changes Since Battle Link Began'
@@ -102,7 +102,7 @@ function A.render(s,u,out)
   -- Never clip quest instructions mid-sentence. Long advice stays on its dedicated page.
   if #out.nowBody>160 then out.nowBody='Your Navi has a longer briefing. Open Mission Control to read the full advice for this area.' end
   command('Mission','Read The Full Briefing','mission',out.gameMail)
-  command('Folder','Your Battle Loadout','folder',out.gameFolder)
+  if s.group>=128 and (C.cfg.mapAssets or {})[string.format('%02x-%02x',s.group,s.area)] then command('Live Map','Scan This Area','map',C.gameArt('menu7'))else command('Folder','Your Battle Loadout','folder',out.gameFolder)end
  end
  out.nowAlert=out.nowHp*4<=out.nowMaxHp
  out.nowHpPercent=C.percent(out.nowHp,out.nowMaxHp)

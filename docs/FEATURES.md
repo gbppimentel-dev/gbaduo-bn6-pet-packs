@@ -1,14 +1,14 @@
 # Feature Details
 
 ```text
-FEATURE DETAILS · 0.9.4 / GREGAR + FALZAR
+FEATURE DETAILS · 0.11.0 / GREGAR + FALZAR
 ======================================
 
 PET INTERFACE
   Cobalt Gregar / Scarlet Falzar shells, circuit substrate and Jersey 10 pixel display typography.
   Actual ROM PET icons, MegaMan/Lan portraits and highlighted navigation.
   Adaptive Now screen with context-specific actions.
-  Eighteen-app command palette; chip code markers and artwork showcase.
+  Twenty-app command palette; chip code markers and artwork showcase.
   Dedicated mission briefing panel, tactical battle layout and NaviCust workspace.
   Cobalt Gregar and scarlet Falzar palettes with gold accents. Native pack widgets and supported CSS.
 
@@ -30,7 +30,7 @@ FULL EDITION COLOR SYSTEMS
   34 text/background color pairs checked; game artwork is never recolored.
 
 ADAPTIVE NOW
-  Exploration: original live Navi advice, Mission and Folder actions.
+  Exploration: original live Navi advice, Mission and Live Map actions in the Cyberworld.
   Battle: live HP, form, Beast turns, positions, enemy HP and Custom Gauge.
   Recovery: 25% HP threshold, recovery counts, inventory and recovery shop filter.
   Requests: active + goal-met + not completed surfaces the report-back brief.
@@ -56,7 +56,7 @@ REQUEST BBS
   Distinguishes ACTIVE, REPORT BACK and COMPLETE.
   Decodes all 35 non-placeholder request briefs, names, ranks and client locations.
   Decodes literal chip requirements and codes in the briefs.
-  Hides unposted requests by default. Settings can reveal the full ROM list.
+  Reveals all non-placeholder requests by default; flags still distinguish unavailable jobs.
   Marks the extra ROM jobs that may be inaccessible in the original USA release.
 
 FOLDER AND CHIP RESEARCH
@@ -86,11 +86,11 @@ PROGRAM ADVANCE WORKSHOP
   Shows FOLDER READY only for ingredient- and code-compatible recipes.
   Reads persistent P.A. execution flags (0x1F60 + P.A. offset).
   Hides ingredient-incompatible USA recipes unless unposted content is revealed.
-  Links recipes to their P.A. chip description and artwork.
+  Links recipes to their P.A. chip description. Blank violet P.A. art is replaced by the first ingredient’s actual chip artwork, labeled as such.
 
 INVENTORY AND COLLECTION
   SubChip counts and per-item SubChip capacity.
-  Owned key items and permanent-upgrade item counts.
+  Named key items and permanent-upgrade item counts, including zero quantities.
   HP Memories, expansion memory, RegUP 1/2/3 and SubMemory counts.
   Base/effective HP, HP bonus, Regular memory and unlocked-folder count.
   Chip-ID collection counters and request progress.
@@ -144,9 +144,49 @@ SHOP SCOUT
   Chip details show direct shop offers. No automatic purchasing or inputs.
   Chip Order excluded; item capacity restrictions are not fully modeled.
 
-READ-ONLY SCOPE
-  GBA-Duo companion packs, format 2; exact USA rev0 ROM matching.
-  Four updates per second. No memory-write permission or gameScript.
-  No ROM patching, save edits, input injection or automatic purchasing.
+RUNTIME SCOPE
+  GBA-Duo companion packs, format 3; exact USA rev0 ROM matching.
+  Four updates per second. Optional tap-only memory-write permission; no gameScript.
+  No ROM patching, automatic writes, input injection or automatic purchasing.
   See TESTING.md for coverage and limitations.
+
+NEW IN 0.11.0
+  All views, locked-content visibility, filters, game controls and Auto Battle default ON.
+  Locked-content visibility reveals reference information; it does not unlock game content.
+  Redesigned inner apps: illustrated headers, tabbed mission briefs, request tickets,
+  persistent chip cards and selectable lists, supply cards and recipe ingredient artwork.
+  P.A. Lab uses the shared centered PET book symbol.
+  Companion LCD: Classic by default, Soft or Clean. This is a screen texture, not the game shader.
+
+LIVE AREA MAP
+  108 ROM-derived base maps per edition, with header-selected 4bpp/8bpp decoding.
+  Live field player coordinates; visible NPC, Mystery Data and map-object pins.
+  Purple Mystery Data indicates an Unlocker is required.
+  Known gate/object names where verified; unknown gate locks are explicitly unverified.
+  Inactive Mystery Data sites are references, not promises of uncollected loot.
+  Filters for NPCs, items and objects start ON. Tap pins or the point list for details.
+  Scan Area shows the whole map. Zoom and pinch/drag affect only the companion map.
+  No upper-screen camera zoom-out patch is included.
+  Terrain is static: animated tiles, background effects and chapter-specific objects can differ.
+
+OWNED DECK BUILDER
+  Balanced / Power / Survival heuristic plans, built from current Pack plus target-folder chips.
+  Up to four primary-code proposals compared; code cohesion, damage, recovery and support scored.
+  Exactly 30 chips; actual code availability, duplicate and Mega/Giga limits checked.
+  Target unlocked editable Folder 1 or 2; other folders are excluded from the owned pool.
+  Preview alone is read-only. Save Preset changes the actual game folder; Save & Equip also equips it.
+  All chips are conserved. Displaced chips return to the Pack; no copies are granted.
+  Current inventory/folder changes invalidate the proposal until Rescan & Build.
+  Regular and Tags are preserved when their chips still exist; otherwise cleared.
+  Undo restores the previous touched data if it has not changed since applying.
+  Use the in-game SAVE command to persist changes. This is not a separate unlimited preset bank.
+
+TAP-ONLY GAME CONTROLS
+  GBA-Duo memory-write permission remains a separate host gate. No automatic writes.
+  Set/Clear Regular chip, within Standard-chip/RegUP limits.
+  Practice Heal: explicit no-consumption field HP assist.
+  Attack/Rapid/Charge adjustments, levels 1–5, with session restore.
+  Require free field, MegaMan, valid game data, no active conversation or cutscene.
+  No chip grants, story-flag edits, currency edits, automatic purchases or SRAM writes.
+
 ```

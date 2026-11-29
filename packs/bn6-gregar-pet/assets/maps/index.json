@@ -1,0 +1,977 @@
+{
+  "stamp": "572e113eeb53bb29cd9ff8acb9db265cfd48c5e509c8d0e6420b58e71e442cf2:map-v5-header-bpp-pal0-bg1-over-bg2",
+  "maps": {
+    "00-00": {
+      "file": "00-00.png",
+      "w": 1056,
+      "h": 576,
+      "imageW": 1024,
+      "imageH": 559,
+      "descriptor": 134425120,
+      "bpp": 8
+    },
+    "00-01": {
+      "file": "00-01.png",
+      "w": 544,
+      "h": 416,
+      "imageW": 544,
+      "imageH": 416,
+      "descriptor": 134425132,
+      "bpp": 8
+    },
+    "01-00": {
+      "file": "01-00.png",
+      "w": 1056,
+      "h": 576,
+      "imageW": 1024,
+      "imageH": 559,
+      "descriptor": 134425144,
+      "bpp": 8
+    },
+    "01-01": {
+      "file": "01-01.png",
+      "w": 512,
+      "h": 416,
+      "imageW": 512,
+      "imageH": 416,
+      "descriptor": 134425156,
+      "bpp": 8
+    },
+    "01-02": {
+      "file": "01-02.png",
+      "w": 304,
+      "h": 256,
+      "imageW": 304,
+      "imageH": 256,
+      "descriptor": 134425168,
+      "bpp": 8
+    },
+    "01-03": {
+      "file": "01-03.png",
+      "w": 224,
+      "h": 224,
+      "imageW": 224,
+      "imageH": 224,
+      "descriptor": 134425180,
+      "bpp": 8
+    },
+    "01-04": {
+      "file": "01-04.png",
+      "w": 544,
+      "h": 512,
+      "imageW": 544,
+      "imageH": 512,
+      "descriptor": 134425192,
+      "bpp": 8
+    },
+    "02-00": {
+      "file": "02-00.png",
+      "w": 544,
+      "h": 416,
+      "imageW": 544,
+      "imageH": 416,
+      "descriptor": 134425204,
+      "bpp": 8
+    },
+    "02-01": {
+      "file": "02-01.png",
+      "w": 544,
+      "h": 416,
+      "imageW": 544,
+      "imageH": 416,
+      "descriptor": 134425216,
+      "bpp": 8
+    },
+    "02-02": {
+      "file": "02-02.png",
+      "w": 544,
+      "h": 416,
+      "imageW": 544,
+      "imageH": 416,
+      "descriptor": 134425228,
+      "bpp": 8
+    },
+    "02-03": {
+      "file": "02-03.png",
+      "w": 544,
+      "h": 416,
+      "imageW": 544,
+      "imageH": 416,
+      "descriptor": 134425240,
+      "bpp": 8
+    },
+    "02-04": {
+      "file": "02-04.png",
+      "w": 768,
+      "h": 592,
+      "imageW": 768,
+      "imageH": 592,
+      "descriptor": 134425252,
+      "bpp": 8
+    },
+    "02-05": {
+      "file": "02-05.png",
+      "w": 768,
+      "h": 592,
+      "imageW": 768,
+      "imageH": 592,
+      "descriptor": 134425264,
+      "bpp": 8
+    },
+    "02-06": {
+      "file": "02-06.png",
+      "w": 672,
+      "h": 576,
+      "imageW": 672,
+      "imageH": 576,
+      "descriptor": 134425276,
+      "bpp": 8
+    },
+    "02-07": {
+      "file": "02-07.png",
+      "w": 800,
+      "h": 416,
+      "imageW": 800,
+      "imageH": 416,
+      "descriptor": 134425288,
+      "bpp": 8
+    },
+    "02-08": {
+      "file": "02-08.png",
+      "w": 528,
+      "h": 400,
+      "imageW": 528,
+      "imageH": 400,
+      "descriptor": 134425300,
+      "bpp": 8
+    },
+    "02-09": {
+      "file": "02-09.png",
+      "w": 416,
+      "h": 336,
+      "imageW": 416,
+      "imageH": 336,
+      "descriptor": 134425312,
+      "bpp": 8
+    },
+    "02-0a": {
+      "file": "02-0a.png",
+      "w": 416,
+      "h": 336,
+      "imageW": 416,
+      "imageH": 336,
+      "descriptor": 134425324,
+      "bpp": 8
+    },
+    "03-00": {
+      "file": "03-00.png",
+      "w": 1024,
+      "h": 768,
+      "imageW": 1024,
+      "imageH": 768,
+      "descriptor": 134425336,
+      "bpp": 8
+    },
+    "03-01": {
+      "file": "03-01.png",
+      "w": 1024,
+      "h": 640,
+      "imageW": 1024,
+      "imageH": 640,
+      "descriptor": 134425348,
+      "bpp": 8
+    },
+    "03-02": {
+      "file": "03-02.png",
+      "w": 1024,
+      "h": 768,
+      "imageW": 1024,
+      "imageH": 768,
+      "descriptor": 134425360,
+      "bpp": 8
+    },
+    "03-03": {
+      "file": "03-03.png",
+      "w": 1024,
+      "h": 896,
+      "imageW": 1024,
+      "imageH": 896,
+      "descriptor": 134425372,
+      "bpp": 8
+    },
+    "03-04": {
+      "file": "03-04.png",
+      "w": 768,
+      "h": 768,
+      "imageW": 768,
+      "imageH": 768,
+      "descriptor": 134425384,
+      "bpp": 8
+    },
+    "04-00": {
+      "file": "04-00.png",
+      "w": 1472,
+      "h": 832,
+      "imageW": 1024,
+      "imageH": 579,
+      "descriptor": 134425396,
+      "bpp": 8
+    },
+    "04-01": {
+      "file": "04-01.png",
+      "w": 736,
+      "h": 512,
+      "imageW": 736,
+      "imageH": 512,
+      "descriptor": 134425408,
+      "bpp": 8
+    },
+    "04-02": {
+      "file": "04-02.png",
+      "w": 672,
+      "h": 512,
+      "imageW": 672,
+      "imageH": 512,
+      "descriptor": 134425420,
+      "bpp": 8
+    },
+    "04-03": {
+      "file": "04-03.png",
+      "w": 768,
+      "h": 544,
+      "imageW": 768,
+      "imageH": 544,
+      "descriptor": 134425432,
+      "bpp": 8
+    },
+    "04-04": {
+      "file": "04-04.png",
+      "w": 624,
+      "h": 544,
+      "imageW": 624,
+      "imageH": 544,
+      "descriptor": 134425444,
+      "bpp": 8
+    },
+    "05-00": {
+      "file": "05-00.png",
+      "w": 1024,
+      "h": 768,
+      "imageW": 1024,
+      "imageH": 768,
+      "descriptor": 134425456,
+      "bpp": 8
+    },
+    "05-01": {
+      "file": "05-01.png",
+      "w": 1152,
+      "h": 1024,
+      "imageW": 1024,
+      "imageH": 910,
+      "descriptor": 134425468,
+      "bpp": 8
+    },
+    "05-02": {
+      "file": "05-02.png",
+      "w": 768,
+      "h": 512,
+      "imageW": 768,
+      "imageH": 512,
+      "descriptor": 134425480,
+      "bpp": 8
+    },
+    "05-03": {
+      "file": "05-03.png",
+      "w": 1152,
+      "h": 768,
+      "imageW": 1024,
+      "imageH": 683,
+      "descriptor": 134425492,
+      "bpp": 8
+    },
+    "06-00": {
+      "file": "06-00.png",
+      "w": 1280,
+      "h": 848,
+      "imageW": 1024,
+      "imageH": 678,
+      "descriptor": 134425504,
+      "bpp": 8
+    },
+    "06-01": {
+      "file": "06-01.png",
+      "w": 768,
+      "h": 672,
+      "imageW": 768,
+      "imageH": 672,
+      "descriptor": 134425516,
+      "bpp": 8
+    },
+    "06-02": {
+      "file": "06-02.png",
+      "w": 704,
+      "h": 576,
+      "imageW": 704,
+      "imageH": 576,
+      "descriptor": 134425528,
+      "bpp": 8
+    },
+    "06-03": {
+      "file": "06-03.png",
+      "w": 768,
+      "h": 640,
+      "imageW": 768,
+      "imageH": 640,
+      "descriptor": 134425540,
+      "bpp": 8
+    },
+    "06-04": {
+      "file": "06-04.png",
+      "w": 1024,
+      "h": 768,
+      "imageW": 1024,
+      "imageH": 768,
+      "descriptor": 134425552,
+      "bpp": 8
+    },
+    "06-05": {
+      "file": "06-05.png",
+      "w": 512,
+      "h": 512,
+      "imageW": 512,
+      "imageH": 512,
+      "descriptor": 134425564,
+      "bpp": 8
+    },
+    "80-00": {
+      "file": "80-00.png",
+      "w": 1248,
+      "h": 752,
+      "imageW": 1024,
+      "imageH": 617,
+      "descriptor": 134425576,
+      "bpp": 4
+    },
+    "80-01": {
+      "file": "80-01.png",
+      "w": 1440,
+      "h": 848,
+      "imageW": 1024,
+      "imageH": 603,
+      "descriptor": 134425588,
+      "bpp": 4
+    },
+    "81-00": {
+      "file": "81-00.png",
+      "w": 1376,
+      "h": 800,
+      "imageW": 1024,
+      "imageH": 595,
+      "descriptor": 134425600,
+      "bpp": 4
+    },
+    "81-01": {
+      "file": "81-01.png",
+      "w": 1456,
+      "h": 880,
+      "imageW": 1024,
+      "imageH": 619,
+      "descriptor": 134425612,
+      "bpp": 4
+    },
+    "81-02": {
+      "file": "81-02.png",
+      "w": 1488,
+      "h": 864,
+      "imageW": 1024,
+      "imageH": 595,
+      "descriptor": 134425624,
+      "bpp": 4
+    },
+    "82-00": {
+      "file": "82-00.png",
+      "w": 1056,
+      "h": 960,
+      "imageW": 1024,
+      "imageH": 931,
+      "descriptor": 134425636,
+      "bpp": 4
+    },
+    "82-01": {
+      "file": "82-01.png",
+      "w": 1312,
+      "h": 880,
+      "imageW": 1024,
+      "imageH": 687,
+      "descriptor": 134425648,
+      "bpp": 4
+    },
+    "82-02": {
+      "file": "82-02.png",
+      "w": 1184,
+      "h": 1040,
+      "imageW": 1024,
+      "imageH": 899,
+      "descriptor": 134425660,
+      "bpp": 4
+    },
+    "83-00": {
+      "file": "83-00.png",
+      "w": 1216,
+      "h": 736,
+      "imageW": 1024,
+      "imageH": 620,
+      "descriptor": 134425672,
+      "bpp": 4
+    },
+    "83-01": {
+      "file": "83-01.png",
+      "w": 1312,
+      "h": 912,
+      "imageW": 1024,
+      "imageH": 712,
+      "descriptor": 134425684,
+      "bpp": 4
+    },
+    "83-02": {
+      "file": "83-02.png",
+      "w": 1440,
+      "h": 848,
+      "imageW": 1024,
+      "imageH": 603,
+      "descriptor": 134425696,
+      "bpp": 4
+    },
+    "85-00": {
+      "file": "85-00.png",
+      "w": 1216,
+      "h": 1008,
+      "imageW": 1024,
+      "imageH": 849,
+      "descriptor": 134425708,
+      "bpp": 4
+    },
+    "85-01": {
+      "file": "85-01.png",
+      "w": 1248,
+      "h": 976,
+      "imageW": 1024,
+      "imageH": 801,
+      "descriptor": 134425720,
+      "bpp": 4
+    },
+    "85-02": {
+      "file": "85-02.png",
+      "w": 1488,
+      "h": 848,
+      "imageW": 1024,
+      "imageH": 584,
+      "descriptor": 134425732,
+      "bpp": 4
+    },
+    "85-03": {
+      "file": "85-03.png",
+      "w": 1408,
+      "h": 896,
+      "imageW": 1024,
+      "imageH": 652,
+      "descriptor": 134425744,
+      "bpp": 4
+    },
+    "85-04": {
+      "file": "85-04.png",
+      "w": 1312,
+      "h": 768,
+      "imageW": 1024,
+      "imageH": 599,
+      "descriptor": 134425756,
+      "bpp": 4
+    },
+    "88-00": {
+      "file": "88-00.png",
+      "w": 640,
+      "h": 400,
+      "imageW": 640,
+      "imageH": 400,
+      "descriptor": 134425768,
+      "bpp": 4
+    },
+    "88-01": {
+      "file": "88-01.png",
+      "w": 672,
+      "h": 416,
+      "imageW": 672,
+      "imageH": 416,
+      "descriptor": 134425780,
+      "bpp": 4
+    },
+    "88-03": {
+      "file": "88-03.png",
+      "w": 672,
+      "h": 416,
+      "imageW": 672,
+      "imageH": 416,
+      "descriptor": 134425804,
+      "bpp": 4
+    },
+    "88-05": {
+      "file": "88-05.png",
+      "w": 672,
+      "h": 416,
+      "imageW": 672,
+      "imageH": 416,
+      "descriptor": 134425828,
+      "bpp": 4
+    },
+    "88-06": {
+      "file": "88-06.png",
+      "w": 672,
+      "h": 416,
+      "imageW": 672,
+      "imageH": 416,
+      "descriptor": 134425840,
+      "bpp": 4
+    },
+    "8c-00": {
+      "file": "8c-00.png",
+      "w": 768,
+      "h": 464,
+      "imageW": 768,
+      "imageH": 464,
+      "descriptor": 134425852,
+      "bpp": 4
+    },
+    "8c-01": {
+      "file": "8c-01.png",
+      "w": 672,
+      "h": 416,
+      "imageW": 672,
+      "imageH": 416,
+      "descriptor": 134425864,
+      "bpp": 4
+    },
+    "8c-02": {
+      "file": "8c-02.png",
+      "w": 768,
+      "h": 464,
+      "imageW": 768,
+      "imageH": 464,
+      "descriptor": 134425876,
+      "bpp": 4
+    },
+    "8c-03": {
+      "file": "8c-03.png",
+      "w": 768,
+      "h": 464,
+      "imageW": 768,
+      "imageH": 464,
+      "descriptor": 134425888,
+      "bpp": 4
+    },
+    "8c-04": {
+      "file": "8c-04.png",
+      "w": 768,
+      "h": 464,
+      "imageW": 768,
+      "imageH": 464,
+      "descriptor": 134425900,
+      "bpp": 4
+    },
+    "8c-05": {
+      "file": "8c-05.png",
+      "w": 768,
+      "h": 464,
+      "imageW": 768,
+      "imageH": 464,
+      "descriptor": 134425912,
+      "bpp": 4
+    },
+    "8c-06": {
+      "file": "8c-06.png",
+      "w": 768,
+      "h": 464,
+      "imageW": 768,
+      "imageH": 464,
+      "descriptor": 134425924,
+      "bpp": 4
+    },
+    "8c-07": {
+      "file": "8c-07.png",
+      "w": 768,
+      "h": 464,
+      "imageW": 768,
+      "imageH": 464,
+      "descriptor": 134425936,
+      "bpp": 4
+    },
+    "8c-08": {
+      "file": "8c-08.png",
+      "w": 768,
+      "h": 464,
+      "imageW": 768,
+      "imageH": 464,
+      "descriptor": 134425948,
+      "bpp": 4
+    },
+    "8c-09": {
+      "file": "8c-09.png",
+      "w": 768,
+      "h": 464,
+      "imageW": 768,
+      "imageH": 464,
+      "descriptor": 134425960,
+      "bpp": 4
+    },
+    "8c-0a": {
+      "file": "8c-0a.png",
+      "w": 672,
+      "h": 416,
+      "imageW": 672,
+      "imageH": 416,
+      "descriptor": 134425972,
+      "bpp": 4
+    },
+    "8c-0b": {
+      "file": "8c-0b.png",
+      "w": 768,
+      "h": 464,
+      "imageW": 768,
+      "imageH": 464,
+      "descriptor": 134425984,
+      "bpp": 4
+    },
+    "8c-0c": {
+      "file": "8c-0c.png",
+      "w": 768,
+      "h": 464,
+      "imageW": 768,
+      "imageH": 464,
+      "descriptor": 134425996,
+      "bpp": 4
+    },
+    "8c-0d": {
+      "file": "8c-0d.png",
+      "w": 768,
+      "h": 464,
+      "imageW": 768,
+      "imageH": 464,
+      "descriptor": 134426008,
+      "bpp": 4
+    },
+    "8c-0e": {
+      "file": "8c-0e.png",
+      "w": 768,
+      "h": 464,
+      "imageW": 768,
+      "imageH": 464,
+      "descriptor": 134426020,
+      "bpp": 4
+    },
+    "8c-0f": {
+      "file": "8c-0f.png",
+      "w": 672,
+      "h": 416,
+      "imageW": 672,
+      "imageH": 416,
+      "descriptor": 134426032,
+      "bpp": 4
+    },
+    "8d-00": {
+      "file": "8d-00.png",
+      "w": 672,
+      "h": 416,
+      "imageW": 672,
+      "imageH": 416,
+      "descriptor": 134426044,
+      "bpp": 4
+    },
+    "8d-01": {
+      "file": "8d-01.png",
+      "w": 672,
+      "h": 416,
+      "imageW": 672,
+      "imageH": 416,
+      "descriptor": 134426056,
+      "bpp": 4
+    },
+    "8d-02": {
+      "file": "8d-02.png",
+      "w": 768,
+      "h": 464,
+      "imageW": 768,
+      "imageH": 464,
+      "descriptor": 134426068,
+      "bpp": 4
+    },
+    "8d-03": {
+      "file": "8d-03.png",
+      "w": 768,
+      "h": 464,
+      "imageW": 768,
+      "imageH": 464,
+      "descriptor": 134426080,
+      "bpp": 4
+    },
+    "8d-04": {
+      "file": "8d-04.png",
+      "w": 768,
+      "h": 464,
+      "imageW": 768,
+      "imageH": 464,
+      "descriptor": 134426092,
+      "bpp": 4
+    },
+    "8d-05": {
+      "file": "8d-05.png",
+      "w": 768,
+      "h": 464,
+      "imageW": 768,
+      "imageH": 464,
+      "descriptor": 134426104,
+      "bpp": 4
+    },
+    "8d-06": {
+      "file": "8d-06.png",
+      "w": 768,
+      "h": 464,
+      "imageW": 768,
+      "imageH": 464,
+      "descriptor": 134426116,
+      "bpp": 4
+    },
+    "8d-07": {
+      "file": "8d-07.png",
+      "w": 768,
+      "h": 464,
+      "imageW": 768,
+      "imageH": 464,
+      "descriptor": 134426128,
+      "bpp": 4
+    },
+    "8d-08": {
+      "file": "8d-08.png",
+      "w": 672,
+      "h": 416,
+      "imageW": 672,
+      "imageH": 416,
+      "descriptor": 134426140,
+      "bpp": 4
+    },
+    "8d-09": {
+      "file": "8d-09.png",
+      "w": 768,
+      "h": 464,
+      "imageW": 768,
+      "imageH": 464,
+      "descriptor": 134426152,
+      "bpp": 4
+    },
+    "8d-0a": {
+      "file": "8d-0a.png",
+      "w": 768,
+      "h": 464,
+      "imageW": 768,
+      "imageH": 464,
+      "descriptor": 134426164,
+      "bpp": 4
+    },
+    "8d-0b": {
+      "file": "8d-0b.png",
+      "w": 768,
+      "h": 464,
+      "imageW": 768,
+      "imageH": 464,
+      "descriptor": 134426176,
+      "bpp": 4
+    },
+    "8d-0c": {
+      "file": "8d-0c.png",
+      "w": 768,
+      "h": 464,
+      "imageW": 768,
+      "imageH": 464,
+      "descriptor": 134426188,
+      "bpp": 4
+    },
+    "8d-0d": {
+      "file": "8d-0d.png",
+      "w": 768,
+      "h": 464,
+      "imageW": 768,
+      "imageH": 464,
+      "descriptor": 134426200,
+      "bpp": 4
+    },
+    "8d-0e": {
+      "file": "8d-0e.png",
+      "w": 768,
+      "h": 464,
+      "imageW": 768,
+      "imageH": 464,
+      "descriptor": 134426212,
+      "bpp": 4
+    },
+    "8d-0f": {
+      "file": "8d-0f.png",
+      "w": 768,
+      "h": 464,
+      "imageW": 768,
+      "imageH": 464,
+      "descriptor": 134426224,
+      "bpp": 4
+    },
+    "90-00": {
+      "file": "90-00.png",
+      "w": 1152,
+      "h": 736,
+      "imageW": 1024,
+      "imageH": 654,
+      "descriptor": 134426236,
+      "bpp": 4
+    },
+    "90-01": {
+      "file": "90-01.png",
+      "w": 1152,
+      "h": 848,
+      "imageW": 1024,
+      "imageH": 754,
+      "descriptor": 134426248,
+      "bpp": 4
+    },
+    "90-02": {
+      "file": "90-02.png",
+      "w": 1344,
+      "h": 688,
+      "imageW": 1024,
+      "imageH": 524,
+      "descriptor": 134426260,
+      "bpp": 4
+    },
+    "91-00": {
+      "file": "91-00.png",
+      "w": 1056,
+      "h": 864,
+      "imageW": 1024,
+      "imageH": 838,
+      "descriptor": 134426272,
+      "bpp": 4
+    },
+    "91-01": {
+      "file": "91-01.png",
+      "w": 992,
+      "h": 928,
+      "imageW": 992,
+      "imageH": 928,
+      "descriptor": 134426284,
+      "bpp": 4
+    },
+    "91-02": {
+      "file": "91-02.png",
+      "w": 1056,
+      "h": 944,
+      "imageW": 1024,
+      "imageH": 915,
+      "descriptor": 134426296,
+      "bpp": 4
+    },
+    "92-00": {
+      "file": "92-00.png",
+      "w": 1344,
+      "h": 896,
+      "imageW": 1024,
+      "imageH": 683,
+      "descriptor": 134426308,
+      "bpp": 4
+    },
+    "92-01": {
+      "file": "92-01.png",
+      "w": 1312,
+      "h": 960,
+      "imageW": 1024,
+      "imageH": 749,
+      "descriptor": 134426320,
+      "bpp": 4
+    },
+    "93-00": {
+      "file": "93-00.png",
+      "w": 1312,
+      "h": 880,
+      "imageW": 1024,
+      "imageH": 687,
+      "descriptor": 134426332,
+      "bpp": 4
+    },
+    "93-01": {
+      "file": "93-01.png",
+      "w": 1344,
+      "h": 880,
+      "imageW": 1024,
+      "imageH": 670,
+      "descriptor": 134426344,
+      "bpp": 4
+    },
+    "94-00": {
+      "file": "94-00.png",
+      "w": 992,
+      "h": 880,
+      "imageW": 992,
+      "imageH": 880,
+      "descriptor": 134426356,
+      "bpp": 4
+    },
+    "94-01": {
+      "file": "94-01.png",
+      "w": 1408,
+      "h": 896,
+      "imageW": 1024,
+      "imageH": 652,
+      "descriptor": 134426368,
+      "bpp": 4
+    },
+    "94-02": {
+      "file": "94-02.png",
+      "w": 1376,
+      "h": 928,
+      "imageW": 1024,
+      "imageH": 691,
+      "descriptor": 134426380,
+      "bpp": 4
+    },
+    "95-00": {
+      "file": "95-00.png",
+      "w": 1344,
+      "h": 944,
+      "imageW": 1024,
+      "imageH": 719,
+      "descriptor": 134426392,
+      "bpp": 4
+    },
+    "95-01": {
+      "file": "95-01.png",
+      "w": 1456,
+      "h": 864,
+      "imageW": 1024,
+      "imageH": 608,
+      "descriptor": 134426404,
+      "bpp": 4
+    },
+    "95-02": {
+      "file": "95-02.png",
+      "w": 1312,
+      "h": 960,
+      "imageW": 1024,
+      "imageH": 749,
+      "descriptor": 134426416,
+      "bpp": 4
+    },
+    "96-01": {
+      "file": "96-01.png",
+      "w": 1312,
+      "h": 960,
+      "imageW": 1024,
+      "imageH": 749,
+      "descriptor": 134426452,
+      "bpp": 4
+    }
+  }
+}

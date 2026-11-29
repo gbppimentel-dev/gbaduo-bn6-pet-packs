@@ -34,6 +34,7 @@ function C.text(base,id)
  return table.concat(out):gsub('^_+',''):gsub('_',' '):gsub('%s+$','')
 end
 function C.art(id,big)
+ if id>=320 and id<=349 then id=(C.cfg.paArt or {})[id] or 1 end
  local r=C.cfg.chips+id*44
  local tiles=mem.u32(r+(big and 36 or 32));local pal=big and mem.u32(r+40) or C.cfg.iconPalette
  local img=''

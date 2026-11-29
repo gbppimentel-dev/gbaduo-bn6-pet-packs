@@ -1,0 +1,22 @@
+[
+  {
+    "edition": "Gregar",
+    "liveEmulator": "mGBA",
+    "realOwnedPool": true,
+    "plan": "PASS",
+    "applyAfter240Frames": "PASS",
+    "undoAfter120Frames": "PASS",
+    "bytesWritten": 150,
+    "thorUsed": false
+  },
+  {
+    "edition": "Falzar",
+    "liveEmulator": "mGBA",
+    "realOwnedPool": true,
+    "plan": "PASS",
+    "applyAfter240Frames": "PASS",
+    "undoAfter120Frames": "PASS",
+    "bytesWritten": 150,
+    "thorUsed": false
+  }
+]
