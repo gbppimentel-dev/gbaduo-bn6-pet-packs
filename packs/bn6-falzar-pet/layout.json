@@ -333,110 +333,284 @@
                 "class": "now-kicker"
               },
               {
-                "type": "row",
-                "children": [
-                  {
-                    "type": "column",
-                    "children": [
-                      {
-                        "type": "image",
-                        "src": "$naviPortrait",
-                        "class": "now-portrait"
-                      }
-                    ],
-                    "class": "now-portrait-well"
-                  },
-                  {
-                    "type": "column",
-                    "children": [
-                      {
-                        "type": "row",
-                        "children": [
-                          {
-                            "type": "text",
-                            "text": "{navi}.EXE",
-                            "class": "now-navi"
-                          },
-                          {
-                            "type": "text",
-                            "text": "{nowHpLabel}",
-                            "class": "now-hp-label"
-                          }
-                        ],
-                        "class": "now-name-row"
-                      },
-                      {
-                        "type": "row",
-                        "children": [
-                          {
-                            "type": "text",
-                            "text": "{nowHp}",
-                            "class": "now-hp"
-                          },
-                          {
-                            "type": "text",
-                            "text": "/ {nowMaxHp}",
-                            "class": "now-hp-max"
-                          },
-                          {
-                            "type": "text",
-                            "text": "{nowHpPercent}",
-                            "class": "now-percent"
-                          }
-                        ],
-                        "class": "now-health-row"
-                      },
-                      {
-                        "type": "bar",
-                        "value": "$nowHp",
-                        "maxKey": "$nowMaxHp",
-                        "class": "hp-bar"
-                      }
-                    ],
-                    "class": "now-health"
-                  },
-                  {
-                    "type": "column",
-                    "children": [
-                      {
-                        "type": "text",
-                        "text": "CURRENT FORM",
-                        "class": "hero-form-kicker"
-                      },
-                      {
-                        "type": "image",
-                        "src": "$activeFormArt",
-                        "class": "hero-form-art"
-                      },
-                      {
-                        "type": "text",
-                        "text": "{currentFormLabel}",
-                        "class": "hero-form-label"
-                      }
-                    ],
-                    "class": "hero-form-status"
-                  }
-                ],
-                "class": "now-hero",
-                "visibleIf": "$showNowHero",
-                "classIf": {
-                  "danger": "$nowAlert",
-                  "compact": "$nowCompact"
-                }
-              },
-              {
                 "type": "column",
                 "children": [
                   {
                     "type": "row",
                     "children": [
                       {
-                        "type": "image",
-                        "src": "$megaPortrait",
-                        "class": "brief-portrait"
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "image",
+                            "src": "$naviPortrait",
+                            "class": "now-portrait"
+                          }
+                        ],
+                        "class": "now-portrait-well"
                       },
                       {
                         "type": "column",
+                        "children": [
+                          {
+                            "type": "row",
+                            "children": [
+                              {
+                                "type": "text",
+                                "text": "{navi}.EXE",
+                                "class": "now-navi"
+                              },
+                              {
+                                "type": "text",
+                                "text": "{nowHpLabel}",
+                                "class": "now-hp-label"
+                              }
+                            ],
+                            "class": "now-name-row"
+                          },
+                          {
+                            "type": "row",
+                            "children": [
+                              {
+                                "type": "text",
+                                "text": "{nowHp}",
+                                "class": "now-hp"
+                              },
+                              {
+                                "type": "text",
+                                "text": "/ {nowMaxHp}",
+                                "class": "now-hp-max"
+                              },
+                              {
+                                "type": "text",
+                                "text": "{nowHpPercent}",
+                                "class": "now-percent"
+                              }
+                            ],
+                            "class": "now-health-row"
+                          },
+                          {
+                            "type": "bar",
+                            "value": "$nowHp",
+                            "maxKey": "$nowMaxHp",
+                            "class": "hp-bar"
+                          }
+                        ],
+                        "class": "now-health"
+                      },
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "CURRENT FORM",
+                            "class": "hero-form-kicker"
+                          },
+                          {
+                            "type": "image",
+                            "src": "$activeFormArt",
+                            "class": "hero-form-art"
+                          },
+                          {
+                            "type": "text",
+                            "text": "{currentFormLabel}",
+                            "class": "hero-form-label"
+                          }
+                        ],
+                        "class": "hero-form-status"
+                      }
+                    ],
+                    "class": "now-hero",
+                    "visibleIf": "$showNowHero",
+                    "classIf": {
+                      "danger": "$nowAlert",
+                      "compact": "$nowCompact"
+                    }
+                  },
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "row",
+                        "children": [
+                          {
+                            "type": "image",
+                            "src": "$megaPortrait",
+                            "class": "brief-portrait"
+                          },
+                          {
+                            "type": "column",
+                            "children": [
+                              {
+                                "type": "text",
+                                "text": "{nowTitle}",
+                                "class": "now-title"
+                              },
+                              {
+                                "type": "text",
+                                "text": "{nowSubtitle}",
+                                "class": "now-subtitle"
+                              }
+                            ],
+                            "class": "grow"
+                          }
+                        ],
+                        "class": "brief-heading"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{nowBody}",
+                        "class": "now-objective"
+                      }
+                    ],
+                    "class": "now-brief",
+                    "visibleIf": "$nowBrief",
+                    "classIf": {
+                      "danger": "$nowAlert",
+                      "report-ready": "$nowRequest"
+                    }
+                  },
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "row",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "{nowForm}",
+                            "class": "form-name"
+                          },
+                          {
+                            "type": "text",
+                            "text": "{nowBeast}",
+                            "class": "beast-counter"
+                          }
+                        ],
+                        "class": "form-strip"
+                      },
+                      {
+                        "type": "row",
+                        "children": [
+                          {
+                            "type": "column",
+                            "children": [
+                              {
+                                "type": "list",
+                                "items": "$panels",
+                                "empty": "Nothing to show",
+                                "template": {
+                                  "type": "column",
+                                  "children": [
+                                    {
+                                      "type": "image",
+                                      "src": "$texture",
+                                      "class": "panel-texture"
+                                    },
+                                    {
+                                      "type": "image",
+                                      "src": "$icon",
+                                      "visibleIf": "$player",
+                                      "class": "field-avatar"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "text": "{label}",
+                                      "class": "field-target",
+                                      "visibleIf": "$occupied"
+                                    }
+                                  ],
+                                  "class": "battle-cell"
+                                },
+                                "class": "battle-grid"
+                              },
+                              {
+                                "type": "text",
+                                "text": "Position Map / Terrain Not Shown",
+                                "class": "field-caption"
+                              }
+                            ],
+                            "class": "field-frame"
+                          },
+                          {
+                            "type": "column",
+                            "children": [
+                              {
+                                "type": "text",
+                                "text": "ENEMIES",
+                                "class": "eyebrow"
+                              },
+                              {
+                                "type": "list",
+                                "items": "$enemies",
+                                "empty": "No active enemies.",
+                                "template": {
+                                  "type": "column",
+                                  "children": [
+                                    {
+                                      "type": "row",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "text": "{marker}  {label}",
+                                          "class": "row-label"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "text": "{value}",
+                                          "class": "row-value"
+                                        }
+                                      ],
+                                      "class": "key-row"
+                                    },
+                                    {
+                                      "type": "bar",
+                                      "value": "$hp",
+                                      "maxKey": "$maxHp",
+                                      "class": "hp-bar"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "text": "{note}",
+                                      "class": "micro"
+                                    }
+                                  ],
+                                  "class": "data-row"
+                                },
+                                "class": "data-list ledger-list"
+                              }
+                            ],
+                            "class": "panel"
+                          }
+                        ],
+                        "class": "tactical"
+                      },
+                      {
+                        "type": "column",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "{nowGaugeLabel}",
+                            "class": "now-subtitle"
+                          },
+                          {
+                            "type": "bar",
+                            "value": "$customGauge",
+                            "max": 16384,
+                            "class": "hp-bar"
+                          }
+                        ],
+                        "class": "now-gauge"
+                      }
+                    ],
+                    "class": "now-combat",
+                    "visibleIf": "$nowBattle"
+                  },
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "row",
                         "children": [
                           {
                             "type": "text",
@@ -449,188 +623,147 @@
                             "class": "now-subtitle"
                           }
                         ],
-                        "class": "grow"
-                      }
-                    ],
-                    "class": "brief-heading"
-                  },
-                  {
-                    "type": "text",
-                    "text": "{nowBody}",
-                    "class": "now-objective"
-                  }
-                ],
-                "class": "now-brief",
-                "visibleIf": "$nowBrief",
-                "classIf": {
-                  "danger": "$nowAlert",
-                  "report-ready": "$nowRequest"
-                }
-              },
-              {
-                "type": "column",
-                "children": [
-                  {
-                    "type": "row",
-                    "children": [
-                      {
-                        "type": "text",
-                        "text": "{nowForm}",
-                        "class": "form-name"
+                        "class": "now-shop-heading"
                       },
                       {
                         "type": "text",
-                        "text": "{nowBeast}",
-                        "class": "beast-counter"
-                      }
-                    ],
-                    "class": "form-strip"
-                  },
-                  {
-                    "type": "row",
-                    "children": [
+                        "text": "{nowBody}",
+                        "class": "wallet-line"
+                      },
                       {
-                        "type": "column",
-                        "children": [
-                          {
-                            "type": "list",
-                            "items": "$panels",
-                            "empty": "Nothing to show",
-                            "template": {
+                        "type": "list",
+                        "items": "$nowShopRows",
+                        "empty": "Open Shop Scout for this vendor.",
+                        "template": {
+                          "type": "row",
+                          "children": [
+                            {
                               "type": "column",
                               "children": [
-                                {
-                                  "type": "image",
-                                  "src": "$texture",
-                                  "class": "panel-texture"
-                                },
                                 {
                                   "type": "image",
                                   "src": "$icon",
-                                  "visibleIf": "$player",
-                                  "class": "field-avatar"
-                                },
-                                {
-                                  "type": "text",
-                                  "text": "{label}",
-                                  "class": "field-target",
-                                  "visibleIf": "$occupied"
+                                  "class": "centered-icon offer-icon"
                                 }
                               ],
-                              "class": "battle-cell"
+                              "class": "icon-well offer-icon-well"
                             },
-                            "class": "battle-grid"
-                          },
-                          {
-                            "type": "text",
-                            "text": "Position Map / Terrain Not Shown",
-                            "class": "field-caption"
-                          }
-                        ],
-                        "class": "field-frame"
-                      },
-                      {
-                        "type": "column",
-                        "children": [
-                          {
-                            "type": "text",
-                            "text": "ENEMIES",
-                            "class": "eyebrow"
-                          },
-                          {
-                            "type": "list",
-                            "items": "$enemies",
-                            "empty": "No active enemies.",
-                            "template": {
+                            {
                               "type": "column",
                               "children": [
                                 {
-                                  "type": "row",
-                                  "children": [
-                                    {
-                                      "type": "text",
-                                      "text": "{marker}  {label}",
-                                      "class": "row-label"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "text": "{value}",
-                                      "class": "row-value"
-                                    }
-                                  ],
-                                  "class": "key-row"
-                                },
-                                {
-                                  "type": "bar",
-                                  "value": "$hp",
-                                  "maxKey": "$maxHp",
-                                  "class": "hp-bar"
+                                  "type": "text",
+                                  "text": "{label}",
+                                  "class": "offer-name"
                                 },
                                 {
                                   "type": "text",
-                                  "text": "{note}",
-                                  "class": "micro"
+                                  "text": "{tag} / {budget}",
+                                  "class": "offer-note"
                                 }
                               ],
-                              "class": "data-row"
+                              "class": "grow"
                             },
-                            "class": "data-list ledger-list"
-                          }
-                        ],
-                        "class": "panel"
+                            {
+                              "type": "text",
+                              "text": "{value}",
+                              "class": "offer-price"
+                            }
+                          ],
+                          "class": "offer-row",
+                          "onClick": [
+                            {
+                              "set": {
+                                "chip": "{id}",
+                                "chipCode": "{code}"
+                              }
+                            },
+                            {
+                              "navigate": "{page}"
+                            }
+                          ]
+                        },
+                        "class": "data-list ledger-list",
+                        "visibleIf": "$nowDirectShop"
+                      },
+                      {
+                        "type": "text",
+                        "text": "Review missing chips in your Library before choosing an order in the game.",
+                        "class": "now-objective",
+                        "visibleIf": "$nowChipOrder"
                       }
                     ],
-                    "class": "tactical"
+                    "class": "now-shop",
+                    "visibleIf": "$nowShop"
                   },
                   {
                     "type": "column",
                     "children": [
                       {
-                        "type": "text",
-                        "text": "{nowGaugeLabel}",
-                        "class": "now-subtitle"
-                      },
-                      {
-                        "type": "bar",
-                        "value": "$customGauge",
-                        "max": 16384,
-                        "class": "hp-bar"
-                      }
-                    ],
-                    "class": "now-gauge"
-                  }
-                ],
-                "class": "now-combat",
-                "visibleIf": "$nowBattle"
-              },
-              {
-                "type": "column",
-                "children": [
-                  {
-                    "type": "row",
-                    "children": [
-                      {
-                        "type": "text",
-                        "text": "{nowTitle}",
-                        "class": "now-title"
+                        "type": "row",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "{nowTitle}",
+                            "class": "now-title"
+                          },
+                          {
+                            "type": "button",
+                            "text": "CONTINUE",
+                            "onClick": {
+                              "call": "dismissRecap",
+                              "args": []
+                            },
+                            "class": "small-button"
+                          }
+                        ],
+                        "class": "now-shop-heading"
                       },
                       {
                         "type": "text",
                         "text": "{nowSubtitle}",
                         "class": "now-subtitle"
+                      },
+                      {
+                        "type": "list",
+                        "items": "$nowRecapRows",
+                        "empty": "Nothing to show",
+                        "template": {
+                          "type": "column",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "{label}",
+                              "class": "eyebrow"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{value}",
+                              "class": "recap-value"
+                            },
+                            {
+                              "type": "text",
+                              "text": "{note}",
+                              "class": "micro"
+                            }
+                          ],
+                          "class": "recap-stat"
+                        },
+                        "class": "recap-grid"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{nowBody}",
+                        "class": "micro"
                       }
                     ],
-                    "class": "now-shop-heading"
-                  },
-                  {
-                    "type": "text",
-                    "text": "{nowBody}",
-                    "class": "wallet-line"
+                    "class": "now-recap",
+                    "visibleIf": "$nowRecap"
                   },
                   {
                     "type": "list",
-                    "items": "$nowShopRows",
-                    "empty": "Open Shop Scout for this vendor.",
+                    "items": "$contextActions",
+                    "empty": "Nothing to show",
                     "template": {
                       "type": "row",
                       "children": [
@@ -640,10 +773,10 @@
                             {
                               "type": "image",
                               "src": "$icon",
-                              "class": "centered-icon offer-icon"
+                              "class": "centered-icon context-icon"
                             }
                           ],
-                          "class": "icon-well offer-icon-well"
+                          "class": "icon-well context-icon-well"
                         },
                         {
                           "type": "column",
@@ -651,28 +784,28 @@
                             {
                               "type": "text",
                               "text": "{label}",
-                              "class": "offer-name"
+                              "class": "context-command-name"
                             },
                             {
                               "type": "text",
-                              "text": "{tag} / {budget}",
-                              "class": "offer-note"
+                              "text": "{caption}",
+                              "class": "context-command-caption"
                             }
                           ],
                           "class": "grow"
-                        },
-                        {
-                          "type": "text",
-                          "text": "{value}",
-                          "class": "offer-price"
                         }
                       ],
-                      "class": "offer-row",
+                      "class": "context-command",
+                      "classIf": {
+                        "primary": "$primary"
+                      },
                       "onClick": [
                         {
                           "set": {
-                            "chip": "{id}",
-                            "chipCode": "{code}"
+                            "request": "{request}",
+                            "shopMode": "{shopMode}",
+                            "currentShop": "{currentShop}",
+                            "shopPage": 0
                           }
                         },
                         {
@@ -680,157 +813,76 @@
                         }
                       ]
                     },
-                    "class": "data-list ledger-list",
-                    "visibleIf": "$nowDirectShop"
+                    "class": "context-commands",
+                    "visibleIf": "$nowContextActions"
                   },
-                  {
-                    "type": "text",
-                    "text": "Review missing chips in your Library before choosing an order in the game.",
-                    "class": "now-objective",
-                    "visibleIf": "$nowChipOrder"
-                  }
-                ],
-                "class": "now-shop",
-                "visibleIf": "$nowShop"
-              },
-              {
-                "type": "column",
-                "children": [
                   {
                     "type": "row",
                     "children": [
                       {
                         "type": "text",
-                        "text": "{nowTitle}",
-                        "class": "now-title"
+                        "text": "{folderSummary}",
+                        "class": "now-folder-summary"
                       },
                       {
-                        "type": "button",
-                        "text": "CONTINUE",
-                        "onClick": {
-                          "call": "dismissRecap",
-                          "args": []
-                        },
-                        "class": "small-button"
+                        "type": "text",
+                        "text": "{zenny} Z / {bugfrags} BF",
+                        "class": "now-wallet"
                       }
                     ],
-                    "class": "now-shop-heading"
-                  },
-                  {
-                    "type": "text",
-                    "text": "{nowSubtitle}",
-                    "class": "now-subtitle"
-                  },
-                  {
-                    "type": "list",
-                    "items": "$nowRecapRows",
-                    "empty": "Nothing to show",
-                    "template": {
-                      "type": "column",
-                      "children": [
-                        {
-                          "type": "text",
-                          "text": "{label}",
-                          "class": "eyebrow"
-                        },
-                        {
-                          "type": "text",
-                          "text": "{value}",
-                          "class": "recap-value"
-                        },
-                        {
-                          "type": "text",
-                          "text": "{note}",
-                          "class": "micro"
-                        }
-                      ],
-                      "class": "recap-stat"
-                    },
-                    "class": "recap-grid"
-                  },
-                  {
-                    "type": "text",
-                    "text": "{nowBody}",
-                    "class": "micro"
+                    "class": "now-footer",
+                    "visibleIf": "$nowBrief"
                   }
                 ],
-                "class": "now-recap",
-                "visibleIf": "$nowRecap"
+                "class": "now-body"
               },
               {
-                "type": "list",
-                "items": "$contextActions",
-                "empty": "Nothing to show",
-                "template": {
-                  "type": "row",
-                  "children": [
-                    {
-                      "type": "column",
-                      "children": [
-                        {
-                          "type": "image",
-                          "src": "$icon",
-                          "class": "centered-icon context-icon"
-                        }
-                      ],
-                      "class": "icon-well context-icon-well"
-                    },
-                    {
-                      "type": "column",
-                      "children": [
-                        {
-                          "type": "text",
-                          "text": "{label}",
-                          "class": "context-command-name"
-                        },
-                        {
-                          "type": "text",
-                          "text": "{caption}",
-                          "class": "context-command-caption"
-                        }
-                      ],
-                      "class": "grow"
-                    }
-                  ],
-                  "class": "context-command",
-                  "classIf": {
-                    "primary": "$primary"
-                  },
-                  "onClick": [
-                    {
-                      "set": {
-                        "request": "{request}",
-                        "shopMode": "{shopMode}",
-                        "currentShop": "{currentShop}",
-                        "shopPage": 0
-                      }
-                    },
-                    {
-                      "navigate": "{page}"
-                    }
-                  ]
-                },
-                "class": "context-commands"
-              },
-              {
-                "type": "row",
+                "type": "column",
                 "children": [
                   {
                     "type": "text",
-                    "text": "{folderSummary}",
-                    "class": "now-folder-summary"
+                    "text": "{gameMenuMessage}",
+                    "class": "micro"
                   },
                   {
-                    "type": "text",
-                    "text": "{zenny} Z / {bugfrags} BF",
-                    "class": "now-wallet"
+                    "type": "list",
+                    "items": "$nowQuickActions",
+                    "empty": "Nothing to show",
+                    "template": {
+                      "type": "row",
+                      "children": [
+                        {
+                          "type": "column",
+                          "children": [
+                            {
+                              "type": "image",
+                              "src": "$icon",
+                              "class": "centered-icon now-quick-icon"
+                            }
+                          ],
+                          "class": "icon-well now-quick-icon-well"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{label}",
+                          "class": "now-quick-label"
+                        }
+                      ],
+                      "class": "now-quick-button",
+                      "onClick": {
+                        "call": "openGameMenu",
+                        "args": [
+                          "{menu}"
+                        ]
+                      }
+                    },
+                    "class": "now-quick-strip"
                   }
                 ],
-                "class": "now-footer",
-                "visibleIf": "$nowBrief"
+                "class": "now-game-menu"
               }
             ],
-            "class": "page page-status scroll-page"
+            "class": "page page-status"
           }
         },
         {
@@ -5823,7 +5875,7 @@
                     "children": [
                       {
                         "type": "text",
-                        "text": "PET SETTINGS / 0.11.0",
+                        "text": "PET SETTINGS / 0.11.1",
                         "class": "section"
                       }
                     ],
@@ -6546,17 +6598,23 @@
                         "items": "$mapPins",
                         "empty": "Nothing to show",
                         "template": {
-                          "type": "text",
-                          "text": "{symbol}",
+                          "type": "column",
+                          "children": [
+                            {
+                              "type": "image",
+                              "src": "$icon",
+                              "class": "map-pin-art"
+                            }
+                          ],
                           "class": "map-pin",
                           "bindStyle": {
                             "left": "{x}%",
-                            "top": "{y}%",
-                            "background-color": "{color}"
+                            "top": "{y}%"
                           },
                           "classIf": {
                             "is-selected": "$selected",
-                            "is-ghost": "$ghost"
+                            "is-ghost": "$ghost",
+                            "is-player": "$player"
                           },
                           "onClick": {
                             "set": {
@@ -6649,9 +6707,106 @@
                 "class": "map-selection"
               },
               {
-                "type": "text",
-                "text": "P Player / N NPC / D Data / L Locked Data / G Known Gate / ○ Inactive Site",
-                "class": "micro"
+                "type": "row",
+                "children": [
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$megaPortrait",
+                        "class": "map-legend-icon"
+                      },
+                      {
+                        "type": "text",
+                        "text": "You",
+                        "class": "micro"
+                      }
+                    ],
+                    "class": "map-legend-item"
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "asset:map-pin-npc.png",
+                        "class": "map-legend-icon"
+                      },
+                      {
+                        "type": "text",
+                        "text": "NPC",
+                        "class": "micro"
+                      }
+                    ],
+                    "class": "map-legend-item"
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "asset:map-pin-item.png",
+                        "class": "map-legend-icon"
+                      },
+                      {
+                        "type": "text",
+                        "text": "Data",
+                        "class": "micro"
+                      }
+                    ],
+                    "class": "map-legend-item"
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "asset:map-pin-locked.png",
+                        "class": "map-legend-icon"
+                      },
+                      {
+                        "type": "text",
+                        "text": "Locked",
+                        "class": "micro"
+                      }
+                    ],
+                    "class": "map-legend-item"
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "asset:map-pin-gate.png",
+                        "class": "map-legend-icon"
+                      },
+                      {
+                        "type": "text",
+                        "text": "Gate",
+                        "class": "micro"
+                      }
+                    ],
+                    "class": "map-legend-item"
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "asset:map-pin-site.png",
+                        "class": "map-legend-icon"
+                      },
+                      {
+                        "type": "text",
+                        "text": "Inactive",
+                        "class": "micro"
+                      }
+                    ],
+                    "class": "map-legend-item"
+                  }
+                ],
+                "class": "map-legend"
               },
               {
                 "type": "text",
@@ -6666,12 +6821,9 @@
                   "type": "row",
                   "children": [
                     {
-                      "type": "text",
-                      "text": "{symbol}",
-                      "class": "poi-symbol",
-                      "bindStyle": {
-                        "background-color": "{color}"
-                      }
+                      "type": "image",
+                      "src": "$icon",
+                      "class": "poi-symbol"
                     },
                     {
                       "type": "column",

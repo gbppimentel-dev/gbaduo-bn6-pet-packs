@@ -1,4 +1,4 @@
-Advanced PET 0.11.0 / Cybeast Gregar
+Advanced PET 0.11.1 / Cybeast Gregar
 BR5E / USA rev 0 / CRC32 79452182
 
 24 pages: adaptive Now, apps, mission advice, requests and request detail, folder,

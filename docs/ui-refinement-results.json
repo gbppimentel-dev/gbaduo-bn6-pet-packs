@@ -1,0 +1,9 @@
+{
+  "version": "0.11.1",
+  "mapIconsAndSelection": "PASS / both editions",
+  "nowPinnedStrip": "PASS / six contexts per edition",
+  "duplicateNowMissionActionRemoved": true,
+  "gameMenuActions": "PASS / real Lua in local mGBA",
+  "thorUITested": false,
+  "manualHardwareTesting": "user"
+}

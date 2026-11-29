@@ -4,7 +4,7 @@ from romdata import ROOT,lua,schemas,extra
 from layout_full import layout
 from ui_assets import build_assets
 from themes import stylesheet
-VERSION='0.11.0'
+VERSION='0.11.1'
 def build():
  chartext=(ROOT/'references/bn6f/charmap.inc').read_text()
  chars={ast.literal_eval(k):int(v,16) for k,v in re.findall(r'\.charmap ("(?:\\.|[^"\\])*")\s*,\s*(0x[0-9A-Fa-f]+)',chartext)}

@@ -13,6 +13,38 @@ function G.guard(u)
  if #F.folder(s,s.equipped,false)~=30 then return nil,'Folder data is not ready.' end
  return s
 end
+-- Enter the game's own PET submenu transition. The game initializes and renders
+-- the chosen menu; Save stops at the original confirmation screen.
+function G.menu(u,name)
+ local function answer(m)return {set={gameMenuMessage=m}}end
+ local choices={folder={0,'ChipFolder'},subchip={1,'SubChip'},navi={3,'Navi'},save={7,'Save'}}
+ local choice=choices[name];if not choice then return answer('Unknown game menu.')end
+ local s,why=G.guard(u);if not s then return answer(why)end
+ if C.flag(0x1707)or C.flag(0x1717)or C.flag(0x173d)then return answer('The game has disabled PET access here.')end
+ if name=='save' and C.flag(0x1706)then return answer('Saving is currently disabled by the game.')end
+ if mem.u8(0x0200a443)==1 then return answer('Wait until the screen transition finishes.')end
+ local player=mem.u32(s.gs+24)
+ if not C.ram(player)or player+0xc8>0x02040000 or (mem.u8(player)&1)==0 then return answer('Player data is not ready.')end
+ if type(mem.write)~='function'then return answer('Game menus require GBA-Duo write permission.')end
+ -- updatePlayerGameState saves XYZ and facing before PET entry. Keep those exact
+ -- values so returning from the menu restores the player's current position.
+ local facing=mem.u8(player+16)
+ local position=mem.read(player+28,12)..string.char(facing,0,0,0)
+ local pet=string.char(16,4,0,0,choice[1],1)..string.rep('\0',18)
+ local changes={{s.gs+36,position},{0x0200df20,pet},{s.gs,string.char(24)}}
+ for _,c in ipairs(changes)do c.before=mem.read(c[1],#c[2])end
+ local applied={}
+ for _,c in ipairs(changes)do
+  local ok,error=mem.write(c[1],c[2])
+  if not ok then
+   local restored=true
+   for i=#applied,1,-1 do local old=applied[i];if not mem.write(old[1],old.before)then restored=false end end
+   return answer('Menu not opened: '..tostring(error or'permission denied')..(restored and''or' / restore failed; load Before pack changes.'))
+  end
+  applied[#applied+1]=c
+ end
+ return answer(choice[2]..' opened on the game screen.'..(name=='save' and' Confirm or cancel saving there.'or' Use B in the game to return.'))
+end
 local function write(method,address,value,message)
  if type(mem[method])~='function' then return reply('Game changes are unavailable in this host.') end
  local ok,why=mem[method](address,value)

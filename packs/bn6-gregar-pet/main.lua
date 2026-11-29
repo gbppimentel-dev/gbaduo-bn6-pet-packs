@@ -33,6 +33,7 @@ function actions.clearRegular(folder) return G.clearRegular(lastUi,folder) end
 function actions.practiceHeal() return G.heal(lastUi) end
 function actions.adjustBuster(stat,delta) return G.buster(lastUi,stat,delta) end
 function actions.restoreBuster() return G.restoreBuster(lastUi) end
+function actions.openGameMenu(name)return G.menu(lastUi,name)end
 function actions.mapZoom(direction)
  local z=tonumber(lastUi.mapZoom)or 1
  return {set={mapZoom=direction==0 and 1 or C.clamp(direction==1 and z*1.5 or z/1.5,1,4)}}

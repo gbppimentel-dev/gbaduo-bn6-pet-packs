@@ -30,7 +30,7 @@ FULL EDITION COLOR SYSTEMS
   34 text/background color pairs checked; game artwork is never recolored.
 
 ADAPTIVE NOW
-  Exploration: original live Navi advice, Mission and Live Map actions in the Cyberworld.
+  Exploration: original live Navi advice, contextual actions and a fixed in-game menu strip.
   Battle: live HP, form, Beast turns, positions, enemy HP and Custom Gauge.
   Recovery: 25% HP threshold, recovery counts, inventory and recovery shop filter.
   Requests: active + goal-met + not completed surfaces the report-back brief.
@@ -190,3 +190,10 @@ TAP-ONLY GAME CONTROLS
   No chip grants, story-flag edits, currency edits, automatic purchases or SRAM writes.
 
 ```
+
+
+## v0.11.1 Map And Now Refinements
+
+Map markers use a MegaMan portrait, speech bubbles, blue/green data cubes, a purple locked-data cube, gate, object and inactive-site symbols. A low-contrast circuit backdrop replaces the Net map’s black void; terrain transparency preserves the paths. The legend and point list use the same symbols.
+
+Now has a pinned ChipFolder / SubChip / Navi / Save strip that opens the actual game menus on the upper screen. Mission stays in primary navigation. Contextual request/recovery/shop actions remain. Game-menu actions require free-field MegaMan, no conversation/cutscene/fade, enabled PET access and host permission. Return to the field with B before opening another menu. Save opens the game’s confirmation and does not save automatically.

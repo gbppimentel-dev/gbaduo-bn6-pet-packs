@@ -83,7 +83,7 @@ function A.render(s,u,out)
    {label='Zenny',value=signed(s.zenny-recap.zenny),note='Wallet Change'},
    {label='BugFrags',value=signed(s.bugfrags-recap.bugfrags),note='Wallet Change'}}
   out.nowBody='Continue your mission, or check your supplies before the next fight.'
-  command('Mission','Your Next Move','mission',out.gameMail)
+  command('Deck Builder','Review Your Loadout','optimizer',out.gameFolder)
   command('Inventory','Check Supplies','inventory',C.gameArt('menu1'))
  elseif mode=='recovery' then
   out.nowTitle='Recovery Recommended';out.nowSubtitle='HP At 25% Or Below'
@@ -101,10 +101,15 @@ function A.render(s,u,out)
   out.nowBody=out.nowBody:gsub('%s+',' ')
   -- Never clip quest instructions mid-sentence. Long advice stays on its dedicated page.
   if #out.nowBody>160 then out.nowBody='Your Navi has a longer briefing. Open Mission Control to read the full advice for this area.' end
-  command('Mission','Read The Full Briefing','mission',out.gameMail)
-  if s.group>=128 and (C.cfg.mapAssets or {})[string.format('%02x-%02x',s.group,s.area)] then command('Live Map','Scan This Area','map',C.gameArt('menu7'))else command('Folder','Your Battle Loadout','folder',out.gameFolder)end
  end
  out.nowAlert=out.nowHp*4<=out.nowMaxHp
+ out.nowContextActions=#out.contextActions>0
+ out.nowQuickActions={
+  {label='ChipFolder',menu='folder',icon=out.gameFolder},
+  {label='SubChip',menu='subchip',icon=C.gameArt('menu1')},
+  {label='Navi',menu='navi',icon=out.gameNavi},
+  {label='Save',menu='save',icon=C.gameArt('menu7')}}
+ out.gameMenuMessage=u.gameMenuMessage or 'Game Menus / Save Opens The In-Game Confirmation'
  out.nowHpPercent=C.percent(out.nowHp,out.nowMaxHp)
 end
 return A

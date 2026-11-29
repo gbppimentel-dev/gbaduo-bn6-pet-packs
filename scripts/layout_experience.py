@@ -56,16 +56,16 @@ def enhance(pages):
   text('Shop locations are references across chapters. Stock and budget do not guarantee current access. Purchasing stays in the game.','micro'))
  # A real area background with live pins. Zoom affects this companion map only.
  terrain=dict(type='image',src='$mapImage',bindStyle={'left':'{mapImageLeft}%','top':'{mapImageTop}%','width':'{mapImageWidth}%','height':'{mapImageHeight}%'},**{'class':'map-terrain'})
- pins=listing('mapPins',text('{symbol}','map-pin',bindStyle={'left':'{x}%','top':'{y}%','background-color':'{color}'},classIf={'is-selected':'$selected','is-ghost':'$ghost'},onClick={'set':{'mapSelected':'{id}'}}),cl='map-pin-layer')
+ pins=listing('mapPins',box(dict(type='image',src='$icon',**{'class':'map-pin-art'}),cl='map-pin',bindStyle={'left':'{x}%','top':'{y}%'},classIf={'is-selected':'$selected','is-ghost':'$ghost','is-player':'$player'},onClick={'set':{'mapSelected':'{id}'}}),cl='map-pin-layer')
  viewport=box(box(terrain,pins,cl='map-canvas'),typ='box',cl='map-viewport',zoom={'min':1,'max':4,'state':'mapZoom'},visibleIf='$mapAvailable')
  by['map']=shell('map','LIVE AREA MAP','{mapArea}',
   box(action('−','mapZoom',[-1]),text('{mapZoomLabel}','map-zoom-label'),action('+','mapZoom',[1]),action('SCAN AREA','mapZoom',[0]),nav('AREA DIRECTORY','atlas'),typ='row',cl='workspace-actions'),viewport,
   text('{mapMessage}','micro'),text('{mapCounts}','note'),
   box(action('{mapNPCLabel}','toggle',['mapShowNPCs']),action('{mapItemLabel}','toggle',['mapShowItems']),action('{mapObjectLabel}','toggle',['mapShowObjects']),typ='row',cl='workspace-actions'),
   box(text('{mapSelected.label}','ticket-title'),text('{mapSelected.note}','note'),text('{mapSelected.value}','micro'),cl='map-selection'),
-  text('P Player / N NPC / D Data / L Locked Data / G Known Gate / ○ Inactive Site','micro'),
+  box(*[box(dict(type='image',src=('asset:map-pin-'+kind+'.png') if kind!='player' else '$megaPortrait',**{'class':'map-legend-icon'}),text(label,'micro'),typ='row',cl='map-legend-item') for kind,label in [('player','You'),('npc','NPC'),('item','Data'),('locked','Locked'),('gate','Gate'),('site','Inactive')]],typ='row',cl='map-legend'),
   text('Pin positions are live. Terrain is the base map. Unknown gate locks are labeled unverified; inactive item sites may be collected or not spawned.','micro'),
-  listing('mapPoints',box(text('{symbol}','poi-symbol',bindStyle={'background-color':'{color}'}),box(text('{label}','row-label'),text('{note}','micro'),cl='grow'),text('›','ticket-arrow'),typ='row',cl='poi-row',onClick={'set':{'mapSelected':'{id}'}}),'No active points found.'))
+  listing('mapPoints',box(dict(type='image',src='$icon',**{'class':'poi-symbol'}),box(text('{label}','row-label'),text('{note}','micro'),cl='grow'),text('›','ticket-arrow'),typ='row',cl='poi-row',onClick={'set':{'mapSelected':'{id}'}}),'No active points found.'))
  by['optimizer']=shell('optimizer','DECK BUILDER','Your Chips / Your Game Folder',
   box(action('BALANCED','buildDeck',['balanced','{optimizerTarget}']),action('POWER','buildDeck',['power','{optimizerTarget}']),action('SURVIVAL','buildDeck',['survival','{optimizerTarget}']),typ='row',cl='workspace-actions'),
   box(action('FOLDER 1','buildDeck',['{optimizerStyle}',0]),action('FOLDER 2','buildDeck',['{optimizerStyle}',1]),text('{optimizerTargetLabel}','status-pill'),typ='row',cl='workspace-actions'),

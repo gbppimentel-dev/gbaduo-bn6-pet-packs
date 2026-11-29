@@ -6,10 +6,10 @@ These are **GBA-Duo companion packs**, not APKs. They require GBA-Duo and a matc
 
 | File | ROM CRC32 | Game Code |
 | --- | --- | --- |
-| `bn6-gregar-pet-0.11.0.zip` | `79452182` | `BR5E` |
-| `bn6-falzar-pet-0.11.0.zip` | `DEE6F2A9` | `BR6E` |
+| `bn6-gregar-pet-0.11.1.zip` | `79452182` | `BR5E` |
+| `bn6-falzar-pet-0.11.1.zip` | `DEE6F2A9` | `BR6E` |
 
-Both are USA Revision 0. Download from [GitHub Releases](https://github.com/gbppimentel-dev/gbaduo-bn6-pet-packs/releases/tag/v0.11.0). `SHA256SUMS` verifies the downloaded ZIPs; the CRC32 above identifies the ROM, not the ZIP.
+Both are USA Revision 0. Download from [GitHub Releases](https://github.com/gbppimentel-dev/gbaduo-bn6-pet-packs/releases/tag/v0.11.1). `SHA256SUMS` verifies the downloaded ZIPs; the CRC32 above identifies the ROM, not the ZIP.
 
 ## Import And Assign
 
@@ -44,3 +44,5 @@ A launcher forwarder is optional and is not part of these pack ZIPs. It should o
 Open Apps → Deck Builder. Choose Balanced, Power or Survival and an unlocked editable Folder 1/2. Wait for the owned-chip scan, then scroll the proposed chip list before choosing Save Preset or Save & Equip. A locked Folder 2 is refused. Extra folders are never targets. Save changes the real folder and returns displaced chips to the Pack; it does not grant chips. Collecting chips or editing a folder invalidates the preview: tap Rescan & Build. Undo Last Apply is available while touched data still matches. Use the game’s SAVE command when you want the change to persist.
 
 Open Apps → Live Map while in the field. Scan Area resets to the whole area; +/− and pinch/drag inspect the companion map. Scroll below it for filters, the legend and point details. This does not zoom out the upper game screen.
+
+Now’s pinned quick-menu buttons open BN6’s actual upper-screen menus. Use B to return to the field before choosing another menu. Save opens the original game confirmation; confirm or cancel it there.

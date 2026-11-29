@@ -1,0 +1,54 @@
+{
+  "Gregar": [
+    {
+      "menu": "ChipFolder",
+      "open": "PASS",
+      "return": "PASS",
+      "positionPreserved": true
+    },
+    {
+      "menu": "SubChip",
+      "open": "PASS",
+      "return": "PASS",
+      "positionPreserved": true
+    },
+    {
+      "menu": "Navi",
+      "open": "PASS",
+      "return": "PASS",
+      "positionPreserved": true
+    },
+    {
+      "menu": "Save",
+      "open": "PASS",
+      "return": "PASS",
+      "positionPreserved": true
+    }
+  ],
+  "Falzar": [
+    {
+      "menu": "ChipFolder",
+      "open": "PASS",
+      "return": "PASS",
+      "positionPreserved": true
+    },
+    {
+      "menu": "SubChip",
+      "open": "PASS",
+      "return": "PASS",
+      "positionPreserved": true
+    },
+    {
+      "menu": "Navi",
+      "open": "PASS",
+      "return": "PASS",
+      "positionPreserved": true
+    },
+    {
+      "menu": "Save",
+      "open": "PASS",
+      "return": "PASS",
+      "positionPreserved": true
+    }
+  ]
+}

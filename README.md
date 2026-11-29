@@ -4,14 +4,14 @@ Two **GBA-Duo companion packs** for **Mega Man Battle Network 6: Cybeast Gregar 
 
 These packs run inside [GBA-Duo](https://gbaduo.com/). They are not standalone emulators, Android applications or ROM patches. Bring your own matching ROM. **No ROMs or saves are included.**
 
-**[Download v0.11.0](https://github.com/gbppimentel-dev/gbaduo-bn6-pet-packs/releases/tag/v0.11.0)** · [Installation](docs/INSTALL.md) · [Feature Details](docs/FEATURES.md) · [Testing & Limits](docs/TESTING.md) · [Build & Edit](docs/DEVELOPMENT.md)
+**[Download v0.11.1](https://github.com/gbppimentel-dev/gbaduo-bn6-pet-packs/releases/tag/v0.11.1)** · [Installation](docs/INSTALL.md) · [Feature Details](docs/FEATURES.md) · [Testing & Limits](docs/TESTING.md) · [Build & Edit](docs/DEVELOPMENT.md)
 
 | Gregar · Cobalt / Navy | Falzar · Scarlet / Deep Red |
 | --- | --- |
 | ![Gregar PET on AYN Thor](docs/images/gregar-live.png) | ![Falzar PET on AYN Thor](docs/images/falzar-live.png) |
 | ![Gregar app menu](docs/images/gregar-apps.png) | ![Falzar app menu](docs/images/falzar-apps.png) |
 
-Native AYN Thor captures, not design mockups. The compact front-facing Cybeast emblems identify the **game edition**; the art beside HP identifies the **current Navi form**. Edition emblems are custom AI-generated interpretations. Other game graphics are largely decoded from your ROM at runtime.
+Native AYN Thor v0.11.0 baseline captures, not design mockups. The compact front-facing Cybeast emblems identify the **game edition**; the art beside HP identifies the **current Navi form**. Edition emblems are custom AI-generated interpretations. Other game graphics are largely decoded from your ROM at runtime.
 
 ## Compatibility
 
@@ -20,7 +20,7 @@ Native AYN Thor captures, not design mockups. The compact front-facing Cybeast e
 | Gregar Advanced PET | USA, Revision 0 | `BR5E` | `79452182` |
 | Falzar Advanced PET | USA, Revision 0 | `BR6E` | `DEE6F2A9` |
 
-Pack format 3 · version **0.11.0** · four updates per second. Tested with **GBA-Duo 1.0.3 (versionCode 20)** on AYN Thor. Other regions, revisions, translations, randomizers and ROM hacks are unsupported. Exact CRC matching and runtime game-code/revision guards help prevent invalid reads.
+Pack format 3 · version **0.11.1** · four updates per second. Tested with **GBA-Duo 1.0.3 (versionCode 20)** on AYN Thor. Other regions, revisions, translations, randomizers and ROM hacks are unsupported. Exact CRC matching and runtime game-code/revision guards help prevent invalid reads.
 
 ## What It Does
 
@@ -38,16 +38,22 @@ Pack format 3 · version **0.11.0** · four updates per second. Tested with **GB
 
 There are **24 pages**, with **20 app destinations** in the Apps menu. See [the feature guide](docs/FEATURES.md) for behavior and qualifications.
 
+## Latest UI Refinements
+
+Map letters are replaced by MegaMan’s portrait, NPC speech bubbles, colored Mystery Data cubes, locks, gates and object icons over a circuit-pattern backdrop. Now’s duplicate Mission shortcut is replaced by a pinned **ChipFolder / SubChip / Navi / Save** strip that opens the actual game menus. Save stops at the game’s own confirmation. These actions require free-field MegaMan and the host write permission.
+
 ## Maps And Owned Decks
 
-| Live Net Map · Falzar | Owned Deck Builder · Falzar |
+| Updated Map Icons And Background | Pinned In-Game Menu Buttons |
 | --- | --- |
-| ![Native Central Area 2 map](docs/images/falzar-map.png) | ![Native owned-chip proposal](docs/images/falzar-builder.png) |
+| ![v0.11.1 local map preview](docs/images/falzar-map-v0111.png) | ![v0.11.1 local Now preview](docs/images/falzar-now-v0111.png) |
+
+v0.11.1 local previews; hardware testing is left to the user.
 
 ## Install
 
 1. Install GBA-Duo and add your matching ROM.
-2. Download the matching `bn6-*-pet-0.11.0.zip` from [Releases](https://github.com/gbppimentel-dev/gbaduo-bn6-pet-packs/releases/tag/v0.11.0).
+2. Download the matching `bn6-*-pet-0.11.1.zip` from [Releases](https://github.com/gbppimentel-dev/gbaduo-bn6-pet-packs/releases/tag/v0.11.1).
 3. Select the game in GBA-Duo, open its Companion pack picker, choose **Import pack**, and select the ZIP. Keep it zipped.
 4. Assign the imported edition pack, then launch the game. The PET shows its standby screen until a readable game session starts.
 
@@ -55,7 +61,7 @@ Full views, filters, locked-content visibility, adaptive battle navigation and g
 
 ## Validation And Known Limits
 
-Both editions were imported and assigned on Thor; startup-to-live, approved styling, current-form HP art and the 20-app grid, live Net map and owned deck save/undo were checked. All 24 pages and synthetic state transitions also passed local ROM/RAM-fixture checks. [Testing details](docs/TESTING.md) distinguish those checks from native gameplay coverage.
+The v0.11.0 hardware baseline covers both editions on Thor. v0.11.1 map/Now refinements and game-menu actions were checked locally; hardware testing is left to the user. In the prior native pass, startup-to-live, approved styling, current-form HP art and the 20-app grid, live Net map and owned deck save/undo were checked. All 24 pages and synthetic state transitions also passed local ROM/RAM-fixture checks. [Testing details](docs/TESTING.md) distinguish those checks from native gameplay coverage.
 
 Late-game maps, gate conditions, combat, vendor transitions and recap transitions have not been exhaustively tested on hardware. Map terrain is static; moving pins are live. Unknown gate locks are labeled unverified. Zoom affects the companion map; upper-screen game-camera zoom is not implemented. The deck planner is a code-focused heuristic, not a guaranteed best deck for every enemy. The battle field is a **position diagram**, without dynamic terrain or panel ownership. Navi advice is not a complete independent walkthrough; session history resets on reload. This remains a pre-1.0 release.
 

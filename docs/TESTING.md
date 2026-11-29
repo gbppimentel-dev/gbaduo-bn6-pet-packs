@@ -1,8 +1,12 @@
-# Testing And Limits · v0.11.0
+# Testing And Limits · v0.11.1
 
 Test date: **2026-11-30**. Native host: **GBA-Duo 1.0.3 / versionCode 20**, AYN Thor.
 
-## Native Device Checks
+## v0.11.1 Local Checks
+
+The map-icon/background refinement and pinned in-game menu strip passed local runtime and browser checks. The actual Lua menu action opened ChipFolder, SubChip, Navi and Save in both owned-ROM local mGBA sessions and returned to the exact field coordinates. Permission denial, partial-write rollback, PET/save disabled flags, dialogue, battle and fade guards passed. Menu entry writes 41 bytes on an explicit tap; Save opens the original confirmation and does not confirm it. **v0.11.1 hardware testing is left to the user; no further Thor UI testing was performed.**
+
+## v0.11.0 Native Device Checks
 
 Both final pack trees were installed with the existing game profiles preserved. All 139 installed files per edition matched the release ZIP contents on readback. The original packs, both BN6 profiles and host preferences were backed up privately. A checkpoint was made in a previously empty state slot before writes; no manual in-game SAVE was issued during testing.
 

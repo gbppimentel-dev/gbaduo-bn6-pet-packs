@@ -6,7 +6,7 @@ from romdata import unlz
 
 def build_maps(target,b):
  target.mkdir(parents=True,exist_ok=True)
- stamp=hashlib.sha256(b).hexdigest()+':map-v5-header-bpp-pal0-bg1-over-bg2'
+ stamp=hashlib.sha256(b).hexdigest()+':map-v6-transparent-cyberworld'
  index=target/'index.json'
  if index.exists():
   old=json.loads(index.read_text())
@@ -49,7 +49,7 @@ def build_maps(target,b):
      if entry&2048:im=ImageOps.flip(im)
      cache[entry]=im
     return cache[entry]
-   image=Image.new('RGBA',(w*8,h*8),colors[0])
+   image=Image.new('RGBA',(w*8,h*8),(0,0,0,0) if group>=128 else colors[0])
    # BG2 is behind BG1 in the standard field renderer.
    for layer in (1,0):
     entries=struct.unpack_from('<'+'H'*(w*h),raw,layer*w*h*2)

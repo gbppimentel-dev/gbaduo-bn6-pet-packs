@@ -1,4 +1,4 @@
-Advanced PET 0.11.0 / Cybeast Falzar
+Advanced PET 0.11.1 / Cybeast Falzar
 BR6E / USA rev 0 / CRC32 DEE6F2A9
 
 24 pages: adaptive Now, apps, mission advice, requests and request detail, folder,

@@ -14,12 +14,12 @@ function M.render(s,u,out)
  local scale=math.min(480/def.w,220/def.h);local dx=(480-def.w*scale)/2;local dy=(220-def.h*scale)/2
  out.mapImage='asset:maps/'..def.file;out.mapImageLeft=dx/480*100;out.mapImageTop=dy/220*100;out.mapImageWidth=def.w*scale/480*100;out.mapImageHeight=def.h*scale/220*100
  local pins,points={},{};local liveItems={};local nNPC,nItems,nGates,nObjects=0,0,0,0
- local function pin(id,label,kind,x,y,z,note,ghost)
+ local function pin(id,label,kind,x,y,z,note,ghost,artKind)
   local px,py=project(x,y,z,def.w,def.h)
   if px<0 or py<0 or px>def.w or py>def.h then return end
   local colors={player='#15e9d0',npc='#e3f0ff',item='#ffd642',locked='#e8a4ff',gate='#ff9776',object='#9fbbda',site='#8a94a6'}
-  local symbol=({player='P',npc='N',item='D',locked='L',gate='G',object='·',site='○'})[kind]or'·'
-  local p={id=id,label=label,kind=kind,symbol=symbol,color=colors[kind],x=(dx+px*scale)/480*100,y=(dy+py*scale)/220*100,note=note or'',value=string.format('X %.0f / Y %.0f / Z %.0f',x,y,z),ghost=ghost==true,selected=tostring(u.mapSelected)==id}
+  local icon=kind=='player' and C.gameArt('mega')or('asset:map-pin-'..(artKind or kind)..'.png')
+  local p={id=id,label=label,kind=kind,icon=icon,color=colors[kind],player=kind=='player',x=(dx+px*scale)/480*100,y=(dy+py*scale)/220*100,note=note or'',value=string.format('X %.0f / Y %.0f / Z %.0f',x,y,z),ghost=ghost==true,selected=tostring(u.mapSelected)==id}
   pins[#pins+1]=p;if kind~='player'then points[#points+1]=p end
  end
  local px,py,pz=fixed(player+28),fixed(player+32),fixed(player+36);pin('player','Your Position','player',px,py,pz,'Live player-object coordinates')
@@ -31,7 +31,7 @@ function M.render(s,u,out)
    local kind=(C.cfg.mysteryTypes or {})[md]
    if isData and kind then
     liveItems[md]=true;nItems=nItems+1
-    if u.mapShowItems~=false then local locked=kind==3;pin('data'..md,locked and'Purple Mystery Data'or(kind==5 and'Green Mystery Data'or'Blue Mystery Data'),locked and'locked'or'item',fixed(a+0x24),fixed(a+0x28),fixed(a+0x2c),locked and('Live / Unlocker required / Owned '..C.item(133))or'Live pickup / Disappears when no longer active')end
+    if u.mapShowItems~=false then local locked=kind==3;pin('data'..md,locked and'Purple Mystery Data'or(kind==5 and'Green Mystery Data'or'Blue Mystery Data'),locked and'locked'or'item',fixed(a+0x24),fixed(a+0x28),fixed(a+0x2c),locked and('Live / Unlocker required / Owned '..C.item(133))or'Live pickup / Disappears when no longer active',false,kind==5 and'green'or nil)end
    else
     nNPC=nNPC+1;if u.mapShowNPCs~=false then pin('npc'..i,'NPC '..string.format('%02d',i+1),'npc',fixed(a+0x24),fixed(a+0x28),fixed(a+0x2c),(mem.u32(a+0x60)&1)~=0 and'Interaction disabled by the game'or'Live visible NPC')end
    end
@@ -54,7 +54,7 @@ function M.render(s,u,out)
   end
  end
  out.mapPins,out.mapPoints=pins,points;out.mapCounts=nNPC..' NPCs / '..nItems..' Active Pickups / '..nGates..' Known Gates'
- out.mapSelected={label='Select A Pin',note='P Player / N NPC / D Data / L Locked Data / G Gate / ○ Inactive Site',value=out.mapPosition}
+ out.mapSelected={label='Select A Pin',note='Tap A Map Icon Or A Point Below For Details',value=out.mapPosition}
  for _,p in ipairs(pins)do if p.id==tostring(u.mapSelected)then out.mapSelected=p;break end end
  out.mapNPCLabel=u.mapShowNPCs~=false and'NPCS ON'or'NPCS OFF';out.mapItemLabel=u.mapShowItems~=false and'ITEMS ON'or'ITEMS OFF';out.mapObjectLabel=u.mapShowObjects~=false and'OBJECTS ON'or'OBJECTS OFF'
 end

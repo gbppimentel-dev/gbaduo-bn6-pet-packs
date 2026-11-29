@@ -9,6 +9,8 @@ def build_assets(target,b,version):
  target.mkdir(parents=True,exist_ok=True)
  from lcd_grid import build_lcd_assets
  build_lcd_assets(target)
+ from map_ui_assets import build_map_ui
+ build_map_ui(target)
  from gameart import falzar_beast
  falzar_beast(b).save(target/'falzar-beast.png')
  # Custom front-facing interpretations; generated from Cybeast references.

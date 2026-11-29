@@ -1,0 +1,22 @@
+[
+  {
+    "edition": "Gregar",
+    "unsupportedMenu": "PASS",
+    "disabledPETOrSave": "PASS",
+    "dialogueBattleAndTransition": "PASS",
+    "denialAndPartialRollback": "PASS",
+    "tapBytes": 41,
+    "rollbackMaxBytes": 82,
+    "automaticSave": false
+  },
+  {
+    "edition": "Falzar",
+    "unsupportedMenu": "PASS",
+    "disabledPETOrSave": "PASS",
+    "dialogueBattleAndTransition": "PASS",
+    "denialAndPartialRollback": "PASS",
+    "tapBytes": 41,
+    "rollbackMaxBytes": 82,
+    "automaticSave": false
+  }
+]
