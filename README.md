@@ -72,3 +72,13 @@ Edit the ready-to-run source in `packs/`, then run `python3 tools/validate.py` a
 Based on the [GBA-Duo pack format](https://gbaduo.com/docs/first-pack), with binary-format research from bn6f, TextPet and Tango. Jersey 10 uses SIL OFL 1.1. CAPCOM owns the game characters, graphics and trademarks. See [Third-Party Notices](THIRD_PARTY_NOTICES.md); the [MIT license](LICENSE) covers original code and documentation, with third-party material excluded.
 
 For bug reports, include pack version, edition, ROM CRC32, GBA-Duo version, current area and reproduction steps. Please do not upload ROMs, saves or RAM dumps to public issues.
+
+## Repository Guide
+
+| Path | Purpose |
+| --- | --- |
+| [packs/](packs/) | Gregar and Falzar companion pack source and assets |
+| [docs/INSTALL.md](docs/INSTALL.md) | Installation and forwarder setup |
+| [docs/FEATURES.md](docs/FEATURES.md) | Feature reference |
+| [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Pack architecture and local development |
+| [docs/TESTING.md](docs/TESTING.md) | Validation procedure and limits |
